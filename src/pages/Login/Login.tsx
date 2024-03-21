@@ -7,13 +7,13 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Label } from "@radix-ui/react-label";
-import { Input } from "@/components/ui/input";
+import { Link } from "react-router-dom";
+import CustomInput from "@/components/input/CustomInput";
 
 const Login = () => {
   return (
-    <div className="w-full h-screen flex flex-col gap-5 justify-center items-center">
-      <Card>
+    <div className="bg-slate-900 w-full h-screen flex justify-center items-center">
+      <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>Login</CardTitle>
           <CardDescription>
@@ -21,14 +21,22 @@ const Login = () => {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form className="flex flex-col gap-5">
-            <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" placeholder="Enter your email" />
-            <Label htmlFor="password">Password</Label>
-            <Input
+          <form
+            className="flex flex-col gap-5"
+            onSubmit={(e) => {  
+              e.preventDefault();
+            }}
+          >
+            <CustomInput
+              label="Email"
+              placeholder="Enter your email"
+              id="email"
+            />
+            <CustomInput
+              label="Password"
+              placeholder="Enter your password"
               id="password"
               type="password"
-              placeholder="Enter your password"
             />
             <Button type="submit">Login</Button>
           </form>
@@ -36,9 +44,11 @@ const Login = () => {
         <CardFooter>
           <p>
             Don't have an account?{" "}
-            <a href="#" className="text-primary">
-              Sign up
-            </a>
+            <Link to="/signup" className="text-primary">
+              <strong className="hover:underline ease-in duration-1000">
+                Sign up
+              </strong>
+            </Link>
           </p>
         </CardFooter>
       </Card>
