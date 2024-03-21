@@ -1,34 +1,57 @@
-// import authService from "../../appwrite/auth";
-import CustomButton from "../../components/Buttons/CustomButton";
-import CustomInput from "../../components/Input/CustomInput";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import CustomInput from "@/components/input/CustomInput";
 
 const Login = () => {
-  // const googleAuthHandler = (e: React.MouseEvent<HTMLButtonElement>) => {
-  //   e.preventDefault();
-  //   authService.loginWithGoogle();
-  // };
   return (
-    <div className="w-full h-screen bg-[#0000005d] flex flex-col gap-5 justify-center items-center">
-      <div className="bg-white p-12 flex flex-col shadow-md w-full max-w-lg h-fit rounded-2xl gap-5">
-        <h1 className="font-bold text-2xl text-violet text-center">Login</h1>
-        <p className="text-center text-purple font-light">
-          Your journey begins with a single step. Login to access your account.
-        </p>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-          }}
-          className="flex flex-col gap-5"
-        >
-          <CustomInput label="Email" placeholder="Enter your email" />
-          <CustomInput
-            label="Password"
-            placeholder="Enter your password"
-            type="password"
-          />
-          <CustomButton text="Login" type="submit" />
-        </form>
-      </div>
+    <div className="bg-slate-900 w-full h-screen flex justify-center items-center">
+      <Card className="w-full max-w-md">
+        <CardHeader>
+          <CardTitle>Login</CardTitle>
+          <CardDescription>
+            Enter your credentials to access the dashboard
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form
+            className="flex flex-col gap-5"
+            onSubmit={(e) => {
+              e.preventDefault();
+            }}
+          >
+            <CustomInput
+              label="Email"
+              placeholder="Enter your email"
+              id="email"
+            />
+            <CustomInput
+              label="Password"
+              placeholder="Enter your password"
+              id="password"
+              type="password"
+            />
+            <Button type="submit">Login</Button>
+          </form>
+        </CardContent>
+        <CardFooter>
+          <p>
+            Don't have an account?{" "}
+            <Link to="/signup" className="text-primary">
+              <strong className="hover:underline ease-in duration-1000">
+                Sign up
+              </strong>
+            </Link>
+          </p>
+        </CardFooter>
+      </Card>
     </div>
   );
 };
