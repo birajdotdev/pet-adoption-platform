@@ -10,8 +10,11 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import CustomInput from "@/components/input/CustomInput";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { SubmitHandler,useForm } from "react-hook-form";
-import { loginSchema, loginSchemaInterface } from "@/types/FormSchema/authSchema/loginSchema";
+import { SubmitHandler, useForm } from "react-hook-form";
+import {
+  loginSchema,
+  loginSchemaInterface,
+} from "@/types/FormSchema/authSchema/loginSchema";
 
 const Login = () => {
   const {
@@ -49,12 +52,12 @@ const Login = () => {
             <CustomInput
               label="Password"
               placeholder="Enter your password"
-
               type="password"
               register={register}
-              
               required
-              errors={errors} name={"password"}            />
+              errors={errors}
+              name={"password"}
+            />
             <Button type="submit">Login</Button>
           </form>
         </CardContent>
