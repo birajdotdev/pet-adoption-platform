@@ -42,7 +42,9 @@ const CustomInput: React.ForwardRefRenderFunction<
         {...register(name, { required })}
       />
       {errors[name] && (
-        <span className="text-red-500 text-sm">This field is required</span>
+        <span className="text-red-500 text-sm">
+          {(errors[name] as any).message}
+        </span>
       )}
     </div>
   );

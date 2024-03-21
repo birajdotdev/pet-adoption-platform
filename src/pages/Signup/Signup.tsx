@@ -10,22 +10,23 @@ import {
 } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { useForm, SubmitHandler } from "react-hook-form";
-
-type Inputs = {
-  name: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-};
+import { yupResolver } from "@hookform/resolvers/yup";
+import {
+  signupSchema,
+  signupSchemaInterface,
+} from "@/types/FormSchema/authSchema/signupSchema";
 
 const Signup = () => {
   const {
     register,
     handleSubmit,
-    watch,
     formState: { errors },
-  } = useForm<Inputs>();
-  const onSubmit: SubmitHandler<Inputs> = (data) => console.log(data);
+  } = useForm<signupSchemaInterface>({
+    resolver: yupResolver(signupSchema),
+  });
+
+  const onSubmit: SubmitHandler<signupSchemaInterface> = (data) =>
+    console.log(data);
 
   return (
     <div className="bg-slate-900 w-full h-screen flex justify-center items-center">
