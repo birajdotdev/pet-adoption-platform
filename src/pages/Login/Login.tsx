@@ -8,9 +8,23 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-// import CustomInput from "@/components/input/CustomInput";
+import CustomInput from "@/components/input/CustomInput";
+import { SubmitHandler, useForm } from "react-hook-form";
+import { loginSchema, loginSchemaInterface } from "@/types/FormSchema/authSchema/loginSchema";
+import { yupResolver } from "@hookform/resolvers/yup";
 
 const Login = () => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<loginSchemaInterface>({
+    resolver: yupResolver(loginSchema),
+  });
+
+  const onSubmit: SubmitHandler<loginSchemaInterface> = (data) =>
+    console.log(data);
+
   return (
     <div className="bg-slate-900 w-full h-screen flex justify-center items-center">
       <Card className="w-full max-w-md">
@@ -23,21 +37,23 @@ const Login = () => {
         <CardContent>
           <form
             className="flex flex-col gap-5"
-            onSubmit={(e) => {
-              e.preventDefault();
-            }}
+            onSubmit={handleSubmit(onSubmit)}
           >
-            {/* <CustomInput
+             <CustomInput
               label="Email"
               placeholder="Enter your email"
-              id="email"
+              name="email"
+              register={register}
+              errors={errors}
             />
             <CustomInput
               label="Password"
               placeholder="Enter your password"
-              id="password"
+              name="password"
               type="password"
-            /> */}
+              register={register}
+              errors={errors}
+            /> 
             <Button type="submit">Login</Button>
           </form>
         </CardContent>
