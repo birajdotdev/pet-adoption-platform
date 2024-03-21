@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import CustomInput from "@/components/input/CustomInput";
+// import CustomInput from "@/components/input/CustomInput";
 
 const Login = () => {
   return (
