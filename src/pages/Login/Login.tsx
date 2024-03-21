@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import CustomInput from "@/components/input/CustomInput";
+// import CustomInput from "@/components/input/CustomInput";
 
 const Login = () => {
   return (
@@ -27,7 +27,7 @@ const Login = () => {
               e.preventDefault();
             }}
           >
-            <CustomInput
+            {/* <CustomInput
               label="Email"
               placeholder="Enter your email"
               id="email"
@@ -37,7 +37,7 @@ const Login = () => {
               placeholder="Enter your password"
               id="password"
               type="password"
-            />
+            /> */}
             <Button type="submit">Login</Button>
           </form>
         </CardContent>
