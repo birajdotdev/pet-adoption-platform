@@ -9,8 +9,24 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Link } from "react-router-dom";
+import { useForm, SubmitHandler } from "react-hook-form";
+
+type Inputs = {
+  name: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+};
 
 const Signup = () => {
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm<Inputs>();
+  const onSubmit: SubmitHandler<Inputs> = (data) => console.log(data);
+
   return (
     <div className="bg-slate-900 w-full h-screen flex justify-center items-center">
       <Card className="w-full max-w-md">
@@ -21,27 +37,44 @@ const Signup = () => {
         <CardContent>
           <form
             className="flex flex-col gap-5"
-            onSubmit={(e) => {
-              e.preventDefault();
-            }}
+            onSubmit={handleSubmit(onSubmit)}
           >
-            <CustomInput label="Name" placeholder="Enter your name" />
+            <CustomInput
+              label="Name"
+              placeholder="Enter your name"
+              name="name"
+              register={register}
+              required
+              errors={errors}
+            />
             <CustomInput
               label="Email"
               placeholder="Enter your email"
               type="email"
+              name="email"
+              register={register}
+              required
+              errors={errors}
             />
             <CustomInput
               label="Password"
               placeholder="Create your password"
               type="password"
+              name="password"
+              register={register}
+              required
+              errors={errors}
             />
             <CustomInput
               label="Confirm Password"
               placeholder="Confirm your password"
               type="password"
+              name="confirmPassword"
+              register={register}
+              required
+              errors={errors}
             />
-            <Button type="submit">Login</Button>
+            <Button type="submit">Sign up</Button>
           </form>
         </CardContent>
         <CardFooter>

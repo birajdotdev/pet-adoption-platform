@@ -1,18 +1,33 @@
 import { Label } from "@radix-ui/react-label";
 import { Input } from "../ui/input";
+import { InputHTMLAttributes } from "react";
+import { FieldErrors, UseFormRegister } from "react-hook-form";
 
-const CustomInput = ({
+interface CustomInputProps extends InputHTMLAttributes<HTMLInputElement> {
+  label: string;
+  name: string;
+  id?: string;
+  type?: string;
+  placeholder?: string;
+  register: UseFormRegister<any>;
+  required?: boolean;
+  className?: string;
+  errors: FieldErrors;
+}
+
+const CustomInput: React.ForwardRefRenderFunction<
+  HTMLInputElement,
+  CustomInputProps
+> = ({
   className,
   label,
   type = "text",
   id,
   placeholder,
-}: {
-  className?: string;
-  label: string;
-  type?: string;
-  id?: string;
-  placeholder: string;
+  register,
+  name,
+  required = false,
+  errors,
 }) => {
   return (
     <div className="flex flex-col gap-1">
@@ -21,8 +36,14 @@ const CustomInput = ({
         id={id}
         type={type}
         placeholder={placeholder}
-        className={className}
+        className={`${className} ${
+          errors[name] && "border-red-500 focus:ring-red-500 focus:ring-0"
+        }`}
+        {...register(name, { required })}
       />
+      {errors[name] && (
+        <span className="text-red-500 text-sm">This field is required</span>
+      )}
     </div>
   );
 };

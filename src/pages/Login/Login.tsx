@@ -23,7 +23,7 @@ const Login = () => {
         <CardContent>
           <form
             className="flex flex-col gap-5"
-            onSubmit={(e) => {  
+            onSubmit={(e) => {
               e.preventDefault();
             }}
           >
