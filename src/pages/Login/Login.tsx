@@ -17,6 +17,7 @@ import {
 import authService from "@/appwrite/auth";
 import CustomButton from "@/components/Buttons/CustomButton";
 import { useState } from "react";
+import GoogleIcon from "@/assets/GoogleIcon";
 
 const Login = () => {
   const {
@@ -47,6 +48,21 @@ const Login = () => {
     }
   };
 
+  const handleGoogleLogin = async () => {
+    setIsLoading(true);
+    try {
+      const response = await authService.loginWithGoogle();
+      if (response) {
+        reset();
+        navigate("/");
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <>
       <div className="bg-slate-900 w-full h-screen flex justify-center items-center">
@@ -57,7 +73,7 @@ const Login = () => {
               Enter your credentials to access the dashboard
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="flex flex-col gap-5">
             <form
               className="flex flex-col gap-5"
               onSubmit={handleSubmit(onSubmit)}
@@ -81,6 +97,19 @@ const Login = () => {
               />
               <CustomButton type="submit" text="Login" isLoading={isLoading} />
             </form>
+            <div className="flex items-center gap-1 mx-[auto]">
+              <hr className="border-black w-11" />
+              <div>Or Login with</div>
+              <hr className="border-black w-11" />
+            </div>
+            <>
+              <CustomButton
+                text="Google"
+                className="w-full flex gap-2"
+                icon={<GoogleIcon height="20" width="20" />}
+                onClick={handleGoogleLogin}
+              />
+            </>
           </CardContent>
           <CardFooter>
             <p>
