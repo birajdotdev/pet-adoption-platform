@@ -8,25 +8,34 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import {
   signupSchema,
   signupSchemaInterface,
 } from "@/types/FormSchema/authSchema/signupSchema";
+import authService from "@/appwrite/auth";
 
 const Signup = () => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<signupSchemaInterface>({
     resolver: yupResolver(signupSchema),
   });
 
-  const onSubmit: SubmitHandler<signupSchemaInterface> = (data) =>
-    console.log(data);
+  const navigate = useNavigate();
+
+  const onSubmit: SubmitHandler<signupSchemaInterface> = async (data) => {
+    const response = await authService.createAccount(data);
+    if (response) {
+      navigate("/");
+      reset();
+    }
+  };
 
   return (
     <div className="bg-slate-900 w-full h-screen flex justify-center items-center">
