@@ -1,19 +1,31 @@
+import { Button } from "../ui/button";
+import { Oval } from "react-loader-spinner";
+
 const CustomButton = ({
+  isLoading,
   text,
   type,
   className,
 }: {
+  isLoading?: boolean;
   text: string;
   type?: "button" | "submit" | "reset";
   className?: string;
 }) => {
   return (
-    <button
-      type={type || "button"}
-      className={`${className} bg-violet text-white px-4 py-3 rounded-lg hover:bg-[#31135ee5] transition-colors ease-in duration-200`}
-    >
-      {text}
-    </button>
+    <Button type={type || "button"} className={className}>
+      {isLoading ? (
+        <Oval
+          height={25}
+          width={25}
+          color="#ffffff"
+          secondaryColor="grey"
+          strokeWidth={5}
+        />
+      ) : (
+        text
+      )}
+    </Button>
   );
 };
 
