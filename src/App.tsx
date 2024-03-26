@@ -1,17 +1,18 @@
-import { useState } from "react";
 import "./App.css";
 import authService from "./appwrite/auth";
+import { useQuery } from "@tanstack/react-query";
 
 function App() {
-  const [user, setUser] = useState("");
-
-  authService.getCurrentUser().then((res) => {
-    setUser(res.name);
+  const { data } = useQuery({
+    queryKey: ["user"],
+    queryFn: () => authService.getCurrentUser(),
+    refetchOnWindowFocus: true,
+    retry: false,
   });
 
   return (
     <div className="w-full h-screen marker bg-black flex justify-center items-center">
-      <h1 className="text-white text-5xl font-bold">Hello {user}!!</h1>
+      <h1 className="text-white text-5xl font-bold">Hello {data.name}!!</h1>
     </div>
   );
 }
