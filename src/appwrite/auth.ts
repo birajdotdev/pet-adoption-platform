@@ -59,6 +59,30 @@ export class AuthService {
     }
   }
 
+  async loginWithMicrosoft() {
+    try {
+      return await this.account.createOAuth2Session(
+        "microsoft",
+        "http://localhost:5173",
+        "http://localhost:5173/login"
+      );
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  async loginWithGithub() {
+    try {
+      return await this.account.createOAuth2Session(
+        "github",
+        "http://localhost:5173",
+        "http://localhost:5173/login"
+      );
+    } catch (error) {
+      throw error;
+    }
+  }
+
   async getCurrentUser() {
     try {
       return await this.account.get();
