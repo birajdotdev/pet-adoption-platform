@@ -19,7 +19,11 @@ const CustomButton = ({
 }) => {
   if (icon) {
     return (
-      <Button type={type || "button"} className={className} onClick={onClick}>
+      <Button
+        type={type || "button"}
+        className={`${className} w-full flex gap-2`}
+        onClick={onClick}
+      >
         {icon}
         {text}
       </Button>
