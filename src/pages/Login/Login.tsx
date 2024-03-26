@@ -18,6 +18,8 @@ import authService from "@/appwrite/auth";
 import CustomButton from "@/components/Buttons/CustomButton";
 import { useState } from "react";
 import GoogleIcon from "@/assets/GoogleIcon";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const Login = () => {
   const {
@@ -38,11 +40,16 @@ const Login = () => {
     try {
       const response = await authService.login(data);
       if (response) {
+        toast.success("Login successfully");
         reset();
-        navigate("/");
+        setTimeout(() => navigate("/"), 2000);
       }
-    } catch (error) {
-      console.log(error);
+    } catch (error: any) {
+      if (error.code === 401) {
+        toast.error("Invalid email or password");
+      } else {
+        toast.error("Something went wrong");
+      }
     } finally {
       setIsLoading(false);
     }
@@ -65,6 +72,11 @@ const Login = () => {
 
   return (
     <>
+      <ToastContainer
+        closeOnClick={true}
+        pauseOnHover={true}
+        autoClose={2000}
+      />
       <div className="bg-slate-900 w-full h-screen flex justify-center items-center">
         <Card className="w-full max-w-md">
           <CardHeader>
@@ -102,14 +114,14 @@ const Login = () => {
               <div>Or Login with</div>
               <hr className="border-black w-11" />
             </div>
-            <>
+            <div>
               <CustomButton
                 text="Google"
                 className="w-full flex gap-2"
                 icon={<GoogleIcon height="20" width="20" />}
                 onClick={handleGoogleLogin}
               />
-            </>
+            </div>
           </CardContent>
           <CardFooter>
             <p>
