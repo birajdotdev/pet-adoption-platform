@@ -2,6 +2,16 @@ import React from "react";
 import { Button } from "../ui/button";
 import { Oval } from "react-loader-spinner";
 
+type ButtonVariant =
+  | "default"
+  | "destructive"
+  | "outline"
+  | "secondary"
+  | "ghost"
+  | "link"
+  | null
+  | undefined;
+
 const CustomButton = ({
   isLoading,
   text,
@@ -9,6 +19,7 @@ const CustomButton = ({
   className,
   icon,
   onClick,
+  variant,
 }: {
   isLoading?: boolean;
   text: string;
@@ -16,6 +27,7 @@ const CustomButton = ({
   className?: string;
   icon?: React.ReactNode;
   onClick?: () => void;
+  variant?: ButtonVariant;
 }) => {
   if (icon) {
     return (
@@ -23,6 +35,7 @@ const CustomButton = ({
         type={type || "button"}
         className={`${className} w-full flex gap-2`}
         onClick={onClick}
+        variant={variant}
       >
         {icon}
         {text}
@@ -30,7 +43,12 @@ const CustomButton = ({
     );
   }
   return (
-    <Button type={type || "button"} className={className} onClick={onClick}>
+    <Button
+      type={type || "button"}
+      className={className}
+      onClick={onClick}
+      variant={variant}
+    >
       {isLoading ? (
         <Oval
           height={25}
