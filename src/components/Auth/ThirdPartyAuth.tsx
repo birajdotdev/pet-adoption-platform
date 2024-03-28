@@ -1,8 +1,8 @@
-import GoogleIcon from "@/assets/GoogleIcon";
-import CustomButton from "../Buttons/CustomButton";
-import GithubIcon from "@/assets/GithubIcon";
 import authService from "@/appwrite/auth";
-import MicrosoftIcon from "@/assets/MicrosoftIcon";
+import CustomButton from "../Buttons/CustomButton";
+import GoogleIcon from "@/assets/Icons/GoogleIcon";
+import MicrosoftIcon from "@/assets/Icons/MicrosoftIcon";
+import GithubIcon from "@/assets/Icons/GithubIcon";
 
 const ThirdPartyAuth = () => {
   const handleGoogleLogin = async () => {
