@@ -1,4 +1,4 @@
-import CustomInput from "@/components/input/CustomInput";
+import CustomInput from "@/components/Input/CustomInput";
 import {
   Card,
   CardContent,
