@@ -6,10 +6,10 @@ const Layout = () => {
   return (
     <>
       <Navbar />
-      <main className="relative w-full h-screen">
+      <main className="relative w-full h-screen px-20">
         <Outlet />
       </main>
-      <Footer />
+      {/* <Footer /> */}
     </>
   );
 };
