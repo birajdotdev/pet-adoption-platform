@@ -20,8 +20,8 @@ import { useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import ThirdPartyAuth from "@/components/Auth/ThirdPartyAuth";
-import { useDispatch } from "react-redux";
-import { login } from "@/features/slices/authSlice";
+// import { useDispatch } from "react-redux";
+// import { login } from "@/features/slices/authSlice";
 
 const Login = () => {
   const {
@@ -35,7 +35,7 @@ const Login = () => {
 
   const navigate = useNavigate();
 
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
   const [isLoading, setIsLoading] = useState(false);
 
@@ -44,11 +44,11 @@ const Login = () => {
     try {
       const response = await authService.login(data);
       if (response) {
-        const { $id, name, email, labels } = await authService.getCurrentUser();
-        const role = labels.includes("admin") ? "admin" : "user";
-        const data = { $id, name, email, role };
-        dispatch(login(data));
-        localStorage.setItem("user", JSON.stringify(data));
+        // const { $id, name, email, labels } = await authService.getCurrentUser();
+        // const role = labels.includes("admin") ? "admin" : "user";
+        // const data = { $id, name, email, role };
+        // dispatch(login(data));
+        // localStorage.setItem("user", JSON.stringify(data));
 
         toast.success("Login successfully");
         reset();
