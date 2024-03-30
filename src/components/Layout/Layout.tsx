@@ -2,8 +2,23 @@ import { Outlet } from "react-router-dom";
 import Footer from "../Footer/Footer";
 import Navbar from "../Header/Navbar";
 import { ToastContainer } from "react-toastify";
+import { login } from "@/features/slices/authSlice";
+import authService from "@/appwrite/auth";
+import { useDispatch } from "react-redux";
 
 const Layout = () => {
+  const dispatch = useDispatch();
+
+  const fetchUser = async () => {
+    const { $id, name, email, labels } = await authService.getCurrentUser();
+    const role = labels.includes("admin") ? "admin" : "user";
+    const data = { $id, name, email, role };
+    dispatch(login(data));
+    localStorage.setItem("user", JSON.stringify(data));
+  };
+
+  fetchUser();
+
   return (
     <>
       <ToastContainer
