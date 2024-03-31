@@ -10,6 +10,7 @@ import AboutUs from "./pages/AboutUs/AboutUs";
 import Contact from "./pages/Contact/Contact";
 import { useEffect, useState } from "react";
 import NoInternet from "./pages/NoInternet/NoInternet";
+import PetDetails from "./pages/PetDetails/PetDetails";
 
 function App() {
   const router = createBrowserRouter([
@@ -37,6 +38,10 @@ function App() {
         {
           path: "/contact",
           element: <Contact />,
+        },
+        {
+          path: "/pet-details/:id",
+          element: <PetDetails />,
         },
       ],
     },
