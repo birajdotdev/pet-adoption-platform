@@ -1,14 +1,16 @@
 import { useAppSelector } from "@/features/store";
-import { Navigate } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 
-const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-  const isAuthenticated = useAppSelector((state) => state.auth.user);
+const ProtectedRoute = () => {
+  const user = useAppSelector((state) => state.auth.user);
 
-  if (!isAuthenticated) {
-    <Navigate to="/login" />;
-  }
+  const location = useLocation();
 
-  return <>{children}</>;
+  return user ? (
+    <Outlet />
+  ) : (
+    <Navigate to="/login" state={{ from: location }} replace />
+  );
 };
 
 export default ProtectedRoute;
