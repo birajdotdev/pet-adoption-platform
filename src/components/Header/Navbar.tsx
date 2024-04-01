@@ -2,6 +2,7 @@ import CustomButton from "../Buttons/CustomButton";
 import { Link, NavLink } from "react-router-dom";
 import ProfileDropDown from "./ProfileDropDown";
 import { useAppSelector } from "@/features/store";
+import logo from "../../assets/Image/logo.png";
 
 const className = ({
   isActive,
@@ -11,22 +12,27 @@ const className = ({
   isPending: boolean;
 }) =>
   isActive
-    ? "border-b-[3px] border-black font-bold"
+    ? "border-b-[3px] border-purple font-bold"
     : isPending
     ? "opacity-50"
     : "";
 
-const Navbar = () => {
+const Navbar = ({ isScrolling }: { isScrolling: boolean }) => {
   const user = useAppSelector((state) => state.auth.user);
 
   return (
-    <div className="bg-white shadow h-20 flex justify-between items-center px-20 sticky top-0 left-0 z-10">
+    <div
+      className={`bg-white ${
+        isScrolling && "shadow"
+      } h-20 flex justify-between items-center px-20 sticky top-0 left-0 z-20`}
+    >
       <div>
         <Link to="/">
-          <h1 className="text-3xl font-bold">Logo</h1>
+          {/* <h1 className="text-3xl font-bold">Logo</h1> */}
+          <img src={logo} alt="logo" className="h-12" />
         </Link>
       </div>
-      <div className="flex gap-8 text-lg font-semibold">
+      <div className="flex gap-8 text-lg font-semibold text-purple">
         <NavLink to="/" className={className}>
           <div>Home</div>
         </NavLink>
@@ -47,13 +53,16 @@ const Navbar = () => {
         <div className="flex gap-4">
           <Link to="/login">
             <CustomButton
-              text="Login"
-              className="rounded-full w-24"
-              variant="outline"
+              text="Log in"
+              className="rounded-full text-violet text-md font-semibold"
+              variant="ghost"
             />
           </Link>
           <Link to="/signup">
-            <CustomButton text="Signup" className="rounded-full w-24" />
+            <CustomButton
+              text="Signup"
+              className="rounded-full w-28 bg-violet hover:bg-violet-hover text-md font-semibold"
+            />
           </Link>
         </div>
       ) : (
