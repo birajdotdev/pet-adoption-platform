@@ -12,6 +12,7 @@ import {
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 import { logOut } from "@/features/slices/authSlice";
+import authService from "@/appwrite/auth";
 
 const ProfileDropDown = () => {
   const dispatch = useDispatch();
@@ -20,6 +21,7 @@ const ProfileDropDown = () => {
     dispatch(logOut());
     localStorage.removeItem("user");
     toast.success("Logged out successfully");
+    authService.logout();
   };
 
   return (

@@ -2,7 +2,7 @@
 
 const Footer = () => {
   return (
-    <footer className="bg-purple-900 text-white py-8 p-[40px] m-[75px] rounded-3xl">
+    <footer className="bg-violet text-white py-8 p-[40px] mx-20 my-10 rounded-3xl">
       <div className="container mx-auto flex flex-wrap justify-between">
         <div className="flex mb-1 mt-2 cursor-pointer">
           <h3 className="text-lg font-bold mr-4">About</h3>

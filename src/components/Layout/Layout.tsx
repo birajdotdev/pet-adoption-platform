@@ -5,7 +5,7 @@ import { ToastContainer } from "react-toastify";
 import { login } from "@/features/slices/authSlice";
 import authService from "@/appwrite/auth";
 import { useDispatch } from "react-redux";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const Layout = () => {
   const dispatch = useDispatch();
@@ -22,6 +22,25 @@ const Layout = () => {
     fetchUser();
   }, [dispatch]);
 
+  const [isScrolling, setIsScrolling] = useState(false);
+
+  useEffect(() => {
+    const scrollHandler = () => {
+      if (window.scrollY > 50) {
+        setIsScrolling(true);
+      } else {
+        setIsScrolling(false);
+      }
+    };
+
+    window.addEventListener("scroll", scrollHandler);
+
+    // Cleanup function to remove the event listener when the component unmounts
+    return () => {
+      window.removeEventListener("scroll", scrollHandler);
+    };
+  }, []);
+
   return (
     <>
       <ToastContainer
@@ -30,7 +49,7 @@ const Layout = () => {
         autoClose={2000}
         className="mt-14"
       />
-      <Navbar />
+      <Navbar isScrolling={isScrolling} />
       <main className="relative w-full h-fit px-20">
         <Outlet />
       </main>
