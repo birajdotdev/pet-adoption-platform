@@ -1,3 +1,5 @@
+
+
 const Footer = () => {
   return (
     <footer className="bg-purple-900 text-white py-8 p-[40px] m-[75px] rounded-3xl">
