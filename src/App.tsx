@@ -3,10 +3,8 @@ import "./App.css";
 import { useEffect, useState } from "react";
 import NoInternet from "./pages/NoInternet/NoInternet";
 import CustomRoutes from "./routes/CustomRoutes";
-import PetDetails from "./pages/PetDetails/PetDetails";
 
 function App() {
-
   const [online, setOnline] = useState(navigator.onLine);
 
   useEffect(() => {

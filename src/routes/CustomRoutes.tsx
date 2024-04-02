@@ -7,6 +7,7 @@ import AdoptionProcess from "@/pages/AdoptionProcess/AdoptionProcess";
 import Contact from "@/pages/Contact/Contact";
 import FindPet from "@/pages/FindPet/FindPet";
 import Home from "@/pages/Home/Home";
+import PetDetails from "@/pages/PetDetails/PetDetails";
 
 const CustomRoutes = () => (
   <Routes>
@@ -16,6 +17,7 @@ const CustomRoutes = () => (
       <Route path="adoption-process" element={<AdoptionProcess />} />
       <Route path="about-us" element={<AboutUs />} />
       <Route path="contact" element={<Contact />} />
+      <Route path="/pet-details/:id" element={<PetDetails/>} />
     </Route>
     <Route path="/login" element={<Login />} />
     <Route path="/signup" element={<Signup />} />
