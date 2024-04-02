@@ -17,7 +17,20 @@ module.exports = {
       },
     },
     extend: {
+      borderRadius: {
+        custom: "30% 70% 70% 30% / 30% 30% 70% 70%",
+      },
+      fontFamily: {
+        sans: ["Poppins", "sans-serif"],
+      },
       colors: {
+        violet: "#31135E",
+        "violet-hover": "#31135ec2",
+        purple: "#9400B8",
+        pink: "#EEA8FF",
+        lightBlue: "#BCF5F7",
+        "lightBlue-hover": "#BCF5F7c2",
+
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

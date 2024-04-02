@@ -66,8 +66,9 @@ function AdoptionProcess() {
         </h2>
       </div>
 
-      {processes.map((item) => (
+      {processes.map((item, index) => (
         <ProcessCard
+          key={index}
           img={item.img}
           number={item.number}
           title={item.title}
@@ -87,6 +88,7 @@ const ProcessCard = ({
   description,
   button,
   direction = "left",
+  ...props
 }: {
   img: string;
   number: string;
@@ -99,6 +101,7 @@ const ProcessCard = ({
     className={`flex gap-24 mb-20 ${
       direction === "right" ? "flex-row-reverse" : ""
     }`}
+    {...props}
   >
     <img
       src={img}
@@ -111,7 +114,10 @@ const ProcessCard = ({
       <p className="text-3xl mb-5 text-justify">{description}</p>
       {button && (
         <Link to="/find-a-pet">
-          <CustomButton text={button} className="rounded-full px-8 bg-purple-900 hover:bg-purple-700" />
+          <CustomButton
+            text={button}
+            className="rounded-full px-8 bg-purple-900 hover:bg-purple-700"
+          />
         </Link>
       )}
     </div>
