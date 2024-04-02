@@ -1,8 +1,8 @@
 import vision from "../../assets/IconsPng/vision.png";
 import mission from "../../assets/IconsPng/mission.png";
 import values from "../../assets/IconsPng/values.png";
-import img from "../../assets/image/brunette-brown-coat-walks-with-pug.jpg";
-import img1 from "../../assets/image/img2.jpg";
+import img from "../../assets/img/brunette-brown-coat-walks-with-pug.jpg";
+import img1 from "../../assets/img/img2.jpg";
 
 const AboutUs = () => {
   return (

@@ -1,30 +1,47 @@
+import { Link } from "react-router-dom";
+import logo from "../../assets/img/logo.png";
+import CustomButton from "../Buttons/CustomButton";
+
 const Footer = () => {
   return (
-    <footer className="bg-violet text-white py-8 p-[40px] mx-20 my-10 rounded-3xl">
+    <footer className="bg-violet text-white py-8 p-[40px] mx-20 my-14 rounded-3xl">
       <div className="container mx-auto flex flex-wrap justify-between">
-        <div className="flex mb-1 mt-2 cursor-pointer">
-          <h3 className="text-lg font-bold mr-4">About</h3>
-          <ul className="flex">
-            <li className="mr-4">Adopt</li>
-            <li className="mr-4">Donate</li>
-            <li className="mr-4">Gallery</li>
-            <li>Team</li>
+        <div className="flex flex-col gap-3 mb-1 mt-2 cursor-pointer">
+          <div>
+            <img className="w-auto h-[35px]" src={logo} alt="logo" />
+          </div>
+          <ul className="flex gap-5">
+            <Link to="/">
+              <li className="cursor-pointer">Home</li>
+            </Link>
+            <Link to="/find-a-pet">
+              <li className="cursor-pointer">Pets</li>
+            </Link>
+            <Link to="/adoption-process">
+              <li className="cursor-pointer">Adopt</li>
+            </Link>
+            <Link to="/about-us">
+              <li className="cursor-pointer">About</li>
+            </Link>
+            <Link to="/contact">
+              <li className="cursor-pointer">Contact</li>
+            </Link>
           </ul>
         </div>
-
         <div className="flex flex-col mb-4">
-          <h3 className="text-lg font-semibold mb-2">
+          <h3 className="text-sm font-normal mb-2">
             Subscribe to stay tuned for news and latest updates <br /> Let's do
             it!
           </h3>
           <div className="flex gap-5">
             <input
               type="email"
-              className="bg-gray-200 text-black rounded-full focus:outline-none placeholder:text-xl"
+              className="px-5 bg-gray-200 w-full text-black rounded-full focus:outline-none"
             />
-            <button className="bg-white hover:bg-[#EEA8FF] text-black px-4 py-2 rounded-full">
-              Subscribe
-            </button>
+            <CustomButton
+              text="Subscribe"
+              className="bg-white hover:bg-[#EEA8FF] text-black px-4 py-2 rounded-full"
+            />
           </div>
         </div>
       </div>
@@ -32,13 +49,13 @@ const Footer = () => {
       <hr className="border-white border-t-10 my-8 text-white" />
 
       <div className="container mx-auto flex flex-wrap justify-between">
-        <div className="mb-4 cursor-pointer">
+        <div>
           <ul className="flex">
-            <li className="mr-4">Privacy Policy</li>
-            <li className="mr-4">Terms of Use</li>
-            <li className="mr-4">Sales and Refunds</li>
-            <li className="mr-4">Legal</li>
-            <li className="mr-4">Site Map</li>
+            <li className="mr-4 cursor-pointer">Privacy Policy</li>
+            <li className="mr-4 cursor-pointer">Terms of Use</li>
+            <li className="mr-4 cursor-pointer">Sales and Refunds</li>
+            <li className="mr-4 cursor-pointer">Legal</li>
+            <li className="mr-4 cursor-pointer">Site Map</li>
           </ul>
         </div>
 
