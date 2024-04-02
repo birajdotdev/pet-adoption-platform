@@ -27,7 +27,7 @@ const SearchBar = ({ className }: { className?: string }) => {
       <div className={`${commonStyle} !border-r-0`}>
         <input type="text" placeholder="Size" className={commonInputStyle} />
       </div>
-      <button className="bg-violet hover:bg-violet-hover text-white text-xl w-[200px] px-10">
+      <button className="bg-violet hover:bg-violet-hover text-white text-xl w-[200px] px-10 transition duration-200 ease-in-out">
         Find a pet
       </button>
     </div>

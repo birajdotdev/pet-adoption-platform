@@ -2,7 +2,7 @@ import CustomButton from "../Buttons/CustomButton";
 import { Link, NavLink } from "react-router-dom";
 import ProfileDropDown from "./ProfileDropDown";
 import { useAppSelector } from "@/features/store";
-import logo from "../../assets/Image/logo.png";
+import logo from "../../assets/img/logo.png";
 
 const className = ({
   isActive,
