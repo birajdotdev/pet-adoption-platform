@@ -1,9 +1,9 @@
 import img from "../../assets/img/hero2.png";
-import hugimage from "../../assets/Image/hug.png";
+import hugimage from "../../assets/img/hug.png";
 import hug1 from "../../assets/img/doggy1.jpg";
 import hug2 from "../../assets/img/doggy2.jpg";
 import hug3 from "../../assets/img/doggy.jpg";
-import client from "../../assets/Image/dog-women.png";
+import client from "../../assets/img/dog-women.png";
 import { Link } from "react-router-dom";
 import PetCard from "@/components/Card/PetCard";
 import dog1 from "../../assets/img/pet1.jpg";
@@ -38,7 +38,7 @@ const pets = [
 
 const Home = () => {
   return (
-    <div>
+    <div className="flex flex-col gap-14">
       <div className="rounded-3xl overflow-hidden relative">
         <div className="flex justify-between items-center bg-[#EEA8FF] px-[100px] pt-10 pb-20">
           <div className="text-white flex flex-col gap-20 w-[51%]">
@@ -55,6 +55,7 @@ const Home = () => {
               className="h-full w-auto object-cover"
               src={img}
               alt="picture of a dog"
+              loading="lazy"
             />
           </div>
         </div>
@@ -92,12 +93,13 @@ const Home = () => {
           </div>
         </div>
       </div>
-      <div className="flex justify-between items-center bg-[#EEA8FF] gap-20 pr-[80px] pl-[20px] py-[10px] mt-[50px] h-fit rounded-3xl ">
+      <div className="flex justify-between items-center bg-[#EEA8FF] gap-20 pr-[80px] pl-[20px] py-[10px] h-fit rounded-3xl ">
         <div className="">
           <img
             className="h-[300px] w-[900px] object-contain"
             src={hugimage}
             alt="picture of hug "
+            loading="lazy"
           />
         </div>
         <div className="flex flex-col gap-10 font-medium">
@@ -112,12 +114,13 @@ const Home = () => {
           />
         </div>
       </div>
-      <div className="flex justify-between py-[75px]">
+      <div className="flex justify-between">
         <div className="flex w-fit gap-5">
           <img
             className="h-[420px] w-[300px] object-cover object-center rounded-3xl"
             src={hug1}
             alt="hugging"
+            loading="lazy"
           />
           <div className="flex flex-col justify-between">
             <img className="w-[300px] rounded-3xl" src={hug2} alt="hugging" />
@@ -125,6 +128,7 @@ const Home = () => {
               className="w-[300px] rounded-3xl border"
               src={hug3}
               alt="hugging"
+              loading="lazy"
             />
           </div>
         </div>
@@ -147,7 +151,7 @@ const Home = () => {
           </Link>
         </div>
       </div>
-      <div className="flex justify-between bg-[#F6F5F5] px-[80px] py-[50px] rounded-3xl mb-2">
+      <div className="flex justify-between bg-[#F6F5F5] px-[80px] py-[50px] rounded-3xl">
         <div className="w-[430px] flex flex-col justify-between">
           <div>
             <hr className="border-pink border-[2px] w-28 mb-3" />
@@ -171,6 +175,7 @@ const Home = () => {
             className="h-[330px] w-[500px] object-cover rounded-3xl"
             src={client}
             alt="client image"
+            loading="lazy"
           />
         </div>
       </div>
