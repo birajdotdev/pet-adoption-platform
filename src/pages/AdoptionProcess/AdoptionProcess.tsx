@@ -30,7 +30,7 @@ const processes = [
   {
     img: "src/assets/img/4.jpg",
     number: "04.",
-    title: "Collect your new dog",
+    title: "Collect your new dog!",
     description:
       "When everyone is happy, your newest family member will be signed over!",
     direction: "right",
@@ -39,14 +39,14 @@ const processes = [
 
 function AdoptionProcess() {
   return (
-    <div>
-      <div className="bg-purple-200 p-20 rounded-2xl h-fit flex items-center">
+    <div className="flex flex-col gap-16">
+      <div className="bg-purple-200 bg-[#eea8ff81] pl-16 rounded-3xl h-fit flex justify-between items-center">
         <div className="flex flex-col gap-32">
-          <h1 className="text-6xl text-purple-900 font-bold">
+          <h1 className="text-5xl leading-normal text-[#000000ce] font-bold">
             Looking to adopt
             <br /> a furry friend?
           </h1>
-          <p className="text-4xl font-serif">
+          <p className="text-3xl">
             You landed in the right place!
             <br /> Check our 'how to adopt' section.
           </p>
@@ -54,29 +54,32 @@ function AdoptionProcess() {
         <div>
           <img
             src="src/assets/img/dogs-removebg-preview.png"
-            className="w-900 h-80 mr-5 ml-20"
+            className="w-900 h-[500px] w-auto mr-5 ml-20"
             alt="Puppy"
           />
         </div>
       </div>
-
-      <div className="py-10">
-        <h2 className="text-5xl text-purple-900 mb-10 font-bold">
-          Adoption Process
-        </h2>
+      <div className="px-16">
+        <div className="flex flex-col gap-5">
+          <hr className="border-pink border-[2px] w-20" />
+          <h2 className="text-4xl mb-16 text-[#000000ce] font-bold">
+            Adoption Process
+          </h2>
+        </div>
+        <div className="flex flex-col gap-24">
+          {processes.map((item, index) => (
+            <ProcessCard
+              key={index}
+              img={item.img}
+              number={item.number}
+              title={item.title}
+              description={item.description}
+              button={item.button}
+              direction={item.direction}
+            />
+          ))}
+        </div>
       </div>
-
-      {processes.map((item, index) => (
-        <ProcessCard
-          key={index}
-          img={item.img}
-          number={item.number}
-          title={item.title}
-          description={item.description}
-          button={item.button}
-          direction={item.direction}
-        />
-      ))}
     </div>
   );
 }
@@ -98,25 +101,34 @@ const ProcessCard = ({
   direction?: string;
 }) => (
   <div
-    className={`flex gap-24 mb-20 ${
-      direction === "right" ? "flex-row-reverse" : ""
-    }`}
+    className={`flex gap-24 ${direction === "right" ? "flex-row-reverse" : ""}`}
     {...props}
   >
     <img
       src={img}
-      className="w-72 h-72 rounded-full object-cover"
+      className="w-[20rem] h-[20rem] rounded-full object-cover"
       alt="Puppy"
     />
     <div>
-      <h1 className="text-purple-900 text-5xl font-black mb-5">{number}</h1>
-      <h3 className="text-purple-900 text-4xl font-bold mb-5">{title}</h3>
-      <p className="text-3xl mb-5 text-justify">{description}</p>
+      <h1 className="text-violet text-6xl font-bold mb-5">{number}</h1>
+      <h3 className="text-violet text-4xl font-semibold mb-5">{title}</h3>
+      {number === "02." ? (
+        <p className="text-3xl leading-snug mb-5 font-medium">
+          Fill out the{" "}
+          <Link to="/application-form" className="text-purple">
+            application form
+          </Link>{" "}
+          and contact the center about the dog you'd like to be rehomed and
+          arrange a visit.
+        </p>
+      ) : (
+        <p className="text-3xl leading-snug mb-5 font-medium">{description}</p>
+      )}
       {button && (
         <Link to="/find-a-pet">
           <CustomButton
             text={button}
-            className="rounded-full px-8 bg-purple-900 hover:bg-purple-700"
+            className="rounded-full text-lg px-10 py-6 bg-violet hover:bg-violet-hover"
           />
         </Link>
       )}
