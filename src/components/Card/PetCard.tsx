@@ -16,7 +16,7 @@ const PetCard = ({
   views: string;
 }) => {
   return (
-    <Link to={`/details/:${id}`}>
+    <Link to={`/details/:${id}`} className="w-fit">
       <Card
         style={{ backgroundImage: `url(${img})` }}
         className="w-[300px] h-[400px] bg-cover bg-center bg-no-repeat flex flex-col hover:shadow-md rounded-3xl overflow-hidden"

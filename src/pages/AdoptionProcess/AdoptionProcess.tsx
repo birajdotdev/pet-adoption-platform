@@ -3,36 +3,36 @@ import { Link } from "react-router-dom";
 
 const processes = [
   {
-    img: "src/assets/image/puppy.jpg",
+    img: "src/assets/img/dog-women.png",
     number: "01.",
     title: "Find a dog or a puppy online",
     description:
-      " Choose the dog you want to adopt and check the details such as age, sex, breed, and who the dog may live with.",
+      "Choose the dog you want to adopt and check the details such as age, sex, breed, and who the dog may live with.",
     button: "Find a pet",
     direction: "left",
   },
   {
-    img: "src/assets/image/application.jpg",
+    img: "src/assets/img/application.jpg",
     number: "02.",
-    title: " Application Form",
+    title: "Application Form",
     description:
-      "  Fill out the application form and contact the center about the dog you'd like to be rehomed and arrange a visit.",
+      "Fill out the application form and contact the center about the dog you'd like to be rehomed and arrange a visit.",
     direction: "right",
   },
   {
-    img: "src/assets/image/3.jpg",
+    img: "src/assets/img/3.jpg",
     number: "03.",
-    title: " Get to know your chosen one!",
+    title: "Get to know your chosen one!",
     description:
-      "    If everyone agrees the dog you've chosen is the right fit, it's time to get to know each other!",
+      "If everyone agrees the dog you've chosen is the right fit, it's time to get to know each other!",
     direction: "left",
   },
   {
-    img: "src/assets/image/4.jpg",
+    img: "src/assets/img/4.jpg",
     number: "04.",
-    title: " Collect your new dog",
+    title: "Collect your new dog",
     description:
-      "  When everyone is happy, your newest family member will be signed over!",
+      "When everyone is happy, your newest family member will be signed over!",
     direction: "right",
   },
 ];
@@ -53,7 +53,7 @@ function AdoptionProcess() {
         </div>
         <div>
           <img
-            src="src/assets/image/dogs-removebg-preview.png"
+            src="src/assets/img/dogs-removebg-preview.png"
             className="w-900 h-80 mr-5 ml-20"
             alt="Puppy"
           />
