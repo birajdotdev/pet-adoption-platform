@@ -11,6 +11,7 @@ import HomeIcon from "@/assets/Icons/HomeIcon";
 import PawIcon from "@/assets/Icons/PawIcon";
 import BirthdayIcon from "@/assets/Icons/BirthdayIcon";
 import CustomLink from "@/components/Link/CustomLink";
+import ImageComponent from "@/components/Image/ImageComponent";
 
 const PetDetails = () => {
   const petDetails = [
@@ -66,19 +67,17 @@ const PetDetails = () => {
         </div>
         <div className="flex justify-center px-10 h-[360px] gap-10 absolute top-[45rem]">
           <div className="flex-1">
-            <img
+            <ImageComponent
               src={st}
               alt="Roger"
               className="rounded-3xl w-full h-full object-cover"
-              loading="lazy"
             />
           </div>
           <div className="flex-1">
-            <img
+            <ImageComponent
               src={steating}
               alt="Roger"
               className="rounded-3xl w-full h-full object-cover"
-              loading="lazy"
             />
           </div>
         </div>

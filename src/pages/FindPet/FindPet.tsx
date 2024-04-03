@@ -4,6 +4,7 @@ import dog1 from "../../assets/img/doggy1.jpg";
 import dog2 from "../../assets/img/4.jpg";
 import dog3 from "../../assets/img/doggy2.jpg";
 import SearchBar from "@/components/Search/SearchBar";
+import ImageComponent from "@/components/Image/ImageComponent";
 
 const pets = [
   {
@@ -152,11 +153,10 @@ const FindPet = () => {
   return (
     <div className="flex flex-col gap-24">
       <div className="w-full h-[400px] relative">
-        <img
+        <ImageComponent
           src={hero}
           alt="Dog Smiling"
           className="w-full h-full object-cover rounded-3xl"
-          loading="lazy"
         />
         <div className="absolute inset-0 bg-pink opacity-50 rounded-3xl"></div>
         <SearchBar className="absolute top-1/2 left-1/2 transform -translate-x-1/2 translate-y-[10rem] z-10" />
