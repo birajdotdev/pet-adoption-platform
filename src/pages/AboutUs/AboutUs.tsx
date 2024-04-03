@@ -3,6 +3,7 @@ import mission from "../../assets/IconsPng/mission.png";
 import values from "../../assets/IconsPng/values.png";
 import img from "../../assets/img/brunette-brown-coat-walks-with-pug.jpg";
 import img1 from "../../assets/img/img2.jpg";
+import ImageComponent from "@/components/Image/ImageComponent";
 
 const AboutUs = () => {
   return (
@@ -11,7 +12,7 @@ const AboutUs = () => {
       <div className="w-full lg:w-[55%] mb-8 lg:mb-0 pr-4">
         <div className="flex justify-between w-full mb-8">
           <div className="flex items-center gap-3">
-            <img src={vision} alt="vision icon" className="mr-4" />
+            <ImageComponent src={vision} alt="vision icon" className="mr-4" />
             <div className="flex flex-col  text-purple-900">
               <h1 className="font-semibold text-5xl mb-4">Our Vision</h1>
               <p className="text-justify text-xl font-serif">
@@ -28,7 +29,7 @@ const AboutUs = () => {
         {/* Mission Section */}
         <div className="flex justify-between w-full mb-8">
           <div className="flex items-center gap-3">
-            <img src={mission} alt="mission icon" className="mr-4" />
+            <ImageComponent src={mission} alt="mission icon" className="mr-4" />
             <div className="flex flex-col  text-purple-900">
               <h1 className="font-semibold text-5xl mb-4">Our Mission</h1>
               <p className="text-justify text-xl font-serif ">
@@ -46,7 +47,7 @@ const AboutUs = () => {
         {/* Values Section */}
         <div className="flex justify-between w-full">
           <div className="flex items-center gap-3">
-            <img src={values} alt="values icon" className="mr-4 " />
+            <ImageComponent src={values} alt="values icon" className="mr-4 " />
             <div className="flex flex-col   text-purple-900">
               <h1 className="font-semibold text-5xl mb-4">Our Values</h1>
               <p className="text-justify text-xl font-serif">
@@ -65,8 +66,16 @@ const AboutUs = () => {
 
       {/* Image Section */}
       <div className="hidden lg:block w-[45%] pl-4 ">
-        <img src={img} alt="image" className="w-full mt-4 mb-4 rounded-full " />
-        <img src={img1} alt="another image" className="w-full rounded-full" />
+        <ImageComponent
+          src={img}
+          alt="image"
+          className="w-full mt-4 mb-4 rounded-full "
+        />
+        <ImageComponent
+          src={img1}
+          alt="another image"
+          className="w-full rounded-full"
+        />
       </div>
     </div>
   );
