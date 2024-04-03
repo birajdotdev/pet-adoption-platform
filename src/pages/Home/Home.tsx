@@ -141,7 +141,7 @@ const Home = () => {
             of adopting can seem difficult or overwhelming but we are here to
             help.
           </p>
-          <CustomLink text="How it works? >" to="/find-a-pet" />
+          <CustomLink text="How it works? >" to="/adoption-process" />
         </div>
       </div>
       <div className="flex justify-between bg-[#F6F5F5] px-[80px] py-[50px] rounded-3xl">
