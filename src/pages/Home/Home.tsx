@@ -11,6 +11,7 @@ import dog3 from "../../assets/img/pet2.jpg";
 import SearchBar from "@/components/Search/SearchBar";
 import CustomButton from "@/components/Buttons/CustomButton";
 import CustomLink from "@/components/Link/CustomLink";
+import ImageComponent from "@/components/Image/ImageComponent";
 
 const pets = [
   {
@@ -51,11 +52,10 @@ const Home = () => {
             </p>
           </div>
           <div className="w-[400px] h-[400px] bg-gradient-to-bl from-[#BC85EF] via-[#F379A8] to-[#EEBEA2] rounded-full flex justify-center">
-            <img
+            <ImageComponent
               className="h-full w-auto object-cover"
               src={img}
               alt="picture of a dog"
-              loading="lazy"
             />
           </div>
         </div>
@@ -91,11 +91,10 @@ const Home = () => {
       </div>
       <div className="flex justify-between items-center bg-[#EEA8FF] gap-20 pr-[80px] pl-[20px] py-[10px] h-fit rounded-3xl ">
         <div className="">
-          <img
+          <ImageComponent
             className="h-[300px] w-[900px] object-contain"
             src={hugimage}
             alt="picture of hug "
-            loading="lazy"
           />
         </div>
         <div className="flex flex-col gap-10 font-medium">
@@ -112,19 +111,21 @@ const Home = () => {
       </div>
       <div className="flex justify-between">
         <div className="flex w-fit gap-5">
-          <img
+          <ImageComponent
             className="h-[420px] w-[300px] object-cover object-center rounded-3xl"
             src={hug1}
             alt="hugging"
-            loading="lazy"
           />
           <div className="flex flex-col justify-between">
-            <img className="w-[300px] rounded-3xl" src={hug2} alt="hugging" />
-            <img
+            <ImageComponent
+              className="w-[300px] rounded-3xl"
+              src={hug2}
+              alt="hugging"
+            />
+            <ImageComponent
               className="w-[300px] rounded-3xl border"
               src={hug3}
               alt="hugging"
-              loading="lazy"
             />
           </div>
         </div>
@@ -163,11 +164,10 @@ const Home = () => {
           </div>
         </div>
         <div className="w-fit">
-          <img
+          <ImageComponent
             className="h-[330px] w-[500px] object-cover rounded-3xl"
             src={client}
             alt="client image"
-            loading="lazy"
           />
         </div>
       </div>

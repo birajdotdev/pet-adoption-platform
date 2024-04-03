@@ -1,10 +1,11 @@
+import ImageComponent from "@/components/Image/ImageComponent";
 import contactimg from "../../assets/img/contact.png";
 
 const Contact = () => {
   return (
     <div className="bg-gray-100 rounded-3xl p-[30px] pt-14 flex gap-20 mt-10">
       <div className="w-[40%]">
-        <img src={contactimg} alt="contactimg" />
+        <ImageComponent src={contactimg} alt="contactimg" />
       </div>
       <div className="w-[60%] ">
         <h1 className="text-3xl">

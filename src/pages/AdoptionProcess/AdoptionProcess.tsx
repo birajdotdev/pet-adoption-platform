@@ -1,4 +1,5 @@
 import CustomButton from "@/components/Buttons/CustomButton";
+import ImageComponent from "@/components/Image/ImageComponent";
 import { Link } from "react-router-dom";
 
 const processes = [
@@ -52,11 +53,10 @@ function AdoptionProcess() {
           </p>
         </div>
         <div>
-          <img
+          <ImageComponent
             src="src/assets/img/dogs-removebg-preview.png"
             className="w-900 h-[500px] w-auto mr-5 ml-20"
             alt="Puppy"
-            loading="lazy"
           />
         </div>
       </div>
@@ -105,11 +105,10 @@ const ProcessCard = ({
     className={`flex gap-24 ${direction === "right" ? "flex-row-reverse" : ""}`}
     {...props}
   >
-    <img
+    <ImageComponent
       src={img}
       className="w-[20rem] h-[20rem] rounded-full object-cover"
       alt="Puppy"
-      loading="lazy"
     />
     <div>
       <h1 className="text-violet text-6xl font-bold mb-5">{number}</h1>
