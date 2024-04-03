@@ -5,9 +5,9 @@ const processes = [
   {
     img: "src/assets/img/dog-women.png",
     number: "01.",
-    title: "Find a dog or a puppy online",
+    title: "Find a pet online",
     description:
-      "Choose the dog you want to adopt and check the details such as age, sex, breed, and who the dog may live with.",
+      "Choose the pet you want to adopt and check the details such as age, sex, breed, and who the pet may live with.",
     button: "Find a pet",
     direction: "left",
   },
@@ -16,7 +16,7 @@ const processes = [
     number: "02.",
     title: "Application Form",
     description:
-      "Fill out the application form and contact the center about the dog you'd like to be rehomed and arrange a visit.",
+      "Fill out the application form and contact the center about the pet you'd like to be rehomed and arrange a visit.",
     direction: "right",
   },
   {
@@ -24,13 +24,13 @@ const processes = [
     number: "03.",
     title: "Get to know your chosen one!",
     description:
-      "If everyone agrees the dog you've chosen is the right fit, it's time to get to know each other!",
+      "If everyone agrees the pet you've chosen is the right fit, it's time to get to know each other!",
     direction: "left",
   },
   {
     img: "src/assets/img/4.jpg",
     number: "04.",
-    title: "Collect your new dog!",
+    title: "Collect your new pet!",
     description:
       "When everyone is happy, your newest family member will be signed over!",
     direction: "right",
@@ -56,6 +56,7 @@ function AdoptionProcess() {
             src="src/assets/img/dogs-removebg-preview.png"
             className="w-900 h-[500px] w-auto mr-5 ml-20"
             alt="Puppy"
+            loading="lazy"
           />
         </div>
       </div>
@@ -108,6 +109,7 @@ const ProcessCard = ({
       src={img}
       className="w-[20rem] h-[20rem] rounded-full object-cover"
       alt="Puppy"
+      loading="lazy"
     />
     <div>
       <h1 className="text-violet text-6xl font-bold mb-5">{number}</h1>
@@ -115,7 +117,10 @@ const ProcessCard = ({
       {number === "02." ? (
         <p className="text-3xl leading-snug mb-5 font-medium">
           Fill out the{" "}
-          <Link to="/application-form" className="text-purple">
+          <Link
+            to="/application-form"
+            className="text-purple hover:underline transition-all duration-300 ease-in-out"
+          >
             application form
           </Link>{" "}
           and contact the center about the dog you'd like to be rehomed and
