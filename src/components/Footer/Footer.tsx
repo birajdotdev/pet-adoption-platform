@@ -4,7 +4,7 @@ import CustomButton from "../Buttons/CustomButton";
 
 const Footer = () => {
   return (
-    <footer className="bg-violet text-white py-8 p-[40px] mx-20 my-14 rounded-3xl">
+    <footer className="bg-violet text-white py-8 p-[40px]  my-14 rounded-3xl">
       <div className="container mx-auto flex flex-wrap justify-between">
         <div className="flex flex-col gap-3 mb-1 mt-2 cursor-pointer">
           <div>

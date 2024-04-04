@@ -60,7 +60,7 @@ const Home = () => {
           </div>
         </div>
         <SearchBar className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-[10.5rem] z-10" />
-        <div className="bg-slate-100 flex flex-col gap-10 w-[50] px-[100px] pt-[100px] pb-[50px]">
+        <div className="bg-[#F6F5F5] flex flex-col gap-10 w-[50] px-[100px] pt-[100px] pb-[50px]">
           <div className="flex">
             <div className="w-2/3">
               <h1 className=" text-3xl font-bold text-slate-700">
@@ -90,7 +90,7 @@ const Home = () => {
         </div>
       </div>
       <div className="flex justify-between items-center bg-[#EEA8FF] gap-20 pr-[80px] pl-[20px] py-[10px] h-fit rounded-3xl ">
-        <div className="">
+        <div>
           <ImageComponent
             className="h-[300px] w-[900px] object-contain"
             src={hugimage}

@@ -20,7 +20,7 @@ const Layout = () => {
     };
 
     fetchUser();
-  }, [dispatch]);
+  }, []);
 
   const [isScrolling, setIsScrolling] = useState(false);
 
@@ -50,10 +50,10 @@ const Layout = () => {
         className="mt-14"
       />
       <Navbar isScrolling={isScrolling} />
-      <main className="relative w-full h-fit px-20">
+      <main className="relative w-full h-fit px-10 max-w-screen-xl mx-auto">
         <Outlet />
+        <Footer />
       </main>
-      <Footer />
     </>
   );
 };
