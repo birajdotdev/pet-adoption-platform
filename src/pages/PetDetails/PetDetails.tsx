@@ -1,13 +1,13 @@
 import st from "../../assets/img/st.jpg";
 import steating from "../../assets/img/st eating.jpg";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import CustomButton from "@/components/Buttons/CustomButton";
 import LoveIcon from "@/assets/Icons/LoveIcon";
 import { ReactNode } from "react";
 import DogIcon from "@/assets/Icons/DogIcon";
 import SexIcon from "@/assets/Icons/SexIcon";
 import LocationIcon from "@/assets/Icons/LocationIcon";
-import HomeIcon from "@/assets/Icons/HomeIcon";
+import HealthIcon from "@/assets/Icons/HealthIcon";
 import PawIcon from "@/assets/Icons/PawIcon";
 import BirthdayIcon from "@/assets/Icons/BirthdayIcon";
 import CustomLink from "@/components/Link/CustomLink";
@@ -31,9 +31,9 @@ const PetDetails = () => {
       description: "London",
     },
     {
-      icon: <HomeIcon />,
-      title: "May Live With",
-      description: "Roger likes children and is good friends with cats.",
+      icon: <HealthIcon />,
+      title: "Health",
+      description: "Healthy",
     },
     {
       icon: <PawIcon />,
@@ -47,9 +47,11 @@ const PetDetails = () => {
     },
   ];
 
+  const { id } = useParams<{ id: string }>();
+
   return (
     <div>
-      <div className="rounded-3xl overflow-hidden mt-5 relative">
+      <div className="rounded-3xl overflow-hidden relative">
         <div className="bg-pink px-8 pt-16 pb-72">
           <div className="text-black text-5xl font-bold mb-16 text-center">
             <p>About Roger</p>
@@ -65,7 +67,7 @@ const PetDetails = () => {
             ))}
           </div>
         </div>
-        <div className="flex justify-center px-10 h-[360px] gap-10 absolute top-[45rem]">
+        <div className="flex justify-center px-10 h-[360px] gap-10 absolute top-[43rem]">
           <div className="flex-1">
             <ImageComponent
               src={st}
@@ -97,26 +99,24 @@ const PetDetails = () => {
               here to help.
             </p>
             <div className="flex flex-col gap-5 w-1/2">
-              <Link to="/path-me">
+              <Link to="/visit-form">
                 <CustomButton
                   text="Book a visit"
                   className="bg-lightBlue hover:bg-lightBlue-hover py-8 w-full text-lg text-black rounded-full"
                 />
               </Link>
-              <Link to="/path-me">
+              <Link to={`/enquiry-form/${id}`}>
                 <CustomButton
                   text="Enquire about Roger"
                   className="py-8 w-full text-lg text-black  rounded-full border-black border"
                   variant="outline"
                 />
               </Link>
-              <Link to="/path-me">
-                <CustomButton
-                  text="Add to favourties"
-                  className="bg-violet hover:bg-violet-hover justify-start py-8 text-lg !gap-[100px] text-white rounded-full"
-                  icon={<LoveIcon height="50" width="50" />}
-                />
-              </Link>
+              <CustomButton
+                text="Add to favourties"
+                className="bg-violet hover:bg-violet-hover justify-start py-8 text-lg !gap-[100px] text-white rounded-full"
+                icon={<LoveIcon height="50" width="50" />}
+              />
             </div>
           </div>
           <div className="flex flex-col gap-6 shadow-md mt-14 pt-14 px-14 pb-9 bg-[#eea8ff81] rounded-3xl">
