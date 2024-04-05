@@ -51,7 +51,7 @@ const Home = () => {
               adoption.
             </p>
           </div>
-          <div className="w-[400px] h-[400px] bg-gradient-to-bl from-[#BC85EF] via-[#F379A8] to-[#EEBEA2] rounded-full flex justify-center">
+          <div className="w-[400px] h-[400px] bg-gradient-to-bl from-[#BC85EF] via-[#F379A8] to-[#EEBEA2] rounded-full overflow-hidden flex justify-center">
             <ImageComponent
               className="h-full w-auto object-cover"
               src={img}
@@ -118,12 +118,12 @@ const Home = () => {
           />
           <div className="flex flex-col justify-between">
             <ImageComponent
-              className="w-[300px] rounded-3xl"
+              className="w-[300px] h-[200px] rounded-3xl"
               src={hug2}
               alt="hugging"
             />
             <ImageComponent
-              className="w-[300px] rounded-3xl border"
+              className="w-[300px] h-[200px] rounded-3xl border"
               src={hug3}
               alt="hugging"
             />
