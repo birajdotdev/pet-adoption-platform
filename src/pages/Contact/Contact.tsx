@@ -4,9 +4,13 @@ import CustomButton from "@/components/Buttons/CustomButton";
 
 const Contact = () => {
   return (
-    <div className="bg-[#F6F5F5] rounded-3xl pr-14 flex items-center">
+    <div className="bg-[#F6F5F5] border rounded-3xl pr-14 flex items-center overflow-hidden">
       <div className="w-1/2">
-        <ImageComponent src={contact} alt="contactimg" />
+        <ImageComponent
+          src={contact}
+          alt="contactimg"
+          className="w-full h-[600px]"
+        />
       </div>
       <div className="w-1/2 flex flex-col gap-6">
         <p className=" font-extralight text-2xl text-gray-500">

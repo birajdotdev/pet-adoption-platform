@@ -1,34 +1,64 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 
-export default function ImageComponent({
-  src,
-  alt,
-  className,
-}: {
-  src: string;
-  alt: string;
-  className?: string;
-}) {
-  const [imageLoaded, setImageLoaded] = useState<boolean>(false);
-  useEffect(() => {
-    const img = new Image();
-    img.onload = () => {
-      setImageLoaded(true);
-    };
-    img.src = src;
-  }, [src]);
+const ImageComponent = React.memo(
+  ({
+    src,
+    alt,
+    className,
+  }: {
+    src: string;
+    alt: string;
+    className?: string;
+  }) => {
+    const [imageLoaded, setImageLoaded] = useState<boolean>(false);
+    const imgRef = useRef<HTMLImageElement | null>(null);
+    const loadedImageRef = useRef<string | null>(null);
+    const observerRef = useRef<IntersectionObserver | null>(null);
 
-  return imageLoaded ? (
-    <img
-      className={className == null ? "" : `object-cover ${className}`}
-      src={src}
-      onLoad={() => {
-        setImageLoaded(true);
-      }}
-      alt={alt}
-      loading="lazy"
-    />
-  ) : (
-    <div className={`${className} !bg-gray-200`}></div>
-  );
-}
+    useEffect(() => {
+      const img = imgRef.current;
+
+      if (img && !loadedImageRef.current) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                img.src = src;
+                img.onload = () => {
+                  setImageLoaded(true);
+                  loadedImageRef.current = src;
+                  observerRef.current?.unobserve(img);
+                };
+                observerRef.current?.unobserve(img);
+              }
+            });
+          },
+          { rootMargin: "200px" }
+        );
+        observerRef.current = observer;
+        observer.observe(img);
+      }
+
+      return () => {
+        observerRef.current?.disconnect();
+      };
+    }, [src]);
+
+    return (
+      <img
+        ref={imgRef}
+        className={`${className} ${
+          imageLoaded ? "object-cover" : "bg-gray-200"
+        }`}
+        src={
+          loadedImageRef.current ||
+          "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
+        }
+        alt={alt}
+        loading="lazy"
+      />
+    );
+  }
+);
+
+export default ImageComponent;
