@@ -1,14 +1,16 @@
-import Login from "@/pages/Login/Login";
-import Signup from "@/pages/Signup/Signup";
 import { Route, Routes } from "react-router-dom";
 import Layout from "@/components/Layout/Layout";
-import AboutUs from "@/pages/AboutUs/AboutUs";
-import AdoptionProcess from "@/pages/AdoptionProcess/AdoptionProcess";
-import Contact from "@/pages/Contact/Contact";
-import FindPet from "@/pages/FindPet/FindPet";
-import Home from "@/pages/Home/Home";
-import PetDetails from "@/pages/PetDetails/PetDetails";
 import ProtectedRoute from "./ProtectedRoute";
+import {
+  Login,
+  Signup,
+  AboutUs,
+  AdoptionProcess,
+  Contact,
+  FindPet,
+  Home,
+  PetDetails,
+} from "@/pages";
 
 const CustomRoutes = () => (
   <Routes>
