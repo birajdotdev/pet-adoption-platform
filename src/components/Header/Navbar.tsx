@@ -1,8 +1,8 @@
 import CustomButton from "../Buttons/CustomButton";
 import { Link, NavLink } from "react-router-dom";
-import ProfileDropDown from "./ProfileDropDown";
 import { useAppSelector } from "@/features/store";
 import logo from "../../assets/img/logo.png";
+import Profile from "./Profile";
 
 const className = ({
   isActive,
@@ -66,13 +66,7 @@ const Navbar = ({ isScrolling }: { isScrolling: boolean }) => {
             </Link>
           </div>
         ) : (
-          <div className="flex items-center gap-2">
-            <ProfileDropDown />
-            <div className="flex flex-col">
-              <h1 className="text-xl font-medium">{user?.name}</h1>
-              <span className="text-slate-600">{user?.role}</span>
-            </div>
-          </div>
+          <Profile name={user?.name} role={user?.role} />
         )}
       </div>
     </div>

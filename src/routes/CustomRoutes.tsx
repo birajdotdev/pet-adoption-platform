@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router-dom";
-import Layout from "@/components/Layout/Layout";
+import Layout from "@/layout/Layout";
 import ProtectedRoute from "./ProtectedRoute";
 import {
   Login,
@@ -11,6 +11,7 @@ import {
   Home,
   PetDetails,
 } from "@/pages";
+import AdminLayout from "@/layout/AdminLayout";
 
 const CustomRoutes = () => (
   <Routes>
@@ -30,10 +31,13 @@ const CustomRoutes = () => (
     </Route>
     {/* Admin Paths */}
     <Route element={<ProtectedRoute />}>
-      <Route path="/admin/">
+      <Route path="/admin/" element={<AdminLayout />}>
         <Route path="" element={<h1>Dashboard</h1>} />
         <Route path="pets" element={<h1>Pets</h1>} />
         <Route path="users" element={<h1>Users</h1>} />
+        <Route path="pets-enquiry" element={<h1>Pets Enquiry</h1>} />
+        <Route path="visit-book" element={<h1>Visit Book</h1>} />
+        <Route path="subscribers" element={<h1>Subscribers</h1>} />
       </Route>
     </Route>
     <Route path="/login" element={<Login />} />

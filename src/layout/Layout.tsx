@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
-import Footer from "../Footer/Footer";
-import Navbar from "../Header/Navbar";
+import Footer from "../components/Footer/Footer";
+import Navbar from "../components/Header/Navbar";
 import { ToastContainer } from "react-toastify";
 import { login } from "@/features/slices/authSlice";
 import authService from "@/appwrite/auth";
