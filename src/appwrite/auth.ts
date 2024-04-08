@@ -51,8 +51,8 @@ export class AuthService {
     try {
       return await this.account.createOAuth2Session(
         "google",
-        "http://localhost:5173",
-        "http://localhost:5173/login"
+        conf.productionUrl,
+        `${conf.productionUrl}/login`
       );
     } catch (error) {
       throw error;
@@ -63,8 +63,8 @@ export class AuthService {
     try {
       return await this.account.createOAuth2Session(
         "microsoft",
-        "http://localhost:5173",
-        "http://localhost:5173/login"
+        conf.productionUrl,
+        `${conf.productionUrl}/login`
       );
     } catch (error) {
       throw error;
@@ -75,8 +75,8 @@ export class AuthService {
     try {
       return await this.account.createOAuth2Session(
         "github",
-        "http://localhost:5173",
-        "http://localhost:5173/login"
+        conf.productionUrl,
+        `${conf.productionUrl}/login`
       );
     } catch (error) {
       throw error;
