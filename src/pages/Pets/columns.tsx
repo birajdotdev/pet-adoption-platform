@@ -100,7 +100,8 @@ export const columns: ColumnDef<PetType>[] = [
     cell: ({ row }) => <div>{row.getValue("age")}</div>,
   },
   {
-    accessorKey: "Actions",
+    accessorKey: "actions",
+    header: () => <div>Actions</div>,
     id: "actions",
     cell: ({ row }) => {
       const pet = row.original;

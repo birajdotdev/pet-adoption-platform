@@ -53,7 +53,7 @@ export function DataTable<TData, TValue>({
   });
 
   return (
-    <div className="flex flex-col bg-white px-4 rounded-xl shadow flex-1 overflow-hidden">
+    <div className="flex flex-col bg-white px-4 rounded-xl shadow flex-1">
       <div className="flex justify-between items-center py-4">
         <h1 className="text-2xl font-semibold">Pets List</h1>
         <div className="flex items-center gap-4">
@@ -76,9 +76,14 @@ export function DataTable<TData, TValue>({
           </Button>
         </div>
       </div>
-      <div className="rounded-md border h-full max-h-[350px] overflow-y-auto relative">
+      <div
+        style={{
+          maxHeight: "calc(100vh - 336px)",
+        }}
+        className="rounded-md border overflow-y-auto relative"
+      >
         <Table>
-          <TableHeader className="sticky top-0 left-0 z-10">
+          <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => {
