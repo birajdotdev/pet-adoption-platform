@@ -1,10 +1,15 @@
 import CustomButton from "@/components/Buttons/CustomButton";
 import ImageComponent from "@/components/Image/ImageComponent";
 import { Link } from "react-router-dom";
+import hero from "../../assets/img/dogs-removebg-preview.png";
+import img1 from "../../assets/img/dog-women.png";
+import img2 from "../../assets/img/application.jpg";
+import img3 from "../../assets/img/3.jpg";
+import img4 from "../../assets/img/4.jpg";
 
 const processes = [
   {
-    img: "src/assets/img/dog-women.png",
+    img: img1,
     number: "01.",
     title: "Find a pet online",
     description:
@@ -13,7 +18,7 @@ const processes = [
     direction: "left",
   },
   {
-    img: "src/assets/img/application.jpg",
+    img: img2,
     number: "02.",
     title: "Application Form",
     description:
@@ -21,7 +26,7 @@ const processes = [
     direction: "right",
   },
   {
-    img: "src/assets/img/3.jpg",
+    img: img3,
     number: "03.",
     title: "Get to know your chosen one!",
     description:
@@ -29,7 +34,7 @@ const processes = [
     direction: "left",
   },
   {
-    img: "src/assets/img/4.jpg",
+    img: img4,
     number: "04.",
     title: "Collect your new pet!",
     description:
@@ -54,7 +59,7 @@ function AdoptionProcess() {
         </div>
         <div>
           <ImageComponent
-            src="src/assets/img/dogs-removebg-preview.png"
+            src={hero}
             className="w-900 h-[500px] w-auto mr-5 ml-20"
             alt="Puppy"
           />
