@@ -13,6 +13,8 @@ import {
 } from "@/pages";
 import AdminLayout from "@/layout/AdminLayout";
 import Pets from "@/pages/Pets/Pets";
+import AddPets from "@/pages/Pets/pages/AddPets";
+import EditPets from "@/pages/Pets/pages/EditPets";
 
 const CustomRoutes = () => (
   <Routes>
@@ -34,7 +36,11 @@ const CustomRoutes = () => (
     <Route element={<ProtectedRoute />}>
       <Route path="/admin/" element={<AdminLayout />}>
         <Route path="" element={<h1>Dashboard</h1>} />
-        <Route path="pets" element={<Pets />} />
+        <Route path="pets/" element={<Pets />}>
+          <Route path="add" element={<AddPets />} />
+          <Route path="edit/:id" element={<EditPets />} />
+          <Route path="view/:id" element={<h1>View Pet</h1>} />
+        </Route>
         <Route path="users" element={<h1>Users</h1>} />
         <Route path="pets-enquiry" element={<h1>Pets Enquiry</h1>} />
         <Route path="visit-book" element={<h1>Visit Book</h1>} />

@@ -1,15 +1,9 @@
 import { ColumnDef } from "@tanstack/react-table";
-import { ArrowUpDown, EllipsisVertical } from "lucide-react";
-
+import { ArrowUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import ThreeDotMenu from "@/components/DropDown/ThreeDotMenu";
 
 export type PetType = {
   id: string;
@@ -103,25 +97,6 @@ export const columns: ColumnDef<PetType>[] = [
     accessorKey: "actions",
     header: () => <div>Actions</div>,
     id: "actions",
-    cell: ({ row }) => {
-      const pet = row.original;
-      console.log(pet);
-
-      return (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="h-8 w-8 p-0">
-              <span className="sr-only">Open menu</span>
-              <EllipsisVertical className="h-4 w-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem>View</DropdownMenuItem>
-            <DropdownMenuItem>Edit</DropdownMenuItem>
-            <DropdownMenuItem>Delete</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      );
-    },
+    cell: ({ row }) => <ThreeDotMenu id={row.getValue("id")} />,
   },
 ];

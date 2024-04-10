@@ -21,6 +21,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { PlusIcon, Search } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -52,6 +53,9 @@ export function DataTable<TData, TValue>({
     },
   });
 
+  const location = useLocation();
+  const currentPath = location.pathname;
+
   return (
     <div className="flex flex-col bg-white px-4 rounded-xl shadow flex-1">
       <div className="flex justify-between items-center py-4">
@@ -70,10 +74,12 @@ export function DataTable<TData, TValue>({
               className="max-w-xs outline-none text-sm h-full"
             />
           </div>
-          <Button className="flex gap-1">
-            <PlusIcon size={18} />
-            <span>Add Pet</span>
-          </Button>
+          <Link to={`${currentPath}/add`}>
+            <Button className="flex gap-1">
+              <PlusIcon size={18} />
+              <span>Add Pet</span>
+            </Button>
+          </Link>
         </div>
       </div>
       <div

@@ -1,4 +1,5 @@
-import { DataTable } from "./DataTable";
+import { Outlet } from "react-router-dom";
+import { DataTable } from "../../components/Table/DataTable";
 import { PetType, columns } from "./columns";
 
 const petData: PetType[] = [
@@ -157,6 +158,7 @@ const petData: PetType[] = [
 const Pets = () => {
   return (
     <>
+      <Outlet />
       <DataTable columns={columns} data={petData} />
     </>
   );
