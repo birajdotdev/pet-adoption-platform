@@ -21,8 +21,8 @@ interface AddEditModelProps {
   register: UseFormRegister<any>;
   onSubmit: () => void;
   errors: FieldErrors;
-  isLoading: boolean;
-  control: any;
+  isLoading?: boolean;
+  control?: any;
 }
 
 const AddEditModel = ({

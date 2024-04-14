@@ -1,7 +1,7 @@
 import AddEditModel from "@/components/Model/AddEditModel";
 import {
   usersSchema,
-  usersSchemaInterface
+  usersSchemaInterface,
 } from "@/types/FormSchema/modelSchema/usersSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
@@ -18,7 +18,7 @@ const elements = [
     placeholder: "Enter Email",
     name: "email",
   },
-  
+
   {
     label: "User Image 1",
     placeholder: "Upload Image",
