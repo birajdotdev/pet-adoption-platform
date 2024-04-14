@@ -1,11 +1,14 @@
+import service from "@/appwrite/config";
 import AddEditModel from "@/components/Model/AddEditModel";
 import {
   petsSchema,
   petsSchemaInterface,
 } from "@/types/FormSchema/modelSchema/petsSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { useForm } from "react-hook-form";
+import { useState } from "react";
+import { SubmitHandler, useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const elements = [
   {
@@ -40,15 +43,15 @@ const elements = [
   },
   {
     label: "Pet Image 1",
-    placeholder: "Upload Image of Pet",
-    name: "img1",
+    placeholder: "Upload Pet Image 1",
+    name: "image1",
     type: "file",
     accept: "image/*",
   },
   {
     label: "Pet Image 2",
-    placeholder: "Upload Image of Pet",
-    name: "img2",
+    placeholder: "Upload Pet Image 2",
+    name: "image2",
     type: "file",
     accept: "image/*",
   },
@@ -62,9 +65,38 @@ const AddPets = () => {
     handleSubmit,
     reset,
     formState: { errors },
+    control,
   } = useForm<petsSchemaInterface>({
     resolver: yupResolver(petsSchema),
   });
+
+  const [isLoading, setIsLoading] = useState(false);
+
+  const submitHandler: SubmitHandler<petsSchemaInterface> = async (data) => {
+    setIsLoading(true);
+    try {
+      const img1 = await service.uploadFile(data.image1 as File);
+      const img2 = await service.uploadFile(data.image2 as File);
+      if (img1 && img2) {
+        const response = await service.createPet({
+          ...data,
+          image1: img1.$id,
+          image2: img2.$id,
+        });
+        if (response) {
+          navigate(-1);
+          reset();
+          toast.success("Pet added successfully");
+        }
+      }
+    } catch (error: any) {
+      toast.error(
+        "An error occurred while creating the pet. Please try again later."
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <>
@@ -73,8 +105,10 @@ const AddPets = () => {
         closeAction={() => navigate(-1)}
         elements={elements}
         register={register}
-        onSubmit={handleSubmit(() => reset())}
+        onSubmit={handleSubmit(submitHandler)}
         errors={errors}
+        isLoading={isLoading}
+        control={control}
       />
     </>
   );

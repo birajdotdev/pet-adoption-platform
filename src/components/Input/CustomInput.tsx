@@ -7,12 +7,11 @@ interface CustomInputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   name: string;
   id?: string;
-  type?: string;
   placeholder?: string;
   register: UseFormRegister<any>;
-  required?: boolean;
   className?: string;
   errors: FieldErrors;
+  required?: boolean;
 }
 
 const CustomInput: React.ForwardRefRenderFunction<
@@ -22,27 +21,24 @@ const CustomInput: React.ForwardRefRenderFunction<
   {
     className,
     label,
-    type = "text",
     id,
     placeholder,
     register,
     name,
-    required = false,
     errors,
-  },
+    required = false,
+  }: CustomInputProps,
   props
 ) => {
   return (
     <div className="flex flex-col gap-1">
       <Label htmlFor={id}>{label}</Label>
       <Input
-        id={id}
-        type={type}
         placeholder={placeholder}
         className={`${className} ${
           errors[name] && "border-red-500 focus:ring-red-500 focus:ring-0"
         }`}
-        {...register(name, { required })}
+        {...register(name, { required: required })}
         {...props}
       />
       {errors[name] && (

@@ -7,6 +7,8 @@ import {
 import { Button } from "../ui/button";
 import { EllipsisVertical } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import service from "@/appwrite/config";
+import { toast } from "react-toastify";
 
 const ThreeDotMenu = ({ id }: { id: string }) => {
   const location = useLocation();
@@ -27,7 +29,14 @@ const ThreeDotMenu = ({ id }: { id: string }) => {
         <Link to={`${currentPath}/edit/${id}`}>
           <DropdownMenuItem>Edit</DropdownMenuItem>
         </Link>
-        <DropdownMenuItem>Delete</DropdownMenuItem>
+        <DropdownMenuItem
+          onClick={async () => {
+            await service.deletePet(id);
+            toast.success("Pet deleted successfully");
+          }}
+        >
+          Delete
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

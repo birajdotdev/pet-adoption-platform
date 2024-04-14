@@ -1,165 +1,19 @@
 import { Outlet } from "react-router-dom";
 import { DataTable } from "../../components/Table/DataTable";
-import { PetType, columns } from "./columns";
-
-const petData: PetType[] = [
-  {
-    id: "1",
-    img: "https://images.unsplash.com/photo-1551316679-9c6ae9dec224",
-    name: "Buddy",
-    breed: "Golden Retriever",
-    sex: "Male",
-    location: "New York, NY",
-    health: "Healthy",
-    age: "2",
-  },
-  {
-    id: "2",
-    img: "https://images.unsplash.com/photo-1551316679-9c6ae9dec224",
-    name: "Max",
-    breed: "Labrador Retriever",
-    sex: "Male",
-    location: "Los Angeles, CA",
-    health: "Healthy",
-    age: "3",
-  },
-  {
-    id: "3",
-    img: "https://images.unsplash.com/photo-1551316679-9c6ae9dec224",
-    name: "Bella",
-    breed: "German Shepherd",
-    sex: "Female",
-    location: "Chicago, IL",
-    health: "Healthy",
-    age: "4",
-  },
-  {
-    id: "4",
-    img: "https://images.unsplash.com/photo-1551316679-9c6ae9dec224",
-    name: "Charlie",
-    breed: "French Bulldog",
-    sex: "Male",
-    location: "Miami, FL",
-    health: "Healthy",
-    age: "1",
-  },
-  {
-    id: "5",
-    img: "https://images.unsplash.com/photo-1551316679-9c6ae9dec224",
-    name: "Luna",
-    breed: "Siberian Husky",
-    sex: "Female",
-    location: "Seattle, WA",
-    health: "Healthy",
-    age: "2",
-  },
-  {
-    id: "6",
-    img: "https://images.unsplash.com/photo-1551316679-9c6ae9dec224",
-    name: "Rocky",
-    breed: "Boxer",
-    sex: "Male",
-    location: "Boston, MA",
-    health: "Healthy",
-    age: "3",
-  },
-  {
-    id: "7",
-    img: "https://images.unsplash.com/photo-1551316679-9c6ae9dec224",
-    name: "Daisy",
-    breed: "Beagle",
-    sex: "Female",
-    location: "San Francisco, CA",
-    health: "Healthy",
-    age: "2",
-  },
-  {
-    id: "8",
-    img: "https://images.unsplash.com/photo-1551316679-9c6ae9dec224",
-    name: "Cooper",
-    breed: "Poodle",
-    sex: "Male",
-    location: "Austin, TX",
-    health: "Healthy",
-    age: "4",
-  },
-  {
-    id: "9",
-    img: "https://images.unsplash.com/photo-1551316679-9c6ae9dec224",
-    name: "Lucy",
-    breed: "Bulldog",
-    sex: "Female",
-    location: "Denver, CO",
-    health: "Healthy",
-    age: "3",
-  },
-  {
-    id: "10",
-    img: "https://images.unsplash.com/photo-1551316679-9c6ae9dec224",
-    name: "Bailey",
-    breed: "Shih Tzu",
-    sex: "Male",
-    location: "Portland, OR",
-    health: "Healthy",
-    age: "2",
-  },
-  {
-    id: "11",
-    img: "https://images.unsplash.com/photo-1551316679-9c6ae9dec224",
-    name: "Lola",
-    breed: "Dalmatian",
-    sex: "Female",
-    location: "Houston, TX",
-    health: "Healthy",
-    age: "1",
-  },
-  {
-    id: "12",
-    img: "https://images.unsplash.com/photo-1551316679-9c6ae9dec224",
-    name: "Milo",
-    breed: "Chihuahua",
-    sex: "Male",
-    location: "Phoenix, AZ",
-    health: "Healthy",
-    age: "2",
-  },
-  {
-    id: "13",
-    img: "https://images.unsplash.com/photo-1551316679-9c6ae9dec224",
-    name: "Sadie",
-    breed: "Australian Shepherd",
-    sex: "Female",
-    location: "Dallas, TX",
-    health: "Healthy",
-    age: "3",
-  },
-  {
-    id: "14",
-    img: "https://images.unsplash.com/photo-1551316679-9c6ae9dec224",
-    name: "Oscar",
-    breed: "Bulldog",
-    sex: "Male",
-    location: "Atlanta, GA",
-    health: "Healthy",
-    age: "4",
-  },
-  {
-    id: "15",
-    img: "https://images.unsplash.com/photo-1551316679-9c6ae9dec224",
-    name: "Mia",
-    breed: "Pomeranian",
-    sex: "Female",
-    location: "Las Vegas, NV",
-    health: "Healthy",
-    age: "2",
-  },
-];
+import { columns } from "./columns";
+import useFetchPetsData from "@/hooks/useFetchPetsData";
 
 const Pets = () => {
+  const { pets, isLoading, error } = useFetchPetsData();
   return (
     <>
       <Outlet />
-      <DataTable columns={columns} data={petData} />
+      <DataTable
+        columns={columns}
+        data={pets}
+        isLoading={isLoading}
+        error={error}
+      />
     </>
   );
 };
