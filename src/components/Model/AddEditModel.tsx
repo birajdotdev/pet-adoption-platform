@@ -1,8 +1,10 @@
 import { X } from "lucide-react";
 import { CardTitle } from "../ui/card";
 import CustomInput from "../Input/CustomInput";
-import { FieldErrors, UseFormRegister } from "react-hook-form";
+import { Controller, FieldErrors, UseFormRegister } from "react-hook-form";
 import CustomButton from "../Buttons/CustomButton";
+import { Label } from "@radix-ui/react-label";
+import { Input } from "../ui/input";
 
 interface Elements {
   label: string;
@@ -19,6 +21,8 @@ interface AddEditModelProps {
   register: UseFormRegister<any>;
   onSubmit: () => void;
   errors: FieldErrors;
+  isLoading: boolean;
+  control: any;
 }
 
 const AddEditModel = ({
@@ -28,6 +32,8 @@ const AddEditModel = ({
   register,
   onSubmit,
   errors,
+  isLoading,
+  control,
 }: AddEditModelProps) => {
   return (
     <div
@@ -40,7 +46,7 @@ const AddEditModel = ({
       }}
     >
       <form
-        className="w-[30%] bg-white h-full rounded-none p-10 flex flex-col gap-5"
+        className="w-[450px] bg-white h-full rounded-none p-10 flex flex-col gap-5"
         onSubmit={onSubmit}
       >
         <div className="flex justify-between items-center">
@@ -49,20 +55,54 @@ const AddEditModel = ({
         </div>
         <hr />
         <div className="flex flex-col gap-3 flex-1 overflow-y-auto">
-          {elements.map((element, index) => (
-            <CustomInput
-              key={index}
-              label={element.label}
-              placeholder={element.placeholder}
-              name={element.name}
-              type={element?.type}
-              accept={element?.accept}
-              register={register}
-              errors={errors}
-            />
-          ))}
+          {elements.map((element, index) => {
+            if (element.type === "file" && element.accept === "image/*") {
+              return (
+                <Controller
+                  key={index}
+                  control={control}
+                  name={element.name}
+                  rules={{ required: "Recipe picture is required" }}
+                  render={({ field: { value, onChange, ...field } }) => {
+                    return (
+                      <div className="flex flex-col gap-1">
+                        <Label>{element.label}</Label>
+                        <Input
+                          {...field}
+                          value={value?.fileName}
+                          onChange={(event) => {
+                            onChange(event.target.files![0]);
+                          }}
+                          type="file"
+                          id="picture"
+                        />
+                        {errors[element.name] && (
+                          <span className="text-red-500 text-sm">
+                            {(errors[element.name] as any).message}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  }}
+                />
+              );
+            }
+
+            return (
+              <CustomInput
+                key={index}
+                label={element.label}
+                placeholder={element.placeholder}
+                name={element.name}
+                type={element.type}
+                accept={element.accept}
+                register={register}
+                errors={errors}
+              />
+            );
+          })}
         </div>
-        <CustomButton text={title} type="submit" />
+        <CustomButton text={title} type="submit" isLoading={isLoading} />
       </form>
     </div>
   );
