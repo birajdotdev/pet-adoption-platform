@@ -5,12 +5,32 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "../ui/button";
-import { EllipsisVertical } from "lucide-react";
+import { EllipsisVertical, FileText, Pencil, Trash2 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import service from "@/appwrite/config";
 import { toast } from "react-toastify";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-const ThreeDotMenu = ({ id }: { id: string }) => {
+const ThreeDotMenu = ({
+  id,
+  options = { view: true, edit: true, delete: true },
+}: {
+  id: string;
+  options?: { view: boolean; edit: boolean; delete: boolean };
+}) => {
+  const queryClient = useQueryClient();
+
+  const { mutate: deletePet, isPending } = useMutation({
+    mutationFn: (id: string) => service.deletePet(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["pets"] });
+      toast.success("Pet deleted successfully");
+    },
+    onError: () => {
+      toast.error("Failed to delete pet");
+    },
+  });
+
   const location = useLocation();
   const currentPath = location.pathname;
 
@@ -23,20 +43,39 @@ const ThreeDotMenu = ({ id }: { id: string }) => {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <Link to={`${currentPath}/view/${id}`}>
-          <DropdownMenuItem>View</DropdownMenuItem>
-        </Link>
-        <Link to={`${currentPath}/edit/${id}`}>
-          <DropdownMenuItem>Edit</DropdownMenuItem>
-        </Link>
-        <DropdownMenuItem
-          onClick={async () => {
-            await service.deletePet(id);
-            toast.success("Pet deleted successfully");
-          }}
-        >
-          Delete
-        </DropdownMenuItem>
+        {options.view && (
+          <Link to={`${currentPath}/view/${id}`}>
+            <DropdownMenuItem className="flex gap-1">
+              <FileText className="h-4 w-4" />
+              <span>View</span>
+            </DropdownMenuItem>
+          </Link>
+        )}
+        {options.edit && (
+          <Link to={`${currentPath}/edit/${id}`}>
+            <DropdownMenuItem className="flex gap-1">
+              <Pencil className="h-4 w-4" />
+              <span>Edit</span>
+            </DropdownMenuItem>
+          </Link>
+        )}
+        {options.delete && (
+          <DropdownMenuItem
+            className="flex gap-1"
+            onClick={() => {
+              deletePet(id);
+            }}
+          >
+            {isPending ? (
+              "Deleting..."
+            ) : (
+              <>
+                <Trash2 className="h-4 w-4" />
+                <span>Delete</span>
+              </>
+            )}
+          </DropdownMenuItem>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

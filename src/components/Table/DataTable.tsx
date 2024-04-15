@@ -1,6 +1,5 @@
 import {
   ColumnDef,
-  ColumnFiltersState,
   SortingState,
   flexRender,
   getCoreRowModel,
@@ -20,24 +19,28 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { PlusIcon, Search } from "lucide-react";
+import { PlusIcon, Search, Trash2 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import service from "@/appwrite/config";
+import { toast } from "react-toastify";
+import CustomButton from "../Buttons/CustomButton";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
-  isLoading?: boolean;
-  error?: any;
+  addButton?: string;
+  title: string;
 }
 
-export function DataTable<TData, TValue>({
+export function DataTable<TData extends { id: string }, TValue>({
   columns,
   data,
-  isLoading,
-  error,
+  addButton,
+  title,
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = useState<SortingState>([]);
-  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  const [globalFilters, setGlobalFilters] = useState("");
   const [rowSelection, setRowSelection] = useState({});
 
   const table = useReactTable({
@@ -47,43 +50,54 @@ export function DataTable<TData, TValue>({
     getPaginationRowModel: getPaginationRowModel(),
     onSortingChange: setSorting,
     getSortedRowModel: getSortedRowModel(),
-    onColumnFiltersChange: setColumnFilters,
     getFilteredRowModel: getFilteredRowModel(),
     onRowSelectionChange: setRowSelection,
+    onGlobalFilterChange: setGlobalFilters,
     state: {
       sorting,
-      columnFilters,
       rowSelection,
+      globalFilter: globalFilters,
     },
   });
 
   const location = useLocation();
   const currentPath = location.pathname;
 
+  const queryClient = useQueryClient();
+
+  const { mutate: deletePet, isPending } = useMutation({
+    mutationFn: (id: string) => service.deletePet(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["pets"] });
+      toast.success("Pet deleted successfully");
+    },
+    onError: () => {
+      toast.error("Failed to delete pet");
+    },
+  });
+
   return (
     <div className="flex flex-col bg-white px-4 rounded-xl shadow flex-1">
       <div className="flex justify-between items-center py-4">
-        <h1 className="text-2xl font-semibold">Pets List</h1>
+        <h1 className="text-2xl font-semibold">{title}</h1>
         <div className="flex items-center gap-4">
           <div className="flex items-center border px-4 py-2 rounded-full gap-2">
             <Search size={18} color="gray" />
             <input
               placeholder="Search..."
-              value={
-                (table.getColumn("name")?.getFilterValue() as string) ?? ""
-              }
-              onChange={(event) =>
-                table.getColumn("name")?.setFilterValue(event.target.value)
-              }
+              value={globalFilters || ""}
+              onChange={(event) => setGlobalFilters(event.target.value)}
               className="max-w-xs outline-none text-sm h-full"
             />
           </div>
-          <Link to={`${currentPath}/add`}>
-            <Button className="flex gap-1">
-              <PlusIcon size={18} />
-              <span>Add Pet</span>
-            </Button>
-          </Link>
+          {addButton && (
+            <Link to={`${currentPath}/add`}>
+              <Button className="flex gap-1">
+                <PlusIcon size={18} />
+                <span>{addButton}</span>
+              </Button>
+            </Link>
+          )}
         </div>
       </div>
       <div
@@ -112,26 +126,6 @@ export function DataTable<TData, TValue>({
             ))}
           </TableHeader>
           <TableBody>
-            {isLoading && (
-              <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  className="h-24 text-center"
-                >
-                  Loading...
-                </TableCell>
-              </TableRow>
-            )}
-            {error && (
-              <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  className="h-24 text-center"
-                >
-                  An error occurred while fetching data.
-                </TableCell>
-              </TableRow>
-            )}
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
                 <TableRow
@@ -162,9 +156,25 @@ export function DataTable<TData, TValue>({
         </Table>
       </div>
       <div className="flex justify-between items-center">
-        <div className="flex-1 text-sm text-muted-foreground">
-          {table.getFilteredSelectedRowModel().rows.length} of{" "}
-          {table.getFilteredRowModel().rows.length} row(s) selected.
+        <div className="flex-1 text-sm text-muted-foreground flex items-center gap-2">
+          <div>
+            {table.getFilteredSelectedRowModel().rows.length} of{" "}
+            {table.getFilteredRowModel().rows.length} row(s) selected.
+          </div>
+          {table.getFilteredSelectedRowModel().rows.length > 0 && (
+            <CustomButton
+              variant="ghost"
+              className="!h-8 !w-8 p-0"
+              onClick={() => {
+                table.getFilteredSelectedRowModel().rows.map((row) => {
+                  deletePet(row.original.id);
+                });
+              }}
+              icon={<Trash2 size={18} />}
+              text=""
+              isLoading={isPending}
+            />
+          )}
         </div>
         <div className="flex items-center justify-end space-x-2 py-4">
           <Button

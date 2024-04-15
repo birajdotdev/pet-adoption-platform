@@ -5,7 +5,7 @@ import {
   petsSchemaInterface,
 } from "@/types/FormSchema/modelSchema/petsSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -57,7 +57,31 @@ const elements = [
   },
 ];
 
+export interface PetsProps {
+  name: string;
+  breed: string;
+  sex: string;
+  location: string;
+  health: string;
+  age: string;
+  image1: File;
+  image2: File;
+}
+
 const AddPets = () => {
+  const queryClient = useQueryClient();
+
+  const { mutate: addPetsMn, isPending } = useMutation({
+    mutationFn: (data: PetsProps) => addPets(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["pets"] });
+      toast.success("Pet added successfully");
+    },
+    onError: () => {
+      toast.error("Failed to add pet");
+    },
+  });
+
   const navigate = useNavigate();
 
   const {
@@ -68,34 +92,43 @@ const AddPets = () => {
     control,
   } = useForm<petsSchemaInterface>({
     resolver: yupResolver(petsSchema),
+    defaultValues: {
+      name: "Kukur",
+      breed: "Pug",
+      sex: "Female",
+      location: "Lalitpur",
+      health: "Normal",
+      age: "3",
+    },
   });
 
-  const [isLoading, setIsLoading] = useState(false);
-
-  const submitHandler: SubmitHandler<petsSchemaInterface> = async (data) => {
-    setIsLoading(true);
-    try {
-      const img1 = await service.uploadFile(data.image1 as File);
-      const img2 = await service.uploadFile(data.image2 as File);
-      if (img1 && img2) {
-        const response = await service.createPet({
-          ...data,
-          image1: img1.$id,
-          image2: img2.$id,
-        });
-        if (response) {
-          navigate(-1);
-          reset();
-          toast.success("Pet added successfully");
-        }
+  const addPets = async (data: PetsProps) => {
+    const img1 = await service.uploadFile(data.image1 as File);
+    const img2 = await service.uploadFile(data.image2 as File);
+    if (img1 && img2) {
+      const response = await service.createPet({
+        ...data,
+        image1: img1.$id,
+        image2: img2.$id,
+      });
+      if (response) {
+        navigate(-1);
+        reset();
       }
-    } catch (error: any) {
-      toast.error(
-        "An error occurred while creating the pet. Please try again later."
-      );
-    } finally {
-      setIsLoading(false);
     }
+  };
+
+  const submitHandler: SubmitHandler<petsSchemaInterface> = (data) => {
+    addPetsMn({
+      name: data.name,
+      breed: data.breed,
+      sex: data.sex,
+      location: data.location,
+      health: data.health,
+      age: data.age,
+      image1: data.image1 as File,
+      image2: data.image2 as File,
+    });
   };
 
   return (
@@ -107,7 +140,7 @@ const AddPets = () => {
         register={register}
         onSubmit={handleSubmit(submitHandler)}
         errors={errors}
-        isLoading={isLoading}
+        isPending={isPending}
         control={control}
       />
     </>

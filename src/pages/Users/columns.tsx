@@ -10,7 +10,6 @@ export type UserType = {
   img: string;
   name: string;
   email: string;
-  
 };
 
 export const columns: ColumnDef<UserType>[] = [
@@ -70,7 +69,7 @@ export const columns: ColumnDef<UserType>[] = [
     header: () => <div>Email</div>,
     cell: ({ row }) => <div>{row.getValue("email")}</div>,
   },
-  
+
   {
     accessorKey: "actions",
     header: () => <div>Actions</div>,

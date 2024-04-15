@@ -1,7 +1,7 @@
 import { Label } from "@radix-ui/react-label";
 import { Input } from "../ui/input";
 import { InputHTMLAttributes } from "react";
-import { FieldErrors, UseFormRegister } from "react-hook-form";
+import { Controller, FieldErrors, UseFormRegister } from "react-hook-form";
 
 interface CustomInputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
@@ -12,6 +12,9 @@ interface CustomInputProps extends InputHTMLAttributes<HTMLInputElement> {
   className?: string;
   errors: FieldErrors;
   required?: boolean;
+  type?: string;
+  accept?: string;
+  control?: any;
 }
 
 const CustomInput: React.ForwardRefRenderFunction<
@@ -27,9 +30,42 @@ const CustomInput: React.ForwardRefRenderFunction<
     name,
     errors,
     required = false,
+    type,
+    accept,
+    control,
   }: CustomInputProps,
   props
 ) => {
+  if (type === "file" && accept === "image/*") {
+    return (
+      <Controller
+        control={control}
+        name={name}
+        rules={{ required: "Recipe picture is required" }}
+        render={({ field: { value, onChange, ...field } }) => {
+          return (
+            <div className="flex flex-col gap-1">
+              <Label>{label}</Label>
+              <Input
+                {...field}
+                value={value?.fileName}
+                onChange={(event) => {
+                  onChange(event.target.files![0]);
+                }}
+                type="file"
+                id="picture"
+              />
+              {errors[name] && (
+                <span className="text-red-500 text-sm">
+                  {(errors[name] as any).message}
+                </span>
+              )}
+            </div>
+          );
+        }}
+      />
+    );
+  }
   return (
     <div className="flex flex-col gap-1">
       <Label htmlFor={id}>{label}</Label>

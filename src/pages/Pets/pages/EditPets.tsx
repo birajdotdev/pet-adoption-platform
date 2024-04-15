@@ -5,10 +5,12 @@ import {
   petsSchemaInterface,
 } from "@/types/FormSchema/modelSchema/petsSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { useEffect, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
+import { PetsProps } from "./AddPets";
 
 const elements = [
   {
@@ -58,23 +60,21 @@ const elements = [
 ];
 
 const EditPets = () => {
+  const queryClient = useQueryClient();
+
+  const { mutate: editPetsMn, isPending } = useMutation({
+    mutationFn: (data: PetsProps) => editPets(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["pets"] });
+      toast.success("Pet added successfully");
+    },
+    onError: () => {
+      toast.error("Failed to add pet");
+    },
+  });
+
   const navigate = useNavigate();
   const { id } = useParams();
-
-  useEffect(() => {
-    const fetchPetData = async () => {
-      const response = await service.getPet(id as string);
-      if (response) {
-        setValue("name", response.name);
-        setValue("breed", response.breed);
-        setValue("sex", response.sex);
-        setValue("location", response.location);
-        setValue("health", response.health);
-        setValue("age", response.age);
-      }
-    };
-    fetchPetData();
-  }, []);
 
   const {
     register,
@@ -82,37 +82,83 @@ const EditPets = () => {
     reset,
     formState: { errors },
     control,
-    setValue,
   } = useForm<petsSchemaInterface>({
     resolver: yupResolver(petsSchema),
   });
 
-  const [isLoading, setIsLoading] = useState(false);
-
-  const submitHandler: SubmitHandler<petsSchemaInterface> = async (data) => {
-    setIsLoading(true);
+  const getImage = async (id: string) => {
     try {
-      const img1 = await service.uploadFile(data.image1 as File);
-      const img2 = await service.uploadFile(data.image2 as File);
-      if (img1 && img2) {
-        const response = await service.updatePet(id as string, {
-          ...data,
-          image1: img1.$id,
-          image2: img2.$id,
-        });
-        if (response) {
-          navigate(-1);
-          reset();
-          toast.success("Pet updated successfully");
-        }
-      }
-    } catch (error: any) {
-      toast.error(
-        "An error occurred while creating the pet. Please try again later."
-      );
-    } finally {
-      setIsLoading(false);
+      console.log(await service.getImage(id));
+      const metaData = await service.getImage(id);
+      const file = new File([], metaData.name, { type: metaData.mimeType });
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(file);
+      const newFileList = dataTransfer.files;
+      return newFileList[0];
+    } catch (error) {
+      console.error("Error fetching image metadata:", error);
+      throw error;
     }
+  };
+
+  const fetchPetData = async () => {
+    const response = await service.getPet(id as string);
+    console.log(await getImage(response.image1 as string));
+    return {
+      name: response.name,
+      breed: response.breed,
+      sex: response.sex,
+      location: response.location,
+      health: response.health,
+      age: response.age,
+      image1: await getImage(response.image1 as string),
+      image2: await getImage(response.image2 as string),
+    };
+  };
+
+  const {
+    data: pet,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["pet"],
+    queryFn: fetchPetData,
+    refetchOnMount: true,
+  });
+
+  useEffect(() => {
+    if (pet) {
+      reset(pet);
+    }
+  }, [pet, reset]);
+
+  const editPets = async (data: PetsProps) => {
+    const img1 = await service.uploadFile(data.image1 as File);
+    const img2 = await service.uploadFile(data.image2 as File);
+    if (img1 && img2) {
+      const response = await service.updatePet(id as string, {
+        ...data,
+        image1: img1.$id,
+        image2: img2.$id,
+      });
+      if (response) {
+        navigate(-1);
+        reset();
+      }
+    }
+  };
+
+  const submitHandler: SubmitHandler<petsSchemaInterface> = (data) => {
+    editPetsMn({
+      name: data.name,
+      breed: data.breed,
+      sex: data.sex,
+      location: data.location,
+      health: data.health,
+      age: data.age,
+      image1: data.image1 as File,
+      image2: data.image2 as File,
+    });
   };
 
   return (
@@ -125,7 +171,9 @@ const EditPets = () => {
         onSubmit={handleSubmit(submitHandler)}
         errors={errors}
         isLoading={isLoading}
+        error={error}
         control={control}
+        isPending={isPending}
       />
     </>
   );

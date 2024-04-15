@@ -1,10 +1,8 @@
 import { X } from "lucide-react";
 import { CardTitle } from "../ui/card";
 import CustomInput from "../Input/CustomInput";
-import { Controller, FieldErrors, UseFormRegister } from "react-hook-form";
+import { FieldErrors, UseFormRegister } from "react-hook-form";
 import CustomButton from "../Buttons/CustomButton";
-import { Label } from "@radix-ui/react-label";
-import { Input } from "../ui/input";
 
 interface Elements {
   label: string;
@@ -22,7 +20,9 @@ interface AddEditModelProps {
   onSubmit: () => void;
   errors: FieldErrors;
   isLoading?: boolean;
+  error?: Error | null;
   control?: any;
+  isPending?: boolean;
 }
 
 const AddEditModel = ({
@@ -33,8 +33,16 @@ const AddEditModel = ({
   onSubmit,
   errors,
   isLoading,
+  error,
   control,
+  isPending,
 }: AddEditModelProps) => {
+  if (isLoading) {
+    return <h1>Loading...</h1>;
+  }
+  if (error) {
+    return <h1>Error</h1>;
+  }
   return (
     <div
       className="bg-[#0000009a] w-full h-screen absolute top-0 left-0 z-10 flex justify-end"
@@ -56,38 +64,6 @@ const AddEditModel = ({
         <hr />
         <div className="flex flex-col gap-3 flex-1 overflow-y-auto">
           {elements.map((element, index) => {
-            if (element.type === "file" && element.accept === "image/*") {
-              return (
-                <Controller
-                  key={index}
-                  control={control}
-                  name={element.name}
-                  rules={{ required: "Recipe picture is required" }}
-                  render={({ field: { value, onChange, ...field } }) => {
-                    return (
-                      <div className="flex flex-col gap-1">
-                        <Label>{element.label}</Label>
-                        <Input
-                          {...field}
-                          value={value?.fileName}
-                          onChange={(event) => {
-                            onChange(event.target.files![0]);
-                          }}
-                          type="file"
-                          id="picture"
-                        />
-                        {errors[element.name] && (
-                          <span className="text-red-500 text-sm">
-                            {(errors[element.name] as any).message}
-                          </span>
-                        )}
-                      </div>
-                    );
-                  }}
-                />
-              );
-            }
-
             return (
               <CustomInput
                 key={index}
@@ -98,11 +74,12 @@ const AddEditModel = ({
                 accept={element.accept}
                 register={register}
                 errors={errors}
+                control={control}
               />
             );
           })}
         </div>
-        <CustomButton text={title} type="submit" isLoading={isLoading} />
+        <CustomButton text={title} type="submit" isLoading={isPending} />
       </form>
     </div>
   );
