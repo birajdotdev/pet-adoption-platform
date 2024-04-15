@@ -106,13 +106,13 @@ export function DataTable<TData extends { id: string }, TValue>({
         }}
         className="rounded-md border overflow-y-auto relative"
       >
-        <Table>
-          <TableHeader>
+        <Table className="relative border-separate border-spacing-0">
+          <TableHeader className="sticky top-0 left-0 z-[5]">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => {
                   return (
-                    <TableHead key={header.id}>
+                    <TableHead key={header.id} className="border-b bg-white">
                       {header.isPlaceholder
                         ? null
                         : flexRender(
@@ -127,13 +127,20 @@ export function DataTable<TData extends { id: string }, TValue>({
           </TableHeader>
           <TableBody>
             {table.getRowModel().rows?.length ? (
-              table.getRowModel().rows.map((row) => (
+              table.getRowModel().rows.map((row, index) => (
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
+                    <TableCell
+                      key={cell.id}
+                      className={`${
+                        index === table.getRowModel().rows.length - 1
+                          ? "border-none"
+                          : "border-b"
+                      }`}
+                    >
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext()
