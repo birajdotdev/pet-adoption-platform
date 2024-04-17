@@ -4,6 +4,8 @@ import { DataTable } from "../../components/Table/DataTable";
 import { columns } from "./columns";
 import service from "@/appwrite/config";
 import { petsSchemaInterface } from "@/types/FormSchema/modelSchema/petsSchema";
+import { TailSpin } from "react-loader-spinner";
+import Loader from "@/components/Loader/Loader";
 
 const Pets = () => {
   const {
@@ -17,7 +19,7 @@ const Pets = () => {
   });
 
   if (isLoading) {
-    return <h1>Loading...</h1>;
+    return <Loader />;
   }
 
   if (error) {
