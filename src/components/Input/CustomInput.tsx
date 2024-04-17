@@ -21,22 +21,20 @@ interface CustomInputProps extends InputHTMLAttributes<HTMLInputElement> {
 const CustomInput: React.ForwardRefRenderFunction<
   HTMLInputElement,
   CustomInputProps
-> = (
-  {
-    className,
-    label,
-    id,
-    placeholder,
-    register,
-    name,
-    errors,
-    required = false,
-    type,
-    accept,
-    control,
-  }: CustomInputProps,
-  props
-) => {
+> = ({
+  className,
+  label,
+  id,
+  placeholder,
+  register,
+  name,
+  errors,
+  required = false,
+  type,
+  accept,
+  control,
+  ...props
+}: CustomInputProps) => {
   if (type === "file" && accept === "image/*") {
     return (
       <div className="flex flex-col gap-1">
@@ -58,6 +56,7 @@ const CustomInput: React.ForwardRefRenderFunction<
         className={`${className} ${
           errors[name] && "border-red-500 focus:ring-red-500 focus:ring-0"
         }`}
+        type={type}
         {...register(name, { required: required })}
         {...props}
       />
