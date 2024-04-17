@@ -11,6 +11,7 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { PetsProps } from "./AddPets";
+import conf from "@/conf/conf";
 
 const elements = [
   {
@@ -88,13 +89,13 @@ const EditPets = () => {
 
   const getImage = async (id: string) => {
     try {
-      console.log(await service.getImage(id));
       const metaData = await service.getImage(id);
-      const file = new File([], metaData.name, { type: metaData.mimeType });
-      const dataTransfer = new DataTransfer();
-      dataTransfer.items.add(file);
-      const newFileList = dataTransfer.files;
-      return newFileList[0];
+      const imageUrl = `${conf.appwriteUrl}/storage/buckets/${conf.appwriteBucketId}/files/${metaData.$id}/view?project=65edca8749f24007ffc2&mode=admin`;
+      const imageResponse = await fetch(imageUrl);
+      const imageBlob = await imageResponse.blob();
+      return new File([imageBlob], metaData.name, {
+        type: metaData.mimeType,
+      });
     } catch (error) {
       console.error("Error fetching image metadata:", error);
       throw error;
@@ -103,7 +104,6 @@ const EditPets = () => {
 
   const fetchPetData = async () => {
     const response = await service.getPet(id as string);
-    console.log(await getImage(response.image1 as string));
     return {
       name: response.name,
       breed: response.breed,
