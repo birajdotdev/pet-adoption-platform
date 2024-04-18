@@ -17,6 +17,7 @@ import AddPets from "@/pages/Pets/pages/AddPets";
 import EditPets from "@/pages/Pets/pages/EditPets";
 import EditUsers from "@/pages/Users/pages/EditUsers";
 import Users from "@/pages/Users/Users";
+import Subscribers from "@/pages/Subscribers/subscribers";
 
 const CustomRoutes = () => (
   <Routes>
@@ -50,7 +51,7 @@ const CustomRoutes = () => (
 
         <Route path="pets-enquiry" element={<h1>Pets Enquiry</h1>} />
         <Route path="visit-book" element={<h1>Visit Book</h1>} />
-        <Route path="subscribers" element={<h1>Subscribers</h1>} />
+        <Route path="subscribers" element={<Subscribers/>} />
       </Route>
     </Route>
     <Route path="/login" element={<Login />} />
