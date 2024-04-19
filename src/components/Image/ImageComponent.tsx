@@ -55,6 +55,7 @@ const ImageComponent = React.memo(
         }
         alt={alt}
         loading="lazy"
+        {...props}
       />
     );
   }
