@@ -1,5 +1,3 @@
-import st from "../../assets/img/st.jpg";
-import steating from "../../assets/img/st eating.jpg";
 import { Link, useParams } from "react-router-dom";
 import CustomButton from "@/components/Buttons/CustomButton";
 import LoveIcon from "@/assets/Icons/LoveIcon";
@@ -12,49 +10,65 @@ import PawIcon from "@/assets/Icons/PawIcon";
 import BirthdayIcon from "@/assets/Icons/BirthdayIcon";
 import CustomLink from "@/components/Link/CustomLink";
 import ImageComponent from "@/components/Image/ImageComponent";
+import { useQuery } from "@tanstack/react-query";
+import Loader from "@/components/Loader/Loader";
+import service from "@/appwrite/config";
 
 const PetDetails = () => {
+  const { id } = useParams();
+
+  const {
+    data: pet,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["petsDetails", id],
+    queryFn: () => fetchPetData(id as string),
+    refetchOnMount: true,
+  });
+
   const petDetails = [
     {
       icon: <DogIcon />,
       title: "Breed",
-      description: "Golden Retriever",
+      description: pet?.breed,
     },
     {
       icon: <SexIcon />,
       title: "Sex",
-      description: "Male",
+      description: pet?.sex,
     },
     {
       icon: <LocationIcon />,
       title: "Location",
-      description: "London",
+      description: pet?.location,
     },
     {
       icon: <HealthIcon />,
       title: "Health",
-      description: "Healthy",
+      description: pet?.health,
     },
     {
       icon: <PawIcon />,
       title: "Reference ID",
-      description: "118430",
+      description: id,
     },
     {
       icon: <BirthdayIcon />,
       title: "Age",
-      description: "5 years old",
+      description: `${pet?.age} years old`,
     },
   ];
 
-  const { id } = useParams<{ id: string }>();
+  if (isLoading) return <Loader />;
+  if (error) return <h1>Error</h1>;
 
   return (
     <div>
       <div className="rounded-3xl overflow-hidden relative">
         <div className="bg-pink px-8 pt-16 pb-72">
           <div className="text-black text-5xl font-bold mb-16 text-center">
-            <p>About Roger</p>
+            <p>About {pet?.name}</p>
           </div>
           <div className="grid grid-cols-2 gap-x-10 gap-y-8">
             {petDetails.map((pet, index) => (
@@ -67,18 +81,18 @@ const PetDetails = () => {
             ))}
           </div>
         </div>
-        <div className="flex justify-center px-10 h-[360px] gap-10 absolute top-[43rem]">
+        <div className="flex justify-center px-10 h-[360px] w-full gap-10 absolute top-[43rem]">
           <div className="flex-1">
             <ImageComponent
-              src={st}
-              alt="Roger"
+              src={pet?.image1}
+              alt={pet?.name}
               className="rounded-3xl w-full h-full object-cover"
             />
           </div>
           <div className="flex-1">
             <ImageComponent
-              src={steating}
-              alt="Roger"
+              src={pet?.image2}
+              alt={pet?.name}
               className="rounded-3xl w-full h-full object-cover"
             />
           </div>
@@ -87,7 +101,7 @@ const PetDetails = () => {
           <div className="flex flex-col gap-5 px-16">
             <hr className="border-pink border-[2px] w-20" />
             <h2 className="text-4xl leading-snug mb-8 text-[#000000ce] font-bold">
-              Could you be Roger’s
+              Could you be {pet?.name}’s
               <br />
               perfect match?
             </h2>
@@ -107,7 +121,7 @@ const PetDetails = () => {
               </Link>
               <Link to={`/enquiry-form/${id}`}>
                 <CustomButton
-                  text="Enquire about Roger"
+                  text={`Enquire about ${pet?.name}`}
                   className="py-8 w-full text-lg text-black  rounded-full border-black border"
                   variant="outline"
                 />
@@ -149,5 +163,19 @@ const PetDetailCard = ({
     </div>
   </div>
 );
+
+const fetchPetData = async (id: string) => {
+  const response = await service.getPet(id);
+  return {
+    name: response.name,
+    breed: response.breed,
+    sex: response.sex,
+    location: response.location,
+    health: response.health,
+    age: response.age,
+    image1: service.getFilePreview(response.image1 as string),
+    image2: service.getFilePreview(response.image2 as string),
+  };
+};
 
 export default PetDetails;

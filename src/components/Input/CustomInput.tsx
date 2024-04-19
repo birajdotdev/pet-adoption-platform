@@ -39,7 +39,12 @@ const CustomInput: React.ForwardRefRenderFunction<
     return (
       <div className="flex flex-col gap-1">
         <Label>{label}</Label>
-        <ImageUploadField name={name} control={control} />
+        <ImageUploadField
+          name={name}
+          control={control}
+          errors={errors}
+          placeholder={placeholder}
+        />
         {errors[name] && (
           <span className="text-red-500 text-sm">
             {(errors[name] as any).message}

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Card, CardDescription, CardTitle } from "../ui/card";
 import { EyeIcon } from "lucide-react";
+import ImageComponent from "../Image/ImageComponent";
 
 const PetCard = ({
   id,
@@ -16,15 +17,19 @@ const PetCard = ({
   views: string;
 }) => {
   return (
-    <Link to={`/pet-details/:${id}`} className="w-fit">
-      <Card
-        style={{ backgroundImage: `url(${img})` }}
-        className="w-[300px] h-[400px] bg-cover bg-center bg-no-repeat flex flex-col hover:shadow-md rounded-3xl overflow-hidden"
-      >
-        <div className="flex-1"></div>
+    <Link to={`/pet-details/${id}`} className="w-fit">
+      <Card className="w-[300px] h-[400px] flex flex-col hover:shadow-md rounded-3xl overflow-hidden relative">
+        <div className="flex-1">
+          <ImageComponent
+            src={img}
+            alt={name}
+            className="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
         <div
           style={{ borderRadius: "50% 50% 0% 0% / 40% 40% 0% 0% " }}
-          className="p-4 flex flex-col gap-3 items-center bg-white rounded-t-3xl"
+          className="p-4 flex flex-col gap-3 items-center bg-white rounded-t-3xl absolute bottom-0 w-full"
         >
           <CardTitle className="text-2xl font-bold">{name}</CardTitle>
           <CardDescription className="flex gap-8 text-black font-semibold">

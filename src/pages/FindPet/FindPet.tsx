@@ -1,155 +1,46 @@
 import PetCard from "@/components/Card/PetCard";
 import hero from "../../assets/img/dog-hero.jpg";
-import dog1 from "../../assets/img/doggy1.jpg";
-import dog2 from "../../assets/img/4.jpg";
-import dog3 from "../../assets/img/doggy2.jpg";
 import SearchBar from "@/components/Search/SearchBar";
 import ImageComponent from "@/components/Image/ImageComponent";
+import service from "@/appwrite/config";
+import { petsSchemaInterface } from "@/types/FormSchema/modelSchema/petsSchema";
+import { useQuery } from "@tanstack/react-query";
+import Loader from "@/components/Loader/Loader";
 
-const pets = [
-  {
-    id: "01",
-    img: dog1,
-    name: "Doggy",
-    age: "2",
+type petType = {
+  id: string;
+  img: string;
+  name: string;
+  age: string;
+  views: string;
+};
+
+const fetchPets = async () => {
+  const response = await service.getPets();
+  return response.documents.map((item: petsSchemaInterface) => ({
+    id: item.$id,
+    img: service.getFilePreview(item.image1 as string),
+    name: item.name,
+    age: item.age,
     views: "100",
-  },
-  {
-    id: "02",
-    img: dog2,
-    name: "Buddy",
-    age: "3",
-    views: "150",
-  },
-  {
-    id: "03",
-    img: dog3,
-    name: "Max",
-    age: "4",
-    views: "200",
-  },
-  {
-    id: "04",
-    img: dog1,
-    name: "Charlie",
-    age: "1",
-    views: "50",
-  },
-  {
-    id: "05",
-    img: dog2,
-    name: "Cooper",
-    age: "2",
-    views: "75",
-  },
-  {
-    id: "06",
-    img: dog3,
-    name: "Bailey",
-    age: "3",
-    views: "100",
-  },
-  {
-    id: "07",
-    img: dog1,
-    name: "Lucy",
-    age: "2",
-    views: "80",
-  },
-  {
-    id: "08",
-    img: dog2,
-    name: "Max",
-    age: "4",
-    views: "120",
-  },
-  {
-    id: "09",
-    img: dog3,
-    name: "Luna",
-    age: "1",
-    views: "60",
-  },
-  {
-    id: "10",
-    img: dog1,
-    name: "Rocky",
-    age: "3",
-    views: "90",
-  },
-  {
-    id: "11",
-    img: dog2,
-    name: "Bella",
-    age: "2",
-    views: "70",
-  },
-  {
-    id: "12",
-    img: dog3,
-    name: "Daisy",
-    age: "4",
-    views: "110",
-  },
-  {
-    id: "13",
-    img: dog1,
-    name: "Teddy",
-    age: "1",
-    views: "55",
-  },
-  {
-    id: "14",
-    img: dog2,
-    name: "Milo",
-    age: "2",
-    views: "85",
-  },
-  {
-    id: "15",
-    img: dog3,
-    name: "Sadie",
-    age: "3",
-    views: "95",
-  },
-  {
-    id: "16",
-    img: dog1,
-    name: "Coco",
-    age: "4",
-    views: "105",
-  },
-  {
-    id: "17",
-    img: dog2,
-    name: "Bailey",
-    age: "2",
-    views: "75",
-  },
-  {
-    id: "18",
-    img: dog3,
-    name: "Lola",
-    age: "1",
-    views: "65",
-  },
-  {
-    id: "19",
-    img: dog1,
-    name: "Tucker",
-    age: "3",
-    views: "95",
-  },
-  {
-    id: "20",
-    img: dog2,
-    name: "Penny",
-    age: "2",
-    views: "85",
-  },
-];
+  }));
+};
 
 const FindPet = () => {
+  const {
+    data: pets,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["pets"],
+    queryFn: fetchPets,
+    refetchOnMount: true,
+    refetchOnWindowFocus: true,
+  });
+
+  if (isLoading) return <Loader />;
+  if (error) return <h1>Error</h1>;
+
   return (
     <div className="flex flex-col gap-24">
       <div className="w-full h-[400px] relative">
@@ -165,8 +56,8 @@ const FindPet = () => {
         <h1 className="text-violet text-right text-2xl font-semibold px-12">
           {pets.length} pets available
         </h1>
-        <div className="grid grid-cols-3 gap-y-20 justify-items-center">
-          {pets.map((pet) => (
+        <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-y-20 justify-items-center">
+          {pets?.map((pet: petType) => (
             <PetCard
               key={pet.id}
               id={pet.id}
