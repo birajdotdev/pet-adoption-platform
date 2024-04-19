@@ -6,12 +6,16 @@ import {
 } from "@/types/FormSchema/modelSchema/petsSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { PetsProps } from "./AddPets";
-import conf from "@/conf/conf";
+
+type prevImgType = {
+  image1: string;
+  image2: string;
+};
 
 const elements = [
   {
@@ -61,6 +65,8 @@ const elements = [
 ];
 
 const EditPets = () => {
+  const [prevImg, setPrevImg] = useState<prevImgType | null>(null);
+
   const queryClient = useQueryClient();
 
   const { mutate: editPetsMn, isPending } = useMutation({
@@ -73,6 +79,40 @@ const EditPets = () => {
       toast.error("Failed to add pet");
     },
   });
+
+  const getImage = async (id: string) => {
+    try {
+      const metaData = await service.getImage(id);
+      const imageUrl = await service.getFileUrl(id);
+      const imageResponse = await fetch(imageUrl);
+      const imageBlob = await imageResponse.blob();
+      return new File([imageBlob], metaData.name, {
+        type: metaData.mimeType,
+      });
+    } catch (error) {
+      console.error("Error fetching image metadata:", error);
+      throw error;
+    }
+  };
+
+  const fetchPetData = async (id: string) => {
+    const response = await service.getPet(id);
+    setPrevImg({
+      image1: response.image1 as string,
+      image2: response.image2 as string,
+    });
+
+    return {
+      name: response.name,
+      breed: response.breed,
+      sex: response.sex,
+      location: response.location,
+      health: response.health,
+      age: response.age,
+      image1: await getImage(response.image1 as string),
+      image2: await getImage(response.image2 as string),
+    };
+  };
 
   const navigate = useNavigate();
   const { id } = useParams();
@@ -87,42 +127,13 @@ const EditPets = () => {
     resolver: yupResolver(petsSchema),
   });
 
-  const getImage = async (id: string) => {
-    try {
-      const metaData = await service.getImage(id);
-      const imageUrl = `${conf.appwriteUrl}/storage/buckets/${conf.appwriteBucketId}/files/${metaData.$id}/view?project=65edca8749f24007ffc2&mode=admin`;
-      const imageResponse = await fetch(imageUrl);
-      const imageBlob = await imageResponse.blob();
-      return new File([imageBlob], metaData.name, {
-        type: metaData.mimeType,
-      });
-    } catch (error) {
-      console.error("Error fetching image metadata:", error);
-      throw error;
-    }
-  };
-
-  const fetchPetData = async () => {
-    const response = await service.getPet(id as string);
-    return {
-      name: response.name,
-      breed: response.breed,
-      sex: response.sex,
-      location: response.location,
-      health: response.health,
-      age: response.age,
-      image1: await getImage(response.image1 as string),
-      image2: await getImage(response.image2 as string),
-    };
-  };
-
   const {
     data: pet,
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["pet"],
-    queryFn: fetchPetData,
+    queryKey: ["pet", id],
+    queryFn: () => fetchPetData(id as string),
     refetchOnMount: true,
   });
 
@@ -136,13 +147,16 @@ const EditPets = () => {
     const img1 = await service.uploadFile(data.image1 as File);
     const img2 = await service.uploadFile(data.image2 as File);
     if (img1 && img2) {
+      service.deleteFile(prevImg?.image1 as string);
+      service.deleteFile(prevImg?.image2 as string);
+
       const response = await service.updatePet(id as string, {
         ...data,
         image1: img1.$id,
         image2: img2.$id,
       });
       if (response) {
-        navigate(-1);
+        navigate("/admin/pets");
         reset();
       }
     }

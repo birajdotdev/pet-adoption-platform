@@ -1,16 +1,21 @@
 import { useDropzone } from "react-dropzone";
-import { Controller } from "react-hook-form";
+import { Controller, FieldErrors } from "react-hook-form";
+import ImageComponent from "../Image/ImageComponent";
 
 interface ImageUploadFieldProps {
   name: string;
   control?: any;
+  errors: FieldErrors;
+  placeholder?: string;
 }
 
 const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
   name,
   control,
+  errors,
+  placeholder = "Click to select an image",
 }) => {
-  const { getRootProps, getInputProps, isDragActive } = useDropzone();
+  const { getRootProps, getInputProps } = useDropzone();
 
   return (
     <Controller
@@ -28,22 +33,21 @@ const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
         return (
           <div
             {...getRootProps()}
-            className="border-2 border-dashed border-gray-400 rounded-md p-4 cursor-pointer"
+            className={`border text-[#9CA3AF] text-sm rounded-md px-3 py-2 cursor-pointer ${
+              errors[name] && "border-red-500 focus:ring-red-500 focus:ring-0"
+            }`}
           >
             <input {...getInputProps({ onChange: handleChange })} />
-            {isDragActive ? (
-              <p className="text-gray-600">Drop the image here...</p>
-            ) : value ? (
-              <img
+            {value ? (
+              <ImageComponent
                 src={URL.createObjectURL(value)}
                 alt={value.name}
                 width="200"
                 height="200"
+                loading="lazy"
               />
             ) : (
-              <p className="text-gray-600">
-                Drag and drop an image here, or click to select an image
-              </p>
+              <p>{placeholder}</p>
             )}
           </div>
         );

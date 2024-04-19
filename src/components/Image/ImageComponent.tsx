@@ -1,15 +1,14 @@
 import React, { useState, useEffect, useRef } from "react";
 
+interface ImageComponentProps
+  extends React.ImgHTMLAttributes<HTMLImageElement> {
+  src: string;
+  alt: string;
+  className?: string;
+}
+
 const ImageComponent = React.memo(
-  ({
-    src,
-    alt,
-    className,
-  }: {
-    src: string;
-    alt: string;
-    className?: string;
-  }) => {
+  ({ src, alt, className, ...props }: ImageComponentProps) => {
     const [imageLoaded, setImageLoaded] = useState<boolean>(false);
     const imgRef = useRef<HTMLImageElement | null>(null);
     const loadedImageRef = useRef<string | null>(null);

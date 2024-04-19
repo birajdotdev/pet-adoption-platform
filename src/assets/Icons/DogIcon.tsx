@@ -17,7 +17,7 @@ const DogIcon = ({
       height={height}
       width={width}
       viewBox="0 0 256 256"
-      enable-background="new 0 0 256 256"
+      enableBackground="new 0 0 256 256"
       xmlSpace="preserve"
     >
       <g>

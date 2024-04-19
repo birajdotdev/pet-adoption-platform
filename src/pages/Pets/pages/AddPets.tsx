@@ -92,14 +92,6 @@ const AddPets = () => {
     control,
   } = useForm<petsSchemaInterface>({
     resolver: yupResolver(petsSchema),
-    defaultValues: {
-      name: "Kukur",
-      breed: "Pug",
-      sex: "Female",
-      location: "Lalitpur",
-      health: "Normal",
-      age: "3",
-    },
   });
 
   const addPets = async (data: PetsProps) => {
@@ -112,7 +104,7 @@ const AddPets = () => {
         image2: img2.$id,
       });
       if (response) {
-        navigate(-1);
+        navigate("/admin/pets");
         reset();
       }
     }

@@ -16,17 +16,20 @@ const Layout = () => {
   const fetchUser = async () => {
     const { $id, name, email, labels } = await authService.getCurrentUser();
     const role = labels.includes("admin") ? "admin" : "user";
-    const data = { $id, name, email, role };
-    dispatch(login(data));
-    localStorage.setItem("user", JSON.stringify(data));
-    if (role === "admin") navigate("/admin");
+    return { $id, name, email, role };
   };
 
-  const { isLoading } = useQuery({
+  const { data: userData, isLoading } = useQuery({
     queryKey: ["user"],
     queryFn: fetchUser,
     refetchOnMount: true,
   });
+
+  if (userData) {
+    dispatch(login(userData));
+    localStorage.setItem("user", JSON.stringify(userData));
+    if (userData.role === "admin") navigate("/admin");
+  }
 
   const [isScrolling, setIsScrolling] = useState(false);
 

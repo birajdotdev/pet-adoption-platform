@@ -149,6 +149,10 @@ export class Service {
   async getImage(fileId: string) {
     return await this.bucket.getFile(conf.appwriteBucketId, fileId);
   }
+
+  async getFileUrl(fileId: string) {
+    return await this.bucket.getFileView(conf.appwriteBucketId, fileId);
+  }
 }
 
 const service = new Service();
