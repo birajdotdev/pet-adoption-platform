@@ -5,7 +5,7 @@ const Loader = ({ className }: { className?: string }) => {
     <div
       className={`${className} flex w-full h-screen items-center justify-center`}
     >
-      <TailSpin />
+      <TailSpin color="#31135E"/>
     </div>
   );
 };
