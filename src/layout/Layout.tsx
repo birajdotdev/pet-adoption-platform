@@ -8,6 +8,7 @@ import { useDispatch } from "react-redux";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import Loader from "@/components/Loader/Loader";
+import "react-toastify/dist/ReactToastify.css";
 
 const Layout = () => {
   const dispatch = useDispatch();
@@ -25,11 +26,13 @@ const Layout = () => {
     refetchOnMount: true,
   });
 
-  if (userData) {
-    dispatch(login(userData));
-    localStorage.setItem("user", JSON.stringify(userData));
-    if (userData.role === "admin") navigate("/admin");
-  }
+  useEffect(() => {
+    if (userData) {
+      dispatch(login(userData));
+      localStorage.setItem("user", JSON.stringify(userData));
+      if (userData.role === "admin") navigate("/admin");
+    }
+  }, [userData]);
 
   const [isScrolling, setIsScrolling] = useState(false);
 
@@ -53,9 +56,7 @@ const Layout = () => {
   return (
     <>
       {isLoading ? (
-        <div className="h-screen w-full">
-          <Loader />
-        </div>
+        <Loader />
       ) : (
         <>
           <ToastContainer

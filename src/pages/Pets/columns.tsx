@@ -47,7 +47,7 @@ export const columns: ColumnDef<PetType>[] = [
     header: () => <div>Image</div>,
     cell: ({ row }) => (
       <Avatar>
-        <AvatarImage src={row.getValue("img")} />
+        <AvatarImage loading="lazy" src={row.getValue("img")} />
         <AvatarFallback>CN</AvatarFallback>
       </Avatar>
     ),

@@ -1,8 +1,10 @@
 import { TailSpin } from "react-loader-spinner";
 
-const Loader = () => {
+const Loader = ({ className }: { className?: string }) => {
   return (
-    <div className="flex w-full h-screen items-center justify-center">
+    <div
+      className={`${className} flex w-full h-screen items-center justify-center`}
+    >
       <TailSpin color="#31135E"/>
     </div>
   );
