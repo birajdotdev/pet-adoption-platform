@@ -5,12 +5,19 @@ import UserIcon from "@/assets/Icons/UserIcon";
 import EnquiryIcon from "@/assets/Icons/EnquiryIcon";
 import BookIcon from "@/assets/Icons/BookIcon";
 import EmailIcon from "@/assets/Icons/EmailIcon";
+import logo from "../../assets/img/header_logo.png";
+
 
 const Sidebar = () => {
   return (
     <div className="bg-white w-1/5 flex flex-col">
-      <div>
-        <h1 className="text-5xl text-center font-semibold py-5">Logo</h1>
+      <div className="flex justify-center items-center gap-3">
+        <div className="pl-5">
+        <img src={logo}alt="logo" className="h-20 w-20"/>
+        </div>
+        
+       
+       <h1 className="text-3xl text-violet font-semibold ">Happy Paws</h1> 
       </div>
       <div className="flex-1">
         <SideButton icon={DashboardIcon} text="Dashboard" to="/admin" />

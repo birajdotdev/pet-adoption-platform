@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="container mx-auto flex flex-wrap justify-between">
         <div className="flex flex-col gap-3 mb-1 mt-2 cursor-pointer">
           <div>
-            <img className="w-auto h-[35px]" src={footerLogo} alt="logo" />
+            <img className="w-auto h-[35px]" src={logo} alt="logo" />
           </div>
           <ul className="flex gap-5">
             <Link to="/">
