@@ -1,7 +1,7 @@
 import CustomButton from "../Buttons/CustomButton";
 import { Link, NavLink } from "react-router-dom";
 import { useAppSelector } from "@/features/store";
-import logo from "../../assets/img/logo.png";
+import logo from "../../assets/img/header_logo.png";
 import Profile from "./Profile";
 
 const className = ({
