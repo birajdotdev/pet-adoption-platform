@@ -5,6 +5,9 @@ import Layout from "@/layout/Layout";
 import AdminLayout from "@/layout/AdminLayout";
 import Loader from "@/components/Loader/Loader";
 
+const PetsEnquiry = lazy(() => import("@/pages/PetsEnquiry/PetsEnquiry"));
+const VisitBook = lazy(() => import("@/pages/VisitBook/VisitBook"));
+const Dashboard = lazy(() => import("@/pages/Dashboard/Dashboard"));
 const Login = lazy(() => import("@/pages/Login/Login"));
 const Signup = lazy(() => import("@/pages/Signup/Signup"));
 const AboutUs = lazy(() => import("@/pages/AboutUs/AboutUs"));
@@ -75,7 +78,7 @@ const CustomRoutes = () => {
         <Route element={<AdminRoutes />}>
           <Route path="/admin/" element={<AdminLayout />}>
             {[
-              { path: "", element: <h1>Dashboard</h1> },
+              { path: "", element: <Dashboard /> },
               {
                 path: "pets/",
                 element: <Pets />,
@@ -93,8 +96,8 @@ const CustomRoutes = () => {
                   { path: "view/:id", element: <h1>View User</h1> },
                 ],
               },
-              { path: "pets-enquiry", element: <h1>Pets Enquiry</h1> },
-              { path: "visit-book", element: <h1>Visit Book</h1> },
+              { path: "pets-enquiry", element: <PetsEnquiry /> },
+              { path: "visit-book", element: <VisitBook /> },
               { path: "subscribers", element: <Subscribers /> },
             ].map((route, index) => (
               <Route
