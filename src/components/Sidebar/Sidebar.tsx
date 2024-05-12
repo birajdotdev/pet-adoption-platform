@@ -1,34 +1,54 @@
-import DashboardIcon from "@/assets/Icons/DashboardIcon";
 import SideButton from "./SideButton";
-import PetIcon from "@/assets/Icons/PetIcon";
-import UserIcon from "@/assets/Icons/UserIcon";
-import EnquiryIcon from "@/assets/Icons/EnquiryIcon";
-import BookIcon from "@/assets/Icons/BookIcon";
-import EmailIcon from "@/assets/Icons/EmailIcon";
+import { ResizablePanel } from "../ui/resizable";
+import { LucideIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { useState } from "react";
 
-const Sidebar = () => {
+interface SidebarProps {
+  links: {
+    icon: LucideIcon;
+    text: string;
+    to: string;
+  }[];
+}
+
+const Sidebar = ({ links }: SidebarProps) => {
+  const [isCollapsed, setIsCollapsed] = useState(false);
+
   return (
-    <div className="bg-white w-1/5 flex flex-col">
+    <ResizablePanel
+      defaultSize={20}
+      collapsedSize={4}
+      collapsible={true}
+      minSize={15}
+      maxSize={20}
+      onCollapse={() => setIsCollapsed(true)}
+      onExpand={() => setIsCollapsed(false)}
+      className={cn(
+        "h-screen",
+        isCollapsed && "min-w-[50px] transition-all duration-300 ease-in-out"
+      )}
+    >
       <div>
         <h1 className="text-5xl text-center font-semibold py-5">Logo</h1>
       </div>
-      <div className="flex-1">
-        <SideButton icon={DashboardIcon} text="Dashboard" to="/admin" />
-        <SideButton icon={PetIcon} text="Pets" to="/admin/pets" />
-        <SideButton icon={UserIcon} text="Users" to="/admin/users" />
-        <SideButton
-          icon={EnquiryIcon}
-          text="Pets Enquiry"
-          to="/admin/pets-enquiry"
-        />
-        <SideButton icon={BookIcon} text="Visit Book" to="/admin/visit-book" />
-        <SideButton
-          icon={EmailIcon}
-          text="Subscribers"
-          to="/admin/subscribers"
-        />
+      <div
+        data-collapsed={isCollapsed}
+        className="group flex flex-col gap-4 py-2 data-[collapsed=true]:py-2"
+      >
+        <nav className="grid gap-1 px-2 group-[[data-collapsed=true]]:justify-center group-[[data-collapsed=true]]:px-2">
+          {links.map((link, index) => (
+            <SideButton
+              key={index}
+              icon={link.icon}
+              text={link.text}
+              to={link.to}
+              isCollapsed={isCollapsed}
+            />
+          ))}
+        </nav>
       </div>
-    </div>
+    </ResizablePanel>
   );
 };
 
