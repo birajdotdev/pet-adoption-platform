@@ -1,34 +1,29 @@
-import React, { useState, useEffect } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { cn } from "@/lib/utils";
+import { LucideIcon } from "lucide-react";
+import { NavLink } from "react-router-dom";
 
 const SideButton = ({
   icon: Icon,
   text,
   to,
 }: {
-  icon: React.FC<{ color?: string; height?: string; width?: string }>;
+  icon: LucideIcon;
   text: string;
   to: string;
 }) => {
-  const [isActive, setIsActive] = useState(false);
-  const location = useLocation();
-
-  useEffect(() => {
-    setIsActive(location.pathname === to);
-  }, [location, to]);
-
   return (
     <NavLink
       to={to}
       end
-      className={`flex items-center ${
-        isActive
-          ? "bg-violet text-white font-medium"
-          : "bg-white hover:bg-gray-100"
-      } pl-14 py-5 gap-3`}
+      className={({ isActive }) =>
+        cn(
+          "flex items-center px-1.5 py-2 gap-3 rounded-md font-medium h-fit w-full",
+          isActive ? "bg-white text-violet" : "hover:bg-purple-hover text-white"
+        )
+      }
     >
-      <Icon color={isActive ? "white" : ""} height="25" width="25" />
-      <p className="text-xl">{text}</p>
+      <Icon size={30} />
+      <p className="text-lg text-nowrap">{text}</p>
     </NavLink>
   );
 };
