@@ -32,11 +32,7 @@ const schema = yup.object({
 type FormData = yup.InferType<typeof schema>;
 
 const VisitForm: React.FC = () => {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<FormData>({
+  const { register, handleSubmit } = useForm<FormData>({
     resolver: yupResolver(schema),
   });
 
