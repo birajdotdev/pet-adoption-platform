@@ -4,6 +4,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import Layout from "@/layout/Layout";
 import AdminLayout from "@/layout/AdminLayout";
 import Loader from "@/components/Loader/Loader";
+import PetAdoptionForm from "@/pages/PetAdoptionForm/PetAdoptionForm";
 
 const VisitForm = lazy(() => import("@/pages/VisitForm/VisitForm"));
 const PetsEnquiry = lazy(() => import("@/pages/PetsEnquiry/PetsEnquiry"));
@@ -50,7 +51,7 @@ const CustomRoutes = () => {
             children: [
               { path: "profile", element: <h1>Profile</h1> },
               { path: "visit-form", element: <VisitForm /> },
-              { path: "enquiry-form/:id", element: <h1>Enquiry Form</h1> },
+              { path: "enquiry-form/:id", element: <PetAdoptionForm /> },
             ],
           },
         ].map((route, index) => (
