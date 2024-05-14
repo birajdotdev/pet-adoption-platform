@@ -1,94 +1,99 @@
 import React from "react";
 import { useForm } from "react-hook-form";
-import * as yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-
-// Define the validation schema
-const schema = yup.object({
-  name: yup.string().required("Name is required"),
-  email: yup
-    .string()
-    .email("Invalid email address")
-    .required("Email is required"),
-  phone: yup.string().required("Phone number is required"),
-  visitDate: yup.date().required("Visit date is required"),
-  visitTime: yup.string().required("Visit time is required"),
-  visitPurpose: yup.string().required("Visit purpose is required"),
-});
-
-type FormData = yup.InferType<typeof schema>;
+import CustomInput from "@/components/Input/CustomInput";
+import CustomSelect from "@/components/Input/CustomSelect";
+import CustomTextArea from "@/components/Input/CustomTextArea";
+import { VisitFormSchema, VisitFormType } from "@/types/VisitFormSchema";
+import { toast } from "react-toastify";
+import ImageComponent from "@/components/Image/ImageComponent";
+import img from "@/assets/Illustrations/visit-form.svg";
 
 const VisitForm: React.FC = () => {
-  const { register, handleSubmit } = useForm<FormData>({
-    resolver: yupResolver(schema),
+  const {
+    register,
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors },
+  } = useForm<VisitFormType>({
+    resolver: yupResolver(VisitFormSchema),
   });
 
-  const onSubmit = (data: FormData) => {
+  const onSubmit = (data: VisitFormType) => {
     // Handle form submission
     console.log(data);
+    toast.success("Form submitted successfully");
+    reset();
   };
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="max-w-md mx-auto space-y-4"
-    >
-      <div>
-        <Label htmlFor="name">Name</Label>
-        <Input id="name" type="text" {...register("name")} />
+    <div className="bg-[#F6F5F5] border rounded-3xl p-8 flex gap-8 items-center">
+      <div className="flex-1">
+        <ImageComponent
+          src={img}
+          alt="illustration"
+          className="h-full w-full"
+        />
       </div>
-
-      <div>
-        <Label htmlFor="email">Email</Label>
-        <Input id="email" type="email" {...register("email")} />
-      </div>
-
-      <div>
-        <Label htmlFor="phone">Phone Number</Label>
-        <Input id="phone" type="tel" {...register("phone")} />
-      </div>
-
-      <div>
-        <Label htmlFor="visitDate">Visit Date</Label>
-        <Input id="visitDate" type="date" {...register("visitDate")} />
-      </div>
-
-      <div>
-        <Label htmlFor="visitTime">Visit Time</Label>
-        <Select {...register("visitTime")}>
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Select a time" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              <SelectLabel>Select a time</SelectLabel>
-              <SelectItem value="morning">Morning (9am - 12pm)</SelectItem>
-              <SelectItem value="afternoon">Afternoon (12pm - 5pm)</SelectItem>
-            </SelectGroup>
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div>
-        <Label htmlFor="visitPurpose">Visit Purpose</Label>
-        <Textarea id="visitPurpose" {...register("visitPurpose")} />
-      </div>
-
-      <Button type="submit">Submit</Button>
-    </form>
+      <form onSubmit={handleSubmit(onSubmit)} className="flex-1 space-y-4">
+        <CustomInput
+          label="Name"
+          placeholder="Enter your name"
+          name="name"
+          register={register}
+          errors={errors}
+        />
+        <CustomInput
+          label="Email"
+          placeholder="Enter your email"
+          name="email"
+          type="email"
+          register={register}
+          errors={errors}
+        />
+        <CustomInput
+          label="Phone Number"
+          placeholder="Enter your phone number"
+          name="phone"
+          type="tel"
+          register={register}
+          errors={errors}
+        />
+        <CustomInput
+          label="Visit Date"
+          name="visitDate"
+          type="date"
+          register={register}
+          errors={errors}
+        />
+        <CustomSelect
+          label="Visit Time"
+          placeholder="Select a time"
+          name="visitTime"
+          control={control}
+          errors={errors}
+          options={[
+            { value: "morning", label: "Morning (9am - 12pm)" },
+            { value: "afternoon", label: "Afternoon (12pm - 5pm)" },
+          ]}
+        />
+        <CustomTextArea
+          label="Visit Purpose"
+          placeholder="Enter the purpose of your visit"
+          name="visitPurpose"
+          register={register}
+          errors={errors}
+        />
+        <Button
+          type="submit"
+          className="bg-violet text-white hover:bg-violet-hover text-base"
+        >
+          Submit
+        </Button>
+      </form>
+    </div>
   );
 };
 
