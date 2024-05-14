@@ -5,6 +5,7 @@ import Layout from "@/layout/Layout";
 import AdminLayout from "@/layout/AdminLayout";
 import Loader from "@/components/Loader/Loader";
 
+const VisitForm = lazy(() => import("@/pages/VisitForm/VisitForm"));
 const PetsEnquiry = lazy(() => import("@/pages/PetsEnquiry/PetsEnquiry"));
 const VisitBook = lazy(() => import("@/pages/VisitBook/VisitBook"));
 const Dashboard = lazy(() => import("@/pages/Dashboard/Dashboard"));
@@ -48,7 +49,7 @@ const CustomRoutes = () => {
             element: <ProtectedRoute />,
             children: [
               { path: "profile", element: <h1>Profile</h1> },
-              { path: "visit-form", element: <h1>Visit Form</h1> },
+              { path: "visit-form", element: <VisitForm /> },
               { path: "enquiry-form/:id", element: <h1>Enquiry Form</h1> },
             ],
           },
