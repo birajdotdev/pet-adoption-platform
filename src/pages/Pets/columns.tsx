@@ -1,9 +1,12 @@
-import { ColumnDef } from "@tanstack/react-table";
-import { ArrowUpDown } from "lucide-react";
+import service from "@/appwrite/config";
+import ThreeDotMenu from "@/components/DropDown/ThreeDotMenu";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import ThreeDotMenu from "@/components/DropDown/ThreeDotMenu";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { ColumnDef } from "@tanstack/react-table";
+import { ArrowUpDown } from "lucide-react";
+import { toast } from "react-toastify";
 
 export type PetType = {
   id: string;
@@ -97,6 +100,20 @@ export const columns: ColumnDef<PetType>[] = [
     accessorKey: "actions",
     header: () => <div>Actions</div>,
     id: "actions",
-    cell: ({ row }) => <ThreeDotMenu id={row.getValue("id")} />,
+    cell: ({ row }) => {
+      const queryClient = useQueryClient();
+
+  const { mutate: deletePet, isPending } = useMutation({
+    mutationFn: (id: string) => service.deletePet(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["pets"] });
+      toast.success("Pet deleted successfully");
+    },
+    onError: () => {
+      toast.error("Failed to delete pet");
+    },
+  });
+      return <ThreeDotMenu onDelete={deletePet} isPending={isPending} id={row.getValue("id")} />;
+    },
   },
 ];
