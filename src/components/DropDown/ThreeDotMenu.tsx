@@ -10,6 +10,7 @@ import { Link, useLocation } from "react-router-dom";
 import service from "@/appwrite/config";
 import { toast } from "react-toastify";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { DialogTrigger } from "../ui/dialog";
 
 const ThreeDotMenu = ({
   id,
@@ -44,12 +45,12 @@ const ThreeDotMenu = ({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         {options.view && (
-          <Link to={`${currentPath}/view/${id}`}>
+          <DialogTrigger asChild>
             <DropdownMenuItem className="flex gap-1">
               <FileText className="h-4 w-4" />
               <span>View</span>
             </DropdownMenuItem>
-          </Link>
+          </DialogTrigger>
         )}
         {options.edit && (
           <Link to={`${currentPath}/edit/${id}`}>

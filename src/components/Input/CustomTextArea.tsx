@@ -18,12 +18,13 @@ const CustomTextArea: React.ForwardRefRenderFunction<
 > = ({ label, placeholder, name, register, errors, className }) => {
   return (
     <div className="flex flex-col gap-1">
-      <Label>{label}</Label>
+      <Label className="text-violet font-semibold">{label}</Label>
       <Textarea
         placeholder={placeholder}
         className={cn(
           className,
-          errors[name] && "border-red-500 focus:ring-red-500 focus:ring-0"
+          errors[name] && "border-red-500 focus:ring-red-500 focus:ring-0",
+          "text-base placeholder:text-[#A8AEB8]"
         )}
         {...register(name)}
       />

@@ -27,7 +27,7 @@ const CustomSelect: React.ForwardRefRenderFunction<
 > = ({ label, placeholder, name, errors, options, className, control }) => {
   return (
     <div className="flex flex-col gap-1">
-      <Label>{label}</Label>
+      <Label className="text-violet font-semibold">{label}</Label>
       <Controller
         control={control}
         name={name}
@@ -36,7 +36,9 @@ const CustomSelect: React.ForwardRefRenderFunction<
             <SelectTrigger
               className={cn(
                 className,
-                errors[name] && "border-red-500 focus:ring-red-500 focus:ring-0"
+                errors[name] &&
+                  "border-red-500 focus:ring-red-500 focus:ring-0",
+                "text-base"
               )}
             >
               <SelectValue placeholder={placeholder} />
