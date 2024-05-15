@@ -99,6 +99,10 @@ export const columns: ColumnDef<PetEnquiryType>[] = [
       <ThreeDotMenu
         id={row.getValue("id")}
         options={{ edit: false, view: true, delete: true }}
+        onDelete={function (id: string): void {
+          console.log(id);
+          throw new Error("Function not implemented.");
+        }}
       />
     ),
   },
