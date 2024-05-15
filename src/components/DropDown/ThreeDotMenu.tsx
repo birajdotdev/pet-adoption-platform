@@ -4,34 +4,22 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Button } from "../ui/button";
 import { EllipsisVertical, FileText, Pencil, Trash2 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import service from "@/appwrite/config";
-import { toast } from "react-toastify";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { DialogTrigger } from "../ui/dialog";
+import { Button } from "../ui/button";
 
 const ThreeDotMenu = ({
   id,
   options = { view: true, edit: true, delete: true },
+  onDelete,
+  isPending,
 }: {
   id: string;
   options?: { view: boolean; edit: boolean; delete: boolean };
+  onDelete: (id:string) => void;
+  isPending?: boolean;
 }) => {
-  const queryClient = useQueryClient();
-
-  const { mutate: deletePet, isPending } = useMutation({
-    mutationFn: (id: string) => service.deletePet(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["pets"] });
-      toast.success("Pet deleted successfully");
-    },
-    onError: () => {
-      toast.error("Failed to delete pet");
-    },
-  });
-
   const location = useLocation();
   const currentPath = location.pathname;
 
@@ -64,7 +52,7 @@ const ThreeDotMenu = ({
           <DropdownMenuItem
             className="flex gap-1"
             onClick={() => {
-              deletePet(id);
+              onDelete(id);
             }}
           >
             {isPending ? (
