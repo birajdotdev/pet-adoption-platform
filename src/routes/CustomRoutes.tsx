@@ -4,8 +4,12 @@ import ProtectedRoute from "./ProtectedRoute";
 import Layout from "@/layout/Layout";
 import AdminLayout from "@/layout/AdminLayout";
 import Loader from "@/components/Loader/Loader";
-import PetAdoptionForm from "@/pages/PetAdoptionForm/PetAdoptionForm";
 
+const DonatedPet = lazy(() => import("@/pages/DonatedPet/DonatedPet"));
+const DonatePetForm = lazy(() => import("@/pages/DonatePetForm/DonatePetForm"));
+const PetAdoptionForm = lazy(
+  () => import("@/pages/PetEnquiryForm/PetEnquiryForm")
+);
 const VisitForm = lazy(() => import("@/pages/VisitForm/VisitForm"));
 const PetsEnquiry = lazy(() => import("@/pages/PetsEnquiry/PetsEnquiry"));
 const VisitBook = lazy(() => import("@/pages/VisitBook/VisitBook"));
@@ -52,6 +56,7 @@ const CustomRoutes = () => {
               { path: "profile", element: <h1>Profile</h1> },
               { path: "visit-form", element: <VisitForm /> },
               { path: "enquiry-form/:id", element: <PetAdoptionForm /> },
+              { path: "donate-pet-form", element: <DonatePetForm /> },
             ],
           },
         ].map((route, index) => (
@@ -98,9 +103,13 @@ const CustomRoutes = () => {
                   { path: "view/:id", element: <h1>View User</h1> },
                 ],
               },
-              { path: "pets-enquiry", element: <PetsEnquiry /> },
+              {
+                path: "pets-enquiry",
+                element: <PetsEnquiry />,
+              },
               { path: "visit-book", element: <VisitBook /> },
               { path: "subscribers", element: <Subscribers /> },
+              { path: "donated-pets", element: <DonatedPet /> },
             ].map((route, index) => (
               <Route
                 key={index}

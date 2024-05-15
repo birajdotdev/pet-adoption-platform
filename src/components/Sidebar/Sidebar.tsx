@@ -4,6 +4,7 @@ import {
   BookText,
   CircleHelp,
   CircleUserRound,
+  Dog,
   LayoutDashboard,
   Mail,
   PawPrint,
@@ -29,6 +30,7 @@ const Sidebar = () => {
         />
         <SideButton icon={BookText} text="Visit Book" to="/admin/visit-book" />
         <SideButton icon={Mail} text="Subscribers" to="/admin/subscribers" />
+        <SideButton icon={Dog} text="Donated Pets" to="/admin/donated-pets" />
       </div>
     </div>
   );

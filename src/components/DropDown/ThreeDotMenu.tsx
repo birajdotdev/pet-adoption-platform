@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { EllipsisVertical, FileText, Pencil, Trash2 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import { DialogTrigger } from "../ui/dialog";
 import { Button } from "../ui/button";
 
 const ThreeDotMenu = ({
@@ -32,12 +33,12 @@ const ThreeDotMenu = ({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         {options.view && (
-          <Link to={`${currentPath}/view/${id}`}>
+          <DialogTrigger asChild>
             <DropdownMenuItem className="flex gap-1">
               <FileText className="h-4 w-4" />
               <span>View</span>
             </DropdownMenuItem>
-          </Link>
+          </DialogTrigger>
         )}
         {options.edit && (
           <Link to={`${currentPath}/edit/${id}`}>

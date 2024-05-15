@@ -5,6 +5,7 @@ import { columns } from "./columns";
 import service from "@/appwrite/config";
 import { petsSchemaInterface } from "@/types/FormSchema/modelSchema/petsSchema";
 import Loader from "@/components/Loader/Loader";
+import { Dialog } from "@/components/ui/dialog";
 
 const Pets = () => {
   const {
@@ -26,7 +27,7 @@ const Pets = () => {
   }
 
   return (
-    <>
+    <Dialog>
       <Outlet />
       <DataTable
         title="Pets List"
@@ -34,7 +35,7 @@ const Pets = () => {
         data={pets!}
         addButton="Add Pet"
       />
-    </>
+    </Dialog>
   );
 };
 
