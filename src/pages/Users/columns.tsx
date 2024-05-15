@@ -1,9 +1,9 @@
-import { ColumnDef } from "@tanstack/react-table";
-import { ArrowUpDown } from "lucide-react";
+import ThreeDotMenu from "@/components/DropDown/ThreeDotMenu";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import ThreeDotMenu from "@/components/DropDown/ThreeDotMenu";
+import { ColumnDef } from "@tanstack/react-table";
+import { ArrowUpDown } from "lucide-react";
 
 export type UserType = {
   id: string;
@@ -74,6 +74,14 @@ export const columns: ColumnDef<UserType>[] = [
     accessorKey: "actions",
     header: () => <div>Actions</div>,
     id: "actions",
-    cell: ({ row }) => <ThreeDotMenu id={row.getValue("id")} />,
+    cell: ({ row }) => (
+      <ThreeDotMenu
+        id={row.getValue("id")}
+        onDelete={function (id: string): void {
+          console.log(id);
+          throw new Error("Function not implemented.");
+        }}
+      />
+    ),
   },
 ];
