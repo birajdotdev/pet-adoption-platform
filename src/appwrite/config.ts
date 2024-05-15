@@ -25,6 +25,16 @@ export class Service {
     this.bucket = new Storage(this.client);
   }
 
+  async createSubscriber({ email }: { email: string }) {
+    try {
+      return await this.databases.createDocument(conf.appwriteDatabaseId, conf.appwriteSubscriberCollectionId, ID.unique(), {
+        email,
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
   async createPet({
     name,
     breed,

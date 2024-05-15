@@ -1,10 +1,36 @@
-import { Link } from "react-router-dom";
-import logo from "../../assets/img/footerLogo.png"
-import CustomButton from "../Buttons/CustomButton";
+import service from "@/appwrite/config";
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { toast } from "react-toastify";
+import logo from '../../assets/img/footerLogo.png';
+import CustomButton from '../Buttons/CustomButton';
 
 const Footer = () => {
+  const [email, setEmail] = useState('');
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const handleEmailChange = (e:any) => {
+    setEmail(e.target.value);
+  };
+
+  const handleSubscribe = async () => {
+    if (!emailRegex.test(email)) {
+      toast.error("Invalid email address");
+      return;
+    }
+    try {
+      await service.createSubscriber({ email });
+      setEmail('');
+      toast.success("Subscribed successfully");
+    } catch (error) {
+      toast.error("Failed to subscribe");
+      console.log(error);
+    }
+  };
+
   return (
-    <footer className="bg-violet text-white py-8 p-[40px]  my-14 rounded-3xl">
+    <footer className="bg-violet text-white py-8 p-[40px] my-14 rounded-3xl">
       <div className="container mx-auto flex flex-wrap justify-between">
         <div className="flex flex-col gap-3 mb-1 mt-2 cursor-pointer">
           <div>
@@ -30,17 +56,19 @@ const Footer = () => {
         </div>
         <div className="flex flex-col mb-4">
           <h3 className="text-sm font-normal mb-2">
-            Subscribe to stay tuned for news and latest updates <br /> Let's do
-            it!
+            Subscribe to stay tuned for news and latest updates <br /> Let's do it!
           </h3>
           <div className="flex gap-5">
             <input
               type="email"
+              value={email}
+              onChange={handleEmailChange}
               className="px-5 bg-gray-200 w-full text-black rounded-full focus:outline-none"
             />
             <CustomButton
               text="Subscribe"
               className="bg-white hover:bg-[#EEA8FF] text-black px-4 py-2 rounded-full"
+              onClick={handleSubscribe}
             />
           </div>
         </div>
