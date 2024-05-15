@@ -35,6 +35,14 @@ export class Service {
     }
   }
 
+  async getSubscribersEmail(){
+    try {
+      return await this.databases.listDocuments(conf.appwriteDatabaseId, conf.appwriteSubscriberCollectionId)
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
   async createPet({
     name,
     breed,
@@ -91,6 +99,16 @@ export class Service {
     }
   }
 
+async deleteSubscriber(id: string) {
+  try {
+    await this.databases.deleteDocument(conf.appwriteDatabaseId, conf.appwriteSubscriberCollectionId, id);
+    return true;
+  } catch (error) {
+    console.log(error)
+    return false;
+  }
+}
+
   async deletePet(id: string) {
     try {
       await this.databases.deleteDocument(
@@ -116,6 +134,7 @@ export class Service {
       console.log("Appwrite service :: getPet :: error", error);
     }
   }
+
 
   async getPets() {
     try {
