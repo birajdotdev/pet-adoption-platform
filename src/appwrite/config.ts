@@ -25,24 +25,131 @@ export class Service {
     this.bucket = new Storage(this.client);
   }
 
+  // Pet Enquiry service
+  async createPetEnquiry({
+    id,
+    name,
+    email,
+    message,
+  }: {
+    id: string;
+    name: string;
+    email: string;
+    message: string;
+  }) {
+    try {
+      return await this.databases.createDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteEnquiryCollectionId,
+        ID.unique(),
+        {
+          petOfInterest: id,
+          name,
+          email,
+          message,
+          status: "pending",
+          submittedAt: new Date().toISOString().split("T")[0],
+        }
+      );
+    } catch (error) {
+      console.log("Appwrite service :: createPetEnquiry :: error", error);
+    }
+  }
+
+  async getPetEnquiries() {
+    try {
+      return await this.databases.listDocuments(
+        conf.appwriteDatabaseId,
+        conf.appwriteEnquiryCollectionId
+      );
+    } catch (error) {
+      console.log("Appwrite service :: getPetEnquiries :: error", error);
+    }
+  }
+
+  async getPetEnquiry(id: string) {
+    try {
+      return await this.databases.getDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteEnquiryCollectionId,
+        id
+      );
+    } catch (error) {
+      console.log("Appwrite service :: getPetEnquiry :: error", error);
+    }
+  }
+
+  async updatePetEnquiryStatus(id: string, status: string) {
+    try {
+      return await this.databases.updateDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteEnquiryCollectionId,
+        id,
+        {
+          status,
+        }
+      );
+    } catch (error) {
+      console.log("Appwrite service :: updatePetEnquiryStatus :: error", error);
+    }
+  }
+
+  async deletePetEnquiry(id: string) {
+    try {
+      await this.databases.deleteDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteEnquiryCollectionId,
+        id
+      );
+      return true;
+    } catch (error) {
+      console.log("Appwrite service :: deletePetEnquiry :: error", error);
+      return false;
+    }
+  }
+
+  // subscriber service
   async createSubscriber({ email }: { email: string }) {
     try {
-      return await this.databases.createDocument(conf.appwriteDatabaseId, conf.appwriteSubscriberCollectionId, ID.unique(), {
-        email,
-      });
+      return await this.databases.createDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteSubscriberCollectionId,
+        ID.unique(),
+        {
+          email,
+        }
+      );
     } catch (error) {
       console.log(error);
     }
   }
 
-  async getSubscribersEmail(){
+  async getSubscribersEmail() {
     try {
-      return await this.databases.listDocuments(conf.appwriteDatabaseId, conf.appwriteSubscriberCollectionId)
+      return await this.databases.listDocuments(
+        conf.appwriteDatabaseId,
+        conf.appwriteSubscriberCollectionId
+      );
     } catch (error) {
       console.log(error);
     }
   }
 
+  async deleteSubscriber(id: string) {
+    try {
+      await this.databases.deleteDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteSubscriberCollectionId,
+        id
+      );
+      return true;
+    } catch (error) {
+      console.log(error);
+      return false;
+    }
+  }
+
+  // pet service
   async createPet({
     name,
     breed,
@@ -99,16 +206,6 @@ export class Service {
     }
   }
 
-async deleteSubscriber(id: string) {
-  try {
-    await this.databases.deleteDocument(conf.appwriteDatabaseId, conf.appwriteSubscriberCollectionId, id);
-    return true;
-  } catch (error) {
-    console.log(error)
-    return false;
-  }
-}
-
   async deletePet(id: string) {
     try {
       await this.databases.deleteDocument(
@@ -135,6 +232,15 @@ async deleteSubscriber(id: string) {
     }
   }
 
+  async getPetImage(petId: string) {
+    try {
+      const res = await service.getPet(petId);
+      console.log(res);
+      return service.getFilePreview(res.image1 as string);
+    } catch (error) {
+      console.log("Appwrite service :: getPetImage :: error", error);
+    }
+  }
 
   async getPets() {
     try {

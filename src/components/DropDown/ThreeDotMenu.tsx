@@ -17,7 +17,7 @@ const ThreeDotMenu = ({
 }: {
   id: string;
   options?: { view: boolean; edit: boolean; delete: boolean };
-  onDelete: (id:string) => void;
+  onDelete: (id: string) => void;
   isPending?: boolean;
 }) => {
   const location = useLocation();
@@ -33,12 +33,12 @@ const ThreeDotMenu = ({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         {options.view && (
-          <DialogTrigger asChild>
+          <Link to={`${currentPath}/view/${id}`}>
             <DropdownMenuItem className="flex gap-1">
               <FileText className="h-4 w-4" />
               <span>View</span>
             </DropdownMenuItem>
-          </DialogTrigger>
+          </Link>
         )}
         {options.edit && (
           <Link to={`${currentPath}/edit/${id}`}>

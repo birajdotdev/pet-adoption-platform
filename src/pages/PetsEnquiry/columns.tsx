@@ -1,4 +1,6 @@
+import service from "@/appwrite/config";
 import ThreeDotMenu from "@/components/DropDown/ThreeDotMenu";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -7,8 +9,9 @@ import {
   SelectTrigger,
   SelectContent,
 } from "@/components/ui/select";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ColumnDef } from "@tanstack/react-table";
-import { useState } from "react";
+import { toast } from "react-toastify";
 
 export type PetEnquiryType = {
   id: string;
@@ -48,7 +51,21 @@ export const columns: ColumnDef<PetEnquiryType>[] = [
   {
     accessorKey: "petOfInterest",
     header: () => <div>Pet of Interest</div>,
-    cell: ({ row }) => <div>{row.getValue("petOfInterest")}</div>,
+    cell: ({ row }) => {
+      const id = row.getValue("petOfInterest");
+      const { data } = useQuery({
+        queryKey: ["petOfInterest", id],
+        queryFn: async () =>
+          await service.getPetImage(row?.getValue("petOfInterest")),
+        refetchOnMount: true,
+      });
+      return (
+        <Avatar>
+          <AvatarImage loading="lazy" src={data} />
+          <AvatarFallback>CN</AvatarFallback>
+        </Avatar>
+      );
+    },
   },
   {
     accessorKey: "name",
@@ -69,17 +86,39 @@ export const columns: ColumnDef<PetEnquiryType>[] = [
     accessorKey: "status",
     header: () => <div>Status</div>,
     cell: ({ row }) => {
-      const initialStatus = row.getValue("status");
-      const [status, setStatus] = useState(initialStatus);
+      const queryClient = useQueryClient();
+
+      const { mutate: updateStatusMn } = useMutation({
+        mutationFn: ({ id, status }: { id: string; status: string }) =>
+          updateStatus(id, status),
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ["petsEnquiry"] });
+          toast.success("Status updated successfully");
+        },
+        onError: () => {
+          toast.error("Failed to update status");
+        },
+      });
+
+      const updateStatus = async (id: string, status: string) => {
+        try {
+          await service.updatePetEnquiryStatus(id, status);
+          return;
+        } catch (err) {
+          console.log(err);
+        }
+      };
 
       return (
         <Select
-          onValueChange={(value) => setStatus(value)}
-          defaultValue={status as string}
+          onValueChange={(value) => {
+            updateStatusMn({ id: row.getValue("id"), status: value as string });
+          }}
+          defaultValue={row.getValue("status")}
         >
           <SelectTrigger className="border-none outline-none bg-transparent p-0 focus-visible:ring-transparent ring-offset-transparent focus:ring-transparent focus:ring-offset-transparent">
-            <Badge variant={getStatusVariant(status as string)}>
-              {status as string}
+            <Badge variant={getStatusVariant(row.getValue("status") as string)}>
+              {row.getValue("status") as string}
             </Badge>
           </SelectTrigger>
           <SelectContent>
@@ -95,16 +134,27 @@ export const columns: ColumnDef<PetEnquiryType>[] = [
     accessorKey: "actions",
     header: () => <div>Actions</div>,
     id: "actions",
-    cell: ({ row }) => (
-      <ThreeDotMenu
-        id={row.getValue("id")}
-        options={{ edit: false, view: true, delete: true }}
-        onDelete={function (id: string): void {
-          console.log(id);
-          throw new Error("Function not implemented.");
-        }}
-      />
-    ),
+    cell: ({ row }) => {
+      const queryClient = useQueryClient();
+
+      const { mutate: deleteEnquiryMn } = useMutation({
+        mutationFn: (id: string) => service.deletePetEnquiry(id),
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ["petsEnquiry"] });
+          toast.success("Pet Enquiry deleted successfully");
+        },
+        onError: () => {
+          toast.error("Failed to delete pet enquiry");
+        },
+      });
+      return (
+        <ThreeDotMenu
+          id={row.getValue("id")}
+          options={{ edit: false, view: true, delete: true }}
+          onDelete={deleteEnquiryMn}
+        />
+      );
+    },
   },
 ];
 

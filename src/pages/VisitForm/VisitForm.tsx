@@ -9,8 +9,11 @@ import { VisitFormSchema, VisitFormType } from "@/types/VisitFormSchema";
 import { toast } from "react-toastify";
 import ImageComponent from "@/components/Image/ImageComponent";
 import img from "@/assets/Illustrations/visit-form.svg";
+import { useAppSelector } from "@/features/store";
 
 const VisitForm: React.FC = () => {
+  const user = useAppSelector((state) => state.auth.user);
+
   const {
     register,
     handleSubmit,
@@ -19,6 +22,10 @@ const VisitForm: React.FC = () => {
     formState: { errors },
   } = useForm<VisitFormType>({
     resolver: yupResolver(VisitFormSchema),
+    defaultValues: {
+      name: user?.name,
+      email: user?.email,
+    },
   });
 
   const onSubmit = (data: VisitFormType) => {
