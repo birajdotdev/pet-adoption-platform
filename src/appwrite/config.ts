@@ -1,4 +1,4 @@
-import { Client, Databases, ID, Storage } from "appwrite";
+import { Client, Databases, ID, Query, Storage } from "appwrite";
 import conf from "../conf/conf";
 
 interface Pet {
@@ -251,6 +251,63 @@ export class Service {
     } catch (error) {
       console.log("Appwrite service :: getPets :: error", error);
     }
+  }
+
+  async getFilteredPets({
+    location,
+    breed,
+    age,
+    sex,
+  }: {
+    location?: string;
+    breed?: string;
+    age?: string;
+    sex?: string;
+  }) {
+    const filters = [];
+
+    if (location) {
+      filters.push(Query.equal("location", location));
+    }
+
+    if (breed) {
+      filters.push(Query.equal("breed", breed));
+    }
+
+    if (age) {
+      filters.push(Query.equal("age", age));
+    }
+
+    if (sex) {
+      filters.push(Query.equal("sex", sex));
+    }
+
+    const response = await service.databases.listDocuments(
+      conf.appwriteDatabaseId,
+      conf.appwriteCollectionId,
+      filters
+    );
+
+    return response.documents.map(
+      (item: {
+        $id: string;
+        image1: string;
+        name: string;
+        age: string;
+        location: string;
+        breed: string;
+        sex: string;
+      }) => ({
+        id: item.$id,
+        img: service.getFilePreview(item.image1 as string),
+        name: item.name,
+        age: item.age,
+        location: item.location,
+        breed: item.breed,
+        sex: item.sex,
+        views: "100",
+      })
+    );
   }
 
   // file upload service

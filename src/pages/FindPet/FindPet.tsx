@@ -6,6 +6,7 @@ import service from "@/appwrite/config";
 import { petsSchemaInterface } from "@/types/FormSchema/modelSchema/petsSchema";
 import { useQuery } from "@tanstack/react-query";
 import Loader from "@/components/Loader/Loader";
+import { useState } from "react";
 
 type petType = {
   id: string;
@@ -13,6 +14,9 @@ type petType = {
   name: string;
   age: string;
   views: string;
+  location: string;
+  breed: string;
+  sex: string;
 };
 
 const fetchPets = async () => {
@@ -22,6 +26,9 @@ const fetchPets = async () => {
     img: service.getFilePreview(item.image1 as string),
     name: item.name,
     age: item.age,
+    location: item.location,
+    breed: item.breed,
+    sex: item.sex,
     views: "100",
   }));
 };
@@ -29,8 +36,8 @@ const fetchPets = async () => {
 const FindPet = () => {
   const {
     data: pets,
-    isLoading,
-    error,
+    isLoading: isPetsLoading,
+    error: petsError,
   } = useQuery({
     queryKey: ["pets"],
     queryFn: fetchPets,
@@ -38,8 +45,39 @@ const FindPet = () => {
     refetchOnWindowFocus: true,
   });
 
-  if (isLoading) return <Loader />;
-  if (error) return <h1>Error</h1>;
+  const [searchValues, setSearchValues] = useState({
+    location: "",
+    breed: "",
+    age: "",
+    sex: "",
+  });
+
+  const {
+    data: filteredPets,
+    isLoading: isFilteredPetsLoading,
+    error: filteredPetsError,
+  } = useQuery({
+    queryKey: ["filteredPets", searchValues],
+    queryFn: () => service.getFilteredPets(searchValues),
+    enabled: Boolean(
+      searchValues.location ||
+        searchValues.breed ||
+        searchValues.age ||
+        searchValues.sex
+    ),
+  });
+
+  const handleSearch = (values: any) => {
+    setSearchValues(values);
+  };
+
+  const petsToDisplay =
+    searchValues.location ||
+    searchValues.breed ||
+    searchValues.age ||
+    searchValues.sex
+      ? filteredPets
+      : pets;
 
   return (
     <div className="flex flex-col gap-24">
@@ -50,25 +88,34 @@ const FindPet = () => {
           className="w-full h-full object-cover rounded-3xl"
         />
         <div className="absolute inset-0 bg-pink opacity-50 rounded-3xl"></div>
-        <SearchBar className="absolute top-1/2 left-1/2 transform -translate-x-1/2 translate-y-[10rem] z-10" />
+        <SearchBar
+          onSearch={handleSearch}
+          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 translate-y-[10rem] z-10"
+        />
       </div>
-      <div className="flex flex-col gap-10">
-        <h1 className="text-violet text-right text-2xl font-semibold px-12">
-          {pets.length} pets available
-        </h1>
-        <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-y-20 justify-items-center">
-          {pets?.map((pet: petType) => (
-            <PetCard
-              key={pet.id}
-              id={pet.id}
-              img={pet.img}
-              name={pet.name}
-              age={pet.age}
-              views={pet.views}
-            />
-          ))}
+      {isPetsLoading || isFilteredPetsLoading ? (
+        <Loader className="!w-full !h-96" />
+      ) : petsError || filteredPetsError ? (
+        <h1>Error</h1>
+      ) : (
+        <div className="flex flex-col gap-10">
+          <h1 className="text-violet text-right text-2xl font-semibold px-12">
+            {petsToDisplay?.length} pets available
+          </h1>
+          <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-y-20 justify-items-center">
+            {petsToDisplay?.map((pet: petType) => (
+              <PetCard
+                key={pet.id}
+                id={pet.id}
+                img={pet.img}
+                name={pet.name}
+                age={pet.age}
+                views={pet.views}
+              />
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
