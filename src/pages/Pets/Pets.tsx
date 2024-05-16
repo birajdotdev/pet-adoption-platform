@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Outlet } from "react-router-dom";
 import { DataTable } from "../../components/Table/DataTable";
 import { columns } from "./columns";
@@ -6,6 +6,7 @@ import service from "@/appwrite/config";
 import { petsSchemaInterface } from "@/types/FormSchema/modelSchema/petsSchema";
 import Loader from "@/components/Loader/Loader";
 import { Dialog } from "@/components/ui/dialog";
+import { toast } from "react-toastify";
 
 const Pets = () => {
   const {
@@ -16,6 +17,19 @@ const Pets = () => {
     queryKey: ["pets"],
     queryFn: fetchPets,
     refetchOnMount: true,
+  });
+
+  const queryClient = useQueryClient();
+
+  const { mutate: deletePet } = useMutation({
+    mutationFn: (id: string) => service.deletePet(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["pets"] });
+      toast.success("Pet deleted successfully");
+    },
+    onError: () => {
+      toast.error("Failed to delete pet");
+    },
   });
 
   if (isLoading) {
@@ -34,6 +48,7 @@ const Pets = () => {
         columns={columns}
         data={pets!}
         addButton="Add Pet"
+        deleteFn={deletePet}
       />
     </Dialog>
   );

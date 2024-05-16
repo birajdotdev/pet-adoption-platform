@@ -103,17 +103,23 @@ export const columns: ColumnDef<PetType>[] = [
     cell: ({ row }) => {
       const queryClient = useQueryClient();
 
-  const { mutate: deletePet, isPending } = useMutation({
-    mutationFn: (id: string) => service.deletePet(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["pets"] });
-      toast.success("Pet deleted successfully");
-    },
-    onError: () => {
-      toast.error("Failed to delete pet");
-    },
-  });
-      return <ThreeDotMenu onDelete={deletePet} isPending={isPending} id={row.getValue("id")} />;
+      const { mutate: deletePet, isPending } = useMutation({
+        mutationFn: (id: string) => service.deletePet(id),
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ["pets"] });
+          toast.success("Pet deleted successfully");
+        },
+        onError: () => {
+          toast.error("Failed to delete pet");
+        },
+      });
+      return (
+        <ThreeDotMenu
+          onDelete={deletePet}
+          isPending={isPending}
+          id={row.getValue("id")}
+        />
+      );
     },
   },
 ];

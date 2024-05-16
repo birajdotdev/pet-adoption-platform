@@ -3,6 +3,7 @@ import "./App.css";
 import { useEffect, useState } from "react";
 import NoInternet from "./pages/NoInternet/NoInternet";
 import CustomRoutes from "./routes/CustomRoutes";
+import { Dialog } from "@radix-ui/react-dialog";
 
 function App() {
   const [online, setOnline] = useState(navigator.onLine);
@@ -23,9 +24,11 @@ function App() {
   return (
     <>
       {online ? (
-        <BrowserRouter>
-          <CustomRoutes />
-        </BrowserRouter>
+        <Dialog>
+          <BrowserRouter>
+            <CustomRoutes />
+          </BrowserRouter>
+        </Dialog>
       ) : (
         <NoInternet />
       )}

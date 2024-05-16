@@ -21,9 +21,6 @@ import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { PlusIcon, Search, Trash2 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import service from "@/appwrite/config";
-import { toast } from "react-toastify";
 import CustomButton from "../Buttons/CustomButton";
 
 interface DataTableProps<TData, TValue> {
@@ -31,6 +28,7 @@ interface DataTableProps<TData, TValue> {
   data: TData[];
   addButton?: string;
   title: string;
+  deleteFn?: (id: string) => void;
 }
 
 export function DataTable<TData extends { id: string }, TValue>({
@@ -38,6 +36,7 @@ export function DataTable<TData extends { id: string }, TValue>({
   data,
   addButton,
   title,
+  deleteFn,
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [globalFilters, setGlobalFilters] = useState("");
@@ -62,19 +61,6 @@ export function DataTable<TData extends { id: string }, TValue>({
 
   const location = useLocation();
   const currentPath = location.pathname;
-
-  const queryClient = useQueryClient();
-
-  const { mutate: deletePet, isPending } = useMutation({
-    mutationFn: (id: string) => service.deletePet(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["pets"] });
-      toast.success("Pet deleted successfully");
-    },
-    onError: () => {
-      toast.error("Failed to delete pet");
-    },
-  });
 
   return (
     <div className="flex flex-col bg-white px-4 rounded-xl shadow flex-1">
@@ -174,12 +160,11 @@ export function DataTable<TData extends { id: string }, TValue>({
               className="!h-8 !w-8 p-0"
               onClick={() => {
                 table.getFilteredSelectedRowModel().rows.map((row) => {
-                  deletePet(row.original.id);
+                  deleteFn && deleteFn(row.original.id);
                 });
               }}
               icon={<Trash2 size={18} />}
               text=""
-              isLoading={isPending}
             />
           )}
         </div>

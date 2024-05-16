@@ -1,13 +1,4 @@
-import { useState } from "react";
 import { Button } from "../ui/button";
-import {
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "../ui/dialog";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import {
@@ -18,6 +9,9 @@ import {
   SelectValue,
 } from "../ui/select";
 import { Textarea } from "../ui/textarea";
+import { CardTitle } from "../ui/card";
+import { X } from "lucide-react";
+import Loader from "../Loader/Loader";
 
 export interface Element {
   label: string;
@@ -34,23 +28,39 @@ export interface Element {
 
 interface ViewModelProps {
   title: string;
-  description?: string;
   elements: Element[];
+  closeAction: () => void;
+  isLoading?: boolean;
+  error?: Error | null;
 }
 
-const ViewModel = ({ title, description, elements }: ViewModelProps) => {
+const ViewModel = ({
+  title,
+  elements,
+  closeAction,
+  isLoading,
+  error,
+}: ViewModelProps) => {
+  if (isLoading) <Loader />;
+  if (error) <h1>Error Occurred</h1>;
   return (
-    <DialogContent className="max-w-xl">
-      <DialogHeader>
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
-      </DialogHeader>
-      <div className="grid gap-4 py-4">
+    <div
+      className="bg-[#0000009a] w-full h-screen absolute top-0 left-0 z-10 flex justify-center items-center"
+      id="view-model"
+      onClick={(e: any) => {
+        if (e.target.id === "view-model") {
+          closeAction();
+        }
+      }}
+    >
+      <div className="grid gap-4 p-6 rounded-xl bg-white w-full max-w-xl">
+        <div className="flex justify-between items-center">
+          <CardTitle>{title}</CardTitle>
+          <X size={30} className="cursor-pointer" onClick={closeAction} />
+        </div>
+        <hr />
         {elements.map((element, index) => {
           if (element.type === "select") {
-            const [selectedValue, setSelectedValue] = useState<null | string>(
-              element.value
-            );
             return (
               <div key={index} className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="message" className="text-right">
@@ -59,10 +69,9 @@ const ViewModel = ({ title, description, elements }: ViewModelProps) => {
                 <Select
                   disabled={element.disabled}
                   onValueChange={(value) => {
-                    setSelectedValue(value);
                     element.selectOnChange && element.selectOnChange(value);
                   }}
-                  defaultValue={selectedValue as string}
+                  defaultValue={element.value as string}
                 >
                   <SelectTrigger>
                     <SelectValue placeholder={element.placeholder} />
@@ -111,13 +120,13 @@ const ViewModel = ({ title, description, elements }: ViewModelProps) => {
             </div>
           );
         })}
+        <div className="flex justify-end">
+          <Button onClick={closeAction} type="button">
+            Close
+          </Button>
+        </div>
       </div>
-      <DialogFooter>
-        <DialogClose>
-          <Button type="button">Close</Button>
-        </DialogClose>
-      </DialogFooter>
-    </DialogContent>
+    </div>
   );
 };
 

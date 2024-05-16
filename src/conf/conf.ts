@@ -5,7 +5,12 @@ const conf = {
   appwriteDatabaseId: String(import.meta.env.VITE_APPWRITE_DATABASE_ID),
   appwriteCollectionId: String(import.meta.env.VITE_APPWRITE_COLLECTION_ID),
   appwriteBucketId: String(import.meta.env.VITE_APPWRITE_BUCKET_ID),
-  appwriteSubscriberCollectionId: String(import.meta.env.VITE_APPWRITE_SUBSCRIBER_COLLECTION_ID),
+  appwriteSubscriberCollectionId: String(
+    import.meta.env.VITE_APPWRITE_SUBSCRIBER_COLLECTION_ID
+  ),
+  appwriteEnquiryCollectionId: String(
+    import.meta.env.VITE_APPWRITE_ENQUIRIES_COLLECTION_ID
+  ),
 };
 
 export default conf;

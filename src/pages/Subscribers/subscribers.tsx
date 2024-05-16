@@ -1,8 +1,9 @@
 import Loader from "@/components/Loader/Loader";
 import { DataTable } from "@/components/Table/DataTable";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import service from "../../appwrite/config";
 import { columns } from "./column";
+import { toast } from "react-toastify";
 
 const Subscribers = () => {
   async function getSubscribers() {
@@ -23,6 +24,20 @@ const Subscribers = () => {
     queryFn: getSubscribers,
     refetchOnMount: true,
   });
+
+  const queryClient = useQueryClient();
+
+  const { mutate: deleteSubscriber } = useMutation({
+    mutationFn: (id: string) => service.deleteSubscriber(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["subscribers"] });
+      toast.success("Subscriber deleted successfully");
+    },
+    onError: () => {
+      toast.error("Failed to delete Subscriber");
+    },
+  });
+
   if (isLoading) {
     return <Loader className="!h-full" />;
   }
@@ -36,6 +51,7 @@ const Subscribers = () => {
         columns={columns}
         data={subscribers}
         title="Subscribers List"
+        deleteFn={deleteSubscriber}
       />
     </div>
   );
