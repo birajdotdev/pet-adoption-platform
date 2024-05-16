@@ -6,7 +6,7 @@ const SearchBar = ({
   onSearch,
 }: {
   className?: string;
-  onSearch: (searchValues: {
+  onSearch?: (searchValues: {
     location?: string;
     breed?: string;
     age?: string;
@@ -30,7 +30,7 @@ const SearchBar = ({
       sex: sex.trim() || undefined,
     };
 
-    onSearch(searchValues);
+    onSearch && onSearch(searchValues);
   };
 
   return (

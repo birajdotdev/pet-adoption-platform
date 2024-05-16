@@ -7,7 +7,6 @@ import { petsSchemaInterface } from "@/types/FormSchema/modelSchema/petsSchema";
 import { useQuery } from "@tanstack/react-query";
 import Loader from "@/components/Loader/Loader";
 import { useState } from "react";
-import { Query } from "appwrite";
 
 type petType = {
   id: string;
