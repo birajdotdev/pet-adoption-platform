@@ -6,7 +6,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { EllipsisVertical, FileText, Pencil, Trash2 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { DialogTrigger } from "../ui/dialog";
 import { Button } from "../ui/button";
 
 const ThreeDotMenu = ({

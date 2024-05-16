@@ -1,13 +1,11 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Button } from "@/components/ui/button";
 import {
   PetEnquiryFormSchema,
   PetEnquiryFormSchemaType,
 } from "@/types/PetEnquiryFormSchema";
 import CustomInput from "@/components/Input/CustomInput";
-import CustomSelect from "@/components/Input/CustomSelect";
 import ImageComponent from "@/components/Image/ImageComponent";
 import CustomTextArea from "@/components/Input/CustomTextArea";
 import { useAppSelector } from "@/features/store";
