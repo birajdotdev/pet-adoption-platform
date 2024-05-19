@@ -25,6 +25,94 @@ export class Service {
     this.bucket = new Storage(this.client);
   }
 
+  // visit service
+  async createVisitor({
+    name,
+    email,
+    phone,
+    visitDate,
+    visitTime,
+    visitPurpose,
+  }: {
+    name: string;
+    email: string;
+    phone: string;
+    visitDate: string;
+    visitTime: string;
+    visitPurpose: string;
+  }) {
+    try {
+      return await this.databases.createDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteVisitBookCollectionId,
+        ID.unique(),
+        {
+          name,
+          email,
+          phone,
+          visitDate,
+          visitTime,
+          visitPurpose,
+          status: "pending",
+        }
+      );
+    } catch (error) {
+      console.log("Appwrite service :: createVisit :: error", error);
+    }
+  }
+
+  async getVisitors() {
+    try {
+      return await this.databases.listDocuments(
+        conf.appwriteDatabaseId,
+        conf.appwriteVisitBookCollectionId
+      );
+    } catch (error) {
+      console.log("Appwrite service :: getVisitors :: error", error);
+    }
+  }
+
+  async getVisitor(id: string) {
+    try {
+      return await this.databases.getDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteVisitBookCollectionId,
+        id
+      );
+    } catch (error) {
+      console.log("Appwrite service :: getVisitor :: error", error);
+    }
+  }
+
+  async updateVisitorStatus(id: string, status: string) {
+    try {
+      return await this.databases.updateDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteVisitBookCollectionId,
+        id,
+        {
+          status,
+        }
+      );
+    } catch (error) {
+      console.log("Appwrite service :: updateVisitorStatus :: error", error);
+    }
+  }
+
+  async deleteVisitor(id: string) {
+    try {
+      await this.databases.deleteDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteVisitBookCollectionId,
+        id
+      );
+      return true;
+    } catch (error) {
+      console.log("Appwrite service :: deleteVisitor :: error", error);
+      return false;
+    }
+  }
+
   // Pet Enquiry service
   async createPetEnquiry({
     id,
