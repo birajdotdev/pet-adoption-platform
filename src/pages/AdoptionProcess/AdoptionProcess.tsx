@@ -120,15 +120,8 @@ const ProcessCard = ({
       <h3 className="text-violet text-4xl font-semibold mb-5">{title}</h3>
       {number === "02." ? (
         <p className="text-3xl leading-snug mb-5 font-medium">
-          Fill out the{" "}
-          <Link
-            to="/application-form"
-            className="text-purple hover:underline transition-all duration-300 ease-in-out"
-          >
-            application form
-          </Link>{" "}
-          and contact the center about the dog you'd like to be rehomed and
-          arrange a visit.
+          Fill out the application form and contact the center about the dog
+          you'd like to be rehomed and arrange a visit.
         </p>
       ) : (
         <p className="text-3xl leading-snug mb-5 font-medium">{description}</p>

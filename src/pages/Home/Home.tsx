@@ -12,6 +12,7 @@ import SearchBar from "@/components/Search/SearchBar";
 import CustomButton from "@/components/Buttons/CustomButton";
 import CustomLink from "@/components/Link/CustomLink";
 import ImageComponent from "@/components/Image/ImageComponent";
+import { Link } from "react-router-dom";
 
 const pets = [
   {
@@ -103,10 +104,12 @@ const Home = () => {
             <span className="text-slate-700"> "Meet Our furry friend" </span>
             visit option is designed just for you.
           </p>
-          <CustomButton
-            text="Book a visit"
-            className="bg-lightBlue hover:bg-lightBlue-hover text-slate-700 w-fit rounded-full text-xl px-10 py-6"
-          />
+          <Link to="/visit-form">
+            <CustomButton
+              text="Book a visit"
+              className="bg-lightBlue hover:bg-lightBlue-hover text-slate-700 w-fit rounded-full text-xl px-10 py-6"
+            />
+          </Link>
         </div>
       </div>
       <div className="flex justify-between">

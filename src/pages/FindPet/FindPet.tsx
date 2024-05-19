@@ -96,7 +96,13 @@ const FindPet = () => {
       {isPetsLoading || isFilteredPetsLoading ? (
         <Loader className="!w-full !h-96" />
       ) : petsError || filteredPetsError ? (
-        <h1>Error</h1>
+        <h1 className="text-violet text-2xl font-semibold text-center mx-10">
+          Error fetching pets
+        </h1>
+      ) : petsToDisplay?.length === 0 ? (
+        <h1 className="text-violet text-2xl font-semibold text-center mx-10">
+          No pets found
+        </h1>
       ) : (
         <div className="flex flex-col gap-10">
           <h1 className="text-violet text-right text-2xl font-semibold px-12">
