@@ -62,7 +62,7 @@ export const columns: ColumnDef<PetType>[] = [
         <AvatarFallback>CN</AvatarFallback>
       </Avatar>
     ),
-  },
+  }, 
   {
     accessorKey: "name",
     header: ({ column }) => {
