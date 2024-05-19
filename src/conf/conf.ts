@@ -11,6 +11,9 @@ const conf = {
   appwriteEnquiryCollectionId: String(
     import.meta.env.VITE_APPWRITE_ENQUIRIES_COLLECTION_ID
   ),
+  appwriteVisitBookCollectionId: String(
+    import.meta.env.VITE_APPWRITE_VISIT_BOOK_COLLECTION_ID
+  ),
 };
 
 export default conf;

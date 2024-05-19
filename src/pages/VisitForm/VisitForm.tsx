@@ -1,7 +1,6 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Button } from "@/components/ui/button";
 import CustomInput from "@/components/Input/CustomInput";
 import CustomSelect from "@/components/Input/CustomSelect";
 import CustomTextArea from "@/components/Input/CustomTextArea";
@@ -10,6 +9,9 @@ import { toast } from "react-toastify";
 import ImageComponent from "@/components/Image/ImageComponent";
 import img from "@/assets/Illustrations/visit-form.svg";
 import { useAppSelector } from "@/features/store";
+import { useMutation } from "@tanstack/react-query";
+import service from "@/appwrite/config";
+import CustomButton from "@/components/Buttons/CustomButton";
 
 const VisitForm: React.FC = () => {
   const user = useAppSelector((state) => state.auth.user);
@@ -28,11 +30,30 @@ const VisitForm: React.FC = () => {
     },
   });
 
+  const { mutate: createVisitorMn, isPending } = useMutation({
+    mutationFn: (data: {
+      name: string;
+      email: string;
+      phone: string;
+      visitDate: string;
+      visitTime: string;
+      visitPurpose: string;
+    }) => service.createVisitor(data),
+    onSuccess: () => {
+      reset();
+      toast.success("Form submitted successfully");
+    },
+    onError: () => {
+      toast.error("Failed to submit form");
+    },
+  });
+
   const onSubmit = (data: VisitFormType) => {
-    // Handle form submission
-    console.log(data);
-    toast.success("Form submitted successfully");
-    reset();
+    const submittedData = {
+      ...data,
+      visitDate: data.visitDate.toISOString().split("T")[0],
+    };
+    createVisitorMn(submittedData);
   };
 
   return (
@@ -93,12 +114,12 @@ const VisitForm: React.FC = () => {
           register={register}
           errors={errors}
         />
-        <Button
+        <CustomButton
+          text="Submit"
+          isLoading={isPending}
           type="submit"
           className="bg-violet text-white hover:bg-violet-hover text-base"
-        >
-          Submit
-        </Button>
+        />
       </form>
     </div>
   );
