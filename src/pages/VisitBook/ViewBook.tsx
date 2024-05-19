@@ -9,18 +9,18 @@ const ViewBook = () => {
   const { id } = useParams();
 
   const { data, isLoading, error } = useQuery({
-    queryKey: ["enquiryDetails", id],
-    queryFn: () => service.getPetEnquiry(id as string),
+    queryKey: ["visitors", id],
+    queryFn: () => service.getVisitor(id as string),
     refetchOnMount: true,
   });
 
   const queryClient = useQueryClient();
 
-  const { mutate: updateStatusMn } = useMutation({
+  const { mutate: updateVisitorStatusMn } = useMutation({
     mutationFn: (status: string) =>
-      service.updatePetEnquiryStatus(id as string, status),
+      service.updateVisitorStatus(id as string, status),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["petsEnquiry"] });
+      queryClient.invalidateQueries({ queryKey: ["visitors"] });
       toast.success("Status updated successfully");
     },
     onError: () => {
@@ -81,7 +81,7 @@ const ViewBook = () => {
               { label: "Rejected", value: "rejected" },
             ],
             disabled: false,
-            selectOnChange: updateStatusMn,
+            selectOnChange: updateVisitorStatusMn,
           },
         ]}
       />

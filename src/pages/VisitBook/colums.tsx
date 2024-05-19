@@ -72,7 +72,7 @@ export const columns: ColumnDef<VisitBookType>[] = [
   {
     accessorKey: "visitTime",
     header: () => <div>Time</div>,
-    cell: ({ row }) => <div>{row.getValue("visitTime")}</div>,
+    cell: ({ row }) => <div className="capitalize">{row.getValue("visitTime")}</div>,
   },
   {
     accessorKey: "status",
@@ -84,7 +84,7 @@ export const columns: ColumnDef<VisitBookType>[] = [
         mutationFn: ({ id, status }: { id: string; status: string }) =>
           updateStatus(id, status),
         onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ["VisitBook"] });
+          queryClient.invalidateQueries({ queryKey: ["visitors"] });
           toast.success("Status updated successfully");
         },
         onError: () => {
@@ -94,7 +94,7 @@ export const columns: ColumnDef<VisitBookType>[] = [
 
       const updateStatus = async (id: string, status: string) => {
         try {
-          await service.updatePetEnquiryStatus(id, status);
+          await service.updateVisitorStatus(id, status);
           return;
         } catch (err) {
           console.log(err);
@@ -129,21 +129,21 @@ export const columns: ColumnDef<VisitBookType>[] = [
     cell: ({ row }) => {
       const queryClient = useQueryClient();
 
-      const { mutate: deleteEnquiryMn } = useMutation({
-        mutationFn: (id: string) => service.deletePetEnquiry(id),
+      const { mutate: deleteVisitorMn } = useMutation({
+        mutationFn: (id: string) => service.deleteVisitor(id),
         onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ["VisitBook"] });
-          toast.success("Pet Enquiry deleted successfully");
+          queryClient.invalidateQueries({ queryKey: ["visitors"] });
+          toast.success("Visitor deleted successfully");
         },
         onError: () => {
-          toast.error("Failed to delete pet enquiry");
+          toast.error("Failed to delete visitor");
         },
       });
       return (
         <ThreeDotMenu
           id={row.getValue("id")}
           options={{ edit: false, view: true, delete: true }}
-          onDelete={deleteEnquiryMn}
+          onDelete={deleteVisitorMn}
         />
       );
     },
