@@ -59,18 +59,6 @@ export class AuthService {
     }
   }
 
-  async loginWithMicrosoft() {
-    try {
-      return await this.account.createOAuth2Session(
-        "microsoft",
-        conf.productionUrl,
-        `${conf.productionUrl}/login`
-      );
-    } catch (error) {
-      throw error;
-    }
-  }
-
   async loginWithGithub() {
     try {
       return await this.account.createOAuth2Session(
