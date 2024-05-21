@@ -8,25 +8,25 @@ import { Outlet } from "react-router-dom";
 
 const Message = () => {
   const {
-    data: message,
+    data: messages,
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["message"],
-    queryFn: fetchVisitBook,
+    queryKey: ["messages"],
+    queryFn: fetchMessages,
     refetchOnMount: true,
   });
 
   const queryClient = useQueryClient();
 
-  const { mutate: deleteVisitorMn } = useMutation({
-    mutationFn: (id: string) => service.deleteVisitor(id),
+  const { mutate: deleteMessageMn } = useMutation({
+    mutationFn: (id: string) => service.deleteContact(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["message"] });
-      toast.success("message deleted successfully");
+      queryClient.invalidateQueries({ queryKey: ["messages"] });
+      toast.success("Message deleted successfully");
     },
     onError: () => {
-      toast.error("Failed to delete message");
+      toast.error("Failed to delete message!");
     },
   });
 
@@ -44,16 +44,16 @@ const Message = () => {
       <DataTable
         title="Message List"
         columns={columns}
-        data={message!}
-        deleteFn={deleteVisitorMn}
+        data={messages!}
+        deleteFn={deleteMessageMn}
       />
     </>
   );
 };
 
-const fetchVisitBook = async () => {
+const fetchMessages = async () => {
   try {
-    const res = await service.getVisitors();
+    const res = await service.getContacts();
     const data = res.documents.map((item: any) => {
       return {
         id: item.$id,

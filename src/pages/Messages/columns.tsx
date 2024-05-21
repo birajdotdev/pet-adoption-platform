@@ -1,7 +1,7 @@
 import service from "@/appwrite/config";
 import ThreeDotMenu from "@/components/DropDown/ThreeDotMenu";
 import { Checkbox } from "@/components/ui/checkbox";
-import { useMutation,useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ColumnDef } from "@tanstack/react-table";
 import { toast } from "react-toastify";
 
@@ -49,9 +49,13 @@ export const columns: ColumnDef<MessageType>[] = [
     cell: ({ row }) => <div>{row.getValue("email")}</div>,
   },
   {
-    accessorKey: "Message",
+    accessorKey: "message",
     header: () => <div>Message</div>,
-    cell: ({ row }) => <div>{row.getValue("visitDate")}</div>,
+    cell: ({ row }) => (
+      <div className="overflow-ellipsis overflow-hidden max-w-52 whitespace-nowrap">
+        {row.getValue("message")}
+      </div>
+    ),
   },
   {
     accessorKey: "actions",
@@ -60,24 +64,23 @@ export const columns: ColumnDef<MessageType>[] = [
     cell: ({ row }) => {
       const queryClient = useQueryClient();
 
-      const { mutate: deleteVisitorMn } = useMutation({
-        mutationFn: (id: string) => service.deleteVisitor(id),
+      const { mutate: deleteMessageMn } = useMutation({
+        mutationFn: (id: string) => service.deleteDonatedPet(id),
         onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ["visitors"] });
-          toast.success("Visitor deleted successfully");
+          queryClient.invalidateQueries({ queryKey: ["messages"] });
+          toast.success("Message deleted successfully");
         },
         onError: () => {
-          toast.error("Failed to delete visitor");
+          toast.error("Failed to delete message");
         },
       });
       return (
         <ThreeDotMenu
           id={row.getValue("id")}
           options={{ edit: false, view: true, delete: true }}
-          onDelete={deleteVisitorMn}
+          onDelete={deleteMessageMn}
         />
       );
     },
   },
 ];
-
