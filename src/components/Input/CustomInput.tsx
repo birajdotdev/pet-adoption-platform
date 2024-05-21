@@ -5,7 +5,7 @@ import { FieldErrors, UseFormRegister } from "react-hook-form";
 import ImageUploadField from "./ImageUploadField";
 
 interface CustomInputProps extends InputHTMLAttributes<HTMLInputElement> {
-  label: string;
+  label?: string;
   name: string;
   id?: string;
   placeholder?: string;
@@ -38,7 +38,7 @@ const CustomInput: React.ForwardRefRenderFunction<
   if (type === "file" && accept === "image/*") {
     return (
       <div className="flex flex-col gap-1">
-        <Label className="text-violet font-semibold">{label}</Label>
+        {label && <Label className="text-violet font-semibold">{label}</Label>}
         <ImageUploadField
           name={name}
           control={control}
@@ -55,9 +55,11 @@ const CustomInput: React.ForwardRefRenderFunction<
   }
   return (
     <div className="flex flex-col gap-1">
-      <Label htmlFor={id} className="text-violet font-semibold">
-        {label}
-      </Label>
+      {label && (
+        <Label htmlFor={id} className="text-violet font-semibold">
+          {label}
+        </Label>
+      )}
       <Input
         placeholder={placeholder}
         className={`${className} ${

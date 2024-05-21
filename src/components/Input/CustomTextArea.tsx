@@ -5,7 +5,7 @@ import { Textarea } from "../ui/textarea";
 import { cn } from "@/lib/utils";
 
 interface CustomTextAreaProps extends SelectHTMLAttributes<HTMLSelectElement> {
-  label: string;
+  label?: string;
   placeholder?: string;
   name: string;
   register: UseFormRegister<any>;
@@ -18,7 +18,7 @@ const CustomTextArea: React.ForwardRefRenderFunction<
 > = ({ label, placeholder, name, register, errors, className }) => {
   return (
     <div className="flex flex-col gap-1">
-      <Label className="text-violet font-semibold">{label}</Label>
+      {label && <Label className="text-violet font-semibold">{label}</Label>}
       <Textarea
         placeholder={placeholder}
         className={cn(

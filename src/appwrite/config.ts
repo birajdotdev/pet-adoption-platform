@@ -26,6 +26,69 @@ export class Service {
     this.bucket = new Storage(this.client);
   }
 
+  // Contact service
+  async createContact({
+    name,
+    email,
+    message,
+  }: {
+    name: string;
+    email: string;
+    message: string;
+  }) {
+    try {
+      return await this.databases.createDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteContactsCollectionId,
+        ID.unique(),
+        {
+          name,
+          email,
+          message,
+        }
+      );
+    } catch (error) {
+      console.log("Appwrite service :: createContact :: error", error);
+    }
+  }
+
+  async getContacts() {
+    try {
+      return await this.databases.listDocuments(
+        conf.appwriteDatabaseId,
+        conf.appwriteContactsCollectionId
+      );
+    } catch (error) {
+      console.log("Appwrite service :: getContacts :: error", error);
+    }
+  }
+
+  async getContact(id: string) {
+    try {
+      return await this.databases.getDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteContactsCollectionId,
+        id
+      );
+    } catch (error) {
+      console.log("Appwrite service :: getContact :: error", error);
+    }
+  }
+
+  async deleteContact(id: string) {
+    try {
+      await this.databases.deleteDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteContactsCollectionId,
+        id
+      );
+      return true;
+    } catch (error) {
+      console.log("Appwrite service :: deleteContact :: error", error);
+      return false;
+    }
+  }
+
   // Donate Pet service
   async addDonatePet({
     name,

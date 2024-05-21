@@ -33,6 +33,7 @@ const EditUsers = lazy(() => import("@/pages/Users/pages/EditUsers"));
 const Users = lazy(() => import("@/pages/Users/Users"));
 const AdminRoutes = lazy(() => import("./AdminRoutes"));
 const Subscribers = lazy(() => import("@/pages/Subscribers/subscribers"));
+const Messages = lazy(() => import("@/pages/Messages/Messages"));
 
 const CustomRoutes = () => {
   const { pathname } = useLocation();
@@ -117,6 +118,7 @@ const CustomRoutes = () => {
               },
               { path: "subscribers", element: <Subscribers /> },
               { path: "donated-pets", element: <DonatedPet /> },
+              { path: "messages", element: <Messages /> },
             ].map((route, index) => (
               <Route
                 key={index}
