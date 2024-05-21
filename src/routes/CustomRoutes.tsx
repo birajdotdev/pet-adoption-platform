@@ -6,9 +6,10 @@ import AdminLayout from "@/layout/AdminLayout";
 import Loader from "@/components/Loader/Loader";
 import ViewEnquiry from "@/pages/PetsEnquiry/ViewEnquiry";
 import ViewBook from "@/pages/VisitBook/ViewBook";
+import ViewDonatedPet from "@/pages/DonatedPet/ViewDonatedPet";
 
 const DonatedPet = lazy(() => import("@/pages/DonatedPet/DonatedPet"));
-const DonatePetForm = lazy(() => import("@/pages/DonatePetForm/DonatePetForm"));
+const DonatePetForm = lazy(() => import("@/pages/DonatePetForm/DonatePetForm")); 
 const PetAdoptionForm = lazy(
   () => import("@/pages/PetEnquiryForm/PetEnquiryForm")
 );
@@ -117,7 +118,7 @@ const CustomRoutes = () => {
                 children: [{ path: "view/:id", element: <ViewBook /> }],
               },
               { path: "subscribers", element: <Subscribers /> },
-              { path: "donated-pets", element: <DonatedPet /> },
+              { path: "donated-pets", element: <DonatedPet />, children :[{ path: "view/:id", element: <ViewDonatedPet /> }], },
               { path: "messages", element: <Messages /> },
             ].map((route, index) => (
               <Route
