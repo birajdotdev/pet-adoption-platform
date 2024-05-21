@@ -1,6 +1,5 @@
 import service from "@/appwrite/config";
 import ThreeDotMenu from "@/components/DropDown/ThreeDotMenu";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -12,19 +11,15 @@ import {
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ColumnDef } from "@tanstack/react-table";
 import { ArrowUpDown} from "lucide-react";
-import { useState } from "react";
 import { toast } from "react-toastify";
 import { Badge } from "@/components/ui/badge";
 
 export type PetType = {
   id: string;
-  img: string;
   name: string;
   breed: string;
   sex: string;
-  location: string;
-  health: string;
-  age: string;
+  location: string; 
 };
 
 export const columns: ColumnDef<PetType>[] = [
@@ -53,16 +48,7 @@ export const columns: ColumnDef<PetType>[] = [
     header: () => <div>ID</div>,
     cell: ({ row }) => <div>{row.getValue("id")}</div>,
   },
-  {
-    accessorKey: "img",
-    header: () => <div>Image</div>,
-    cell: ({ row }) => (
-      <Avatar>
-        <AvatarImage loading="lazy" src={row.getValue("img")} />
-        <AvatarFallback>CN</AvatarFallback>
-      </Avatar>
-    ),
-  }, 
+  
   {
     accessorKey: "name",
     header: ({ column }) => {
@@ -95,30 +81,42 @@ export const columns: ColumnDef<PetType>[] = [
     cell: ({ row }) => <div>{row.getValue("location")}</div>,
   },
   {
-    accessorKey: "health",
-    header: () => <div>Health</div>,
-    cell: ({ row }) => <div>{row.getValue("health")}</div>,
-  },
-  {
-    accessorKey: "age",
-    header: () => <div>Age</div>,
-    cell: ({ row }) => <div>{row.getValue("age")}</div>,
-  },
-  {
     accessorKey: "status",
     header: () => <div>Status</div>,
     cell: ({ row }) => {
-      const initialStatus = row.getValue("status");
-      const [status, setStatus] = useState(initialStatus);
+      const queryClient = useQueryClient();
+
+      const { mutate: updateStatusMn } = useMutation({
+        mutationFn: ({ id, status }: { id: string; status: string }) =>
+          updateStatus(id, status),
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ["donatedPets"] });
+          toast.success("Status updated successfully");
+        },
+        onError: () => {
+          toast.error("Failed to update status");
+        },
+      });
+
+      const updateStatus = async (id: string, status: string) => {
+        try {
+          await service.updateDonatedPetStatus(id, status);
+          return;
+        } catch (err) {
+          console.log(err);
+        }
+      };
 
       return (
         <Select
-          onValueChange={(value) => setStatus(value)}
-          defaultValue={status as string}
+          onValueChange={(value) => {
+            updateStatusMn({ id: row.getValue("id"), status: value as string });
+          }}
+          defaultValue={row.getValue("status")}
         >
           <SelectTrigger className="border-none outline-none bg-transparent p-0 focus-visible:ring-transparent ring-offset-transparent focus:ring-transparent focus:ring-offset-transparent">
-            <Badge variant={getStatusVariant(status as string)}>
-              {status as string}
+            <Badge variant={getStatusVariant(row.getValue("status") as string)}>
+              {row.getValue("status") as string}
             </Badge>
           </SelectTrigger>
           <SelectContent>
@@ -137,19 +135,19 @@ export const columns: ColumnDef<PetType>[] = [
     cell: ({ row }) => {
       const queryClient = useQueryClient();
 
-      const { mutate: deletePet, isPending } = useMutation({
-        mutationFn: (id: string) => service.deletePet(id),
+      const { mutate: deleteDonatedPetMn, isPending } = useMutation({
+        mutationFn: (id: string) => service.deleteDonatedPet(id),
         onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ["pets"] });
-          toast.success("Pet deleted successfully");
+          queryClient.invalidateQueries({ queryKey: ["donatedPets"] });
+          toast.success(" Donated Pet deleted successfully");
         },
         onError: () => {
-          toast.error("Failed to delete pet");
+          toast.error("Failed to delete donated pet");
         },
       });
       return (
         <ThreeDotMenu
-          onDelete={deletePet}
+          onDelete={deleteDonatedPetMn}
           isPending={isPending}
           id={row.getValue("id")}
         />
