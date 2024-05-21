@@ -19,7 +19,7 @@ const DonatedPet = () => {
   });
   const queryClient = useQueryClient();
 
-      const { mutate: deleteDonatedPetMn, isPending } = useMutation({
+      const { mutate: deleteDonatedPetMn } = useMutation({
         mutationFn: (id: string) => service.deleteDonatedPet(id),
         onSuccess: () => {
           queryClient.invalidateQueries({ queryKey: ["donatedPets"] });
