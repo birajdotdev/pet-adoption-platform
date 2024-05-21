@@ -1,5 +1,6 @@
 import { Client, Databases, ID, Query, Storage } from "appwrite";
 import conf from "../conf/conf";
+import { DonatedPetType } from "@/pages/DonatePetForm/DonatePetForm";
 
 interface Pet {
   name: string;
@@ -23,6 +24,96 @@ export class Service {
       .setProject(conf.appwriteProjectId);
     this.databases = new Databases(this.client);
     this.bucket = new Storage(this.client);
+  }
+
+  // Donate Pet service
+  async addDonatePet({
+    name,
+    breed,
+    sex,
+    location,
+    health,
+    age,
+    image1,
+    image2,
+    donorId,
+  }: DonatedPetType) {
+    try {
+      const image1Res = await this.uploadFile(image1);
+      const image2Res = await this.uploadFile(image2);
+
+      return await this.databases.createDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteDonatedPetsCollectionId,
+        ID.unique(),
+        {
+          name,
+          breed,
+          sex,
+          location,
+          health,
+          age,
+          image1: image1Res.$id,
+          image2: image2Res.$id,
+          status: "pending",
+          donorId,
+        }
+      );
+    } catch (error) {
+      console.log("Appwrite service :: addDonatePet :: error", error);
+    }
+  }
+
+  async getDonatedPets() {
+    try {
+      return await this.databases.listDocuments(
+        conf.appwriteDatabaseId,
+        conf.appwriteDonatedPetsCollectionId
+      );
+    } catch (error) {
+      console.log("Appwrite service :: getDonatedPets :: error", error);
+    }
+  }
+
+  async getDonatedPet(id: string) {
+    try {
+      return await this.databases.getDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteDonatedPetsCollectionId,
+        id
+      );
+    } catch (error) {
+      console.log("Appwrite service :: getDonatedPet :: error", error);
+    }
+  }
+
+  async updateDonatedPetStatus(id: string, status: string) {
+    try {
+      return await this.databases.updateDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteDonatedPetsCollectionId,
+        id,
+        {
+          status,
+        }
+      );
+    } catch (error) {
+      console.log("Appwrite service :: updateDonatedPetStatus :: error", error);
+    }
+  }
+
+  async deleteDonatedPet(id: string) {
+    try {
+      await this.databases.deleteDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteDonatedPetsCollectionId,
+        id
+      );
+      return true;
+    } catch (error) {
+      console.log("Appwrite service :: deleteDonatedPet :: error", error);
+      return false;
+    }
   }
 
   // visit service
