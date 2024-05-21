@@ -2,7 +2,7 @@ import CustomButton from "../Buttons/CustomButton";
 import { Link, NavLink } from "react-router-dom";
 import { useAppSelector } from "@/features/store";
 import logo from "../../assets/img/header_logo.png";
-import Profile from "./Profile";
+import ProfileDropDown from "./ProfileDropDown";
 
 const className = ({
   isActive,
@@ -42,6 +42,9 @@ const Navbar = ({ isScrolling }: { isScrolling: boolean }) => {
           <NavLink to="/adoption-process" className={className}>
             <div>Adoption Process</div>
           </NavLink>
+          <NavLink to="/donate-pet-form" className={className}>
+            <div>Donate a Pet</div>
+          </NavLink>
           <NavLink to="/about-us" className={className}>
             <div>About Us</div>
           </NavLink>
@@ -66,7 +69,7 @@ const Navbar = ({ isScrolling }: { isScrolling: boolean }) => {
             </Link>
           </div>
         ) : (
-          <Profile name={user?.name} role={user?.role} />
+          <ProfileDropDown name={user?.name} />
         )}
       </div>
     </div>

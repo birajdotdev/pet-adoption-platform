@@ -14,7 +14,7 @@ import { toast } from "react-toastify";
 import { logOut } from "@/features/slices/authSlice";
 import authService from "@/appwrite/auth";
 
-const ProfileDropDown = () => {
+const ProfileDropDown = ({ name }: { name: string | undefined }) => {
   const dispatch = useDispatch();
 
   const logoutHandler = () => {
@@ -29,12 +29,12 @@ const ProfileDropDown = () => {
       <DropdownMenuTrigger asChild>
         <Avatar>
           <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarFallback>{getInitials(name!)}</AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56">
-        <DropdownMenuLabel>My Account</DropdownMenuLabel>
-        <DropdownMenuSeparator />
+      <DropdownMenuContent className="w-fit">
+        <DropdownMenuLabel>{name}</DropdownMenuLabel>
+        {/* <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
             <User className="mr-2 h-4 w-4" />
@@ -44,7 +44,7 @@ const ProfileDropDown = () => {
             <Settings className="mr-2 h-4 w-4" />
             <span>Settings</span>
           </DropdownMenuItem>
-        </DropdownMenuGroup>
+        </DropdownMenuGroup> */}
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={logoutHandler}>
           <LogOut className="mr-2 h-4 w-4" />
@@ -53,6 +53,12 @@ const ProfileDropDown = () => {
       </DropdownMenuContent>
     </DropdownMenu>
   );
+};
+
+const getInitials = (name: string) => {
+  const splitName = name.toUpperCase().split(" ");
+  if (splitName.length === 1) return splitName[0] ? splitName[0][0] : "";
+  return splitName[0][0] + splitName[splitName.length - 1][0];
 };
 
 export default ProfileDropDown;

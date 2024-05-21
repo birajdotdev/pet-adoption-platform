@@ -64,8 +64,8 @@ const DonatePetForm: React.FC = () => {
     <div className="space-y-14">
       <Banner
         image={Illustration}
-        title="Donate a pet"
-        description="Fill in the details of the pet you want to donate"
+        title="Looking to donate a furry friend?"
+        description="Your donation can help a pet find a loving home. Fill in the form below to donate a pet."
       />
       <form
         onSubmit={handleSubmit(onSubmit)}
