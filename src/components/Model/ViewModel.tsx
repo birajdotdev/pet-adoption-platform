@@ -41,7 +41,6 @@ const ViewModel = ({
   isLoading,
   error,
 }: ViewModelProps) => {
-  if (isLoading) <Loader />;
   if (error) <h1>Error Occurred</h1>;
   return (
     <div
@@ -59,67 +58,82 @@ const ViewModel = ({
           <X size={30} className="cursor-pointer" onClick={closeAction} />
         </div>
         <hr />
-        {elements.map((element, index) => {
-          if (element.type === "select") {
-            return (
-              <div key={index} className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="message" className="text-right">
-                  {element.label}
-                </Label>
-                <Select
-                  disabled={element.disabled}
-                  onValueChange={(value) => {
-                    element.selectOnChange && element.selectOnChange(value);
-                  }}
-                  defaultValue={element.value as string}
+        {isLoading ? (
+          <Loader className="h-80" />
+        ) : error ? (
+          <h1>Error Occurred</h1>
+        ) : (
+          elements.map((element, index) => {
+            if (element.type === "select") {
+              return (
+                <div
+                  key={index}
+                  className="grid grid-cols-4 items-center gap-4"
                 >
-                  <SelectTrigger>
-                    <SelectValue placeholder={element.placeholder} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {element.options?.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            );
-          }
-          if (element.type === "textarea") {
+                  <Label htmlFor="message" className="text-right">
+                    {element.label}
+                  </Label>
+                  <Select
+                    disabled={element.disabled}
+                    onValueChange={(value) => {
+                      element.selectOnChange && element.selectOnChange(value);
+                    }}
+                    defaultValue={element.value as string}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder={element.placeholder} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {element.options?.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              );
+            }
+            if (element.type === "textarea") {
+              return (
+                <div
+                  key={index}
+                  className="grid grid-cols-4 items-center gap-4"
+                >
+                  <Label className="text-right">{element.label}</Label>
+                  <Textarea
+                    id="message"
+                    value={element.value}
+                    disabled={element.disabled}
+                    className="col-span-3"
+                  />
+                </div>
+              );
+            }
+            if (element.type === "image") {
+              return (
+                <div
+                  key={index}
+                  className="grid grid-cols-4 items-center gap-4"
+                >
+                  <Label className="text-right">{element.label}</Label>
+                  <img src={element.value} alt="Image" className="col-span-3" />
+                </div>
+              );
+            }
             return (
               <div key={index} className="grid grid-cols-4 items-center gap-4">
                 <Label className="text-right">{element.label}</Label>
-                <Textarea
-                  id="message"
+                <Input
+                  id="name"
                   value={element.value}
                   disabled={element.disabled}
                   className="col-span-3"
                 />
               </div>
             );
-          }
-          if (element.type === "image") {
-            return (
-              <div key={index} className="grid grid-cols-4 items-center gap-4">
-                <Label className="text-right">{element.label}</Label>
-                <img src={element.value} alt="Image" className="col-span-3" />
-              </div>
-            );
-          }
-          return (
-            <div key={index} className="grid grid-cols-4 items-center gap-4">
-              <Label className="text-right">{element.label}</Label>
-              <Input
-                id="name"
-                value={element.value}
-                disabled={element.disabled}
-                className="col-span-3"
-              />
-            </div>
-          );
-        })}
+          })
+        )}
         <div className="flex justify-end">
           <Button onClick={closeAction} type="button">
             Close

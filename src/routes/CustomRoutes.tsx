@@ -8,6 +8,7 @@ import ViewEnquiry from "@/pages/PetsEnquiry/ViewEnquiry";
 import ViewBook from "@/pages/VisitBook/ViewBook";
 import ViewMessage from "@/pages/Messages/ViewMessage";
 import ViewDonatedPet from "@/pages/DonatedPet/ViewDonatedPet";
+import ViewPets from "@/pages/Pets/pages/ViewPets";
 
 const DonatedPet = lazy(() => import("@/pages/DonatedPet/DonatedPet"));
 const DonatePetForm = lazy(() => import("@/pages/DonatePetForm/DonatePetForm"));
@@ -97,7 +98,7 @@ const CustomRoutes = () => {
                 children: [
                   { path: "add", element: <AddPets /> },
                   { path: "edit/:id", element: <EditPets /> },
-                  { path: "view/:id", element: <h1>View Pet</h1> },
+                  { path: "view/:id", element: <ViewPets /> },
                 ],
               },
               {
