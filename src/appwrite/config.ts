@@ -484,11 +484,12 @@ export class Service {
     }
   }
 
-  async getPets() {
+  async getPets(query: string[] = []) {
     try {
       return await this.databases.listDocuments(
         conf.appwriteDatabaseId,
-        conf.appwriteCollectionId
+        conf.appwriteCollectionId,
+        query
       );
     } catch (error) {
       console.log("Appwrite service :: getPets :: error", error);

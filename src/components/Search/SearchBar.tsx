@@ -1,18 +1,23 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SearchIcon from "@/assets/Icons/SearchIcon";
+import { useNavigate } from "react-router-dom";
 
-const SearchBar = ({
-  className,
-  onSearch,
-}: {
+interface SearchValues {
+  location?: string;
+  breed?: string;
+  age?: string;
+  sex?: string;
+}
+
+interface SearchBarProps {
   className?: string;
-  onSearch?: (searchValues: {
-    location?: string;
-    breed?: string;
-    age?: string;
-    sex?: string;
-  }) => void;
-}) => {
+  onSearch?: (searchValues: SearchValues) => void;
+  values?: SearchValues;
+}
+
+const SearchBar = ({ className, onSearch, values }: SearchBarProps) => {
+  const navigate = useNavigate();
+
   const commonStyle = "border-r-violet border-r-[2px] px-5 py-6 flex w-[150px]";
   const commonInputStyle =
     "border-none outline-none text-center text-xl w-full";
@@ -22,13 +27,33 @@ const SearchBar = ({
   const [age, setAge] = useState("");
   const [sex, setSex] = useState("");
 
+  useEffect(() => {
+    if (values) {
+      setLocation(values.location || "");
+      setBreed(values.breed || "");
+      setAge(values.age || "");
+      setSex(values.sex || "");
+    }
+  }, [values]);
+
   const handleSearch = () => {
     const searchValues = {
-      location: location.trim() || undefined,
-      breed: breed.trim() || undefined,
-      age: age.trim() || undefined,
-      sex: sex.trim() || undefined,
+      location: location.trim(),
+      breed: breed.trim(),
+      age: age.trim(),
+      sex: sex.trim(),
     };
+
+    // Create a new object with only the keys that have non-empty values
+    const nonEmptySearchValues = Object.fromEntries(
+      Object.entries(searchValues).filter(([_, value]) => value !== "")
+    );
+
+    // Construct the query string
+    const queryString = new URLSearchParams(nonEmptySearchValues).toString();
+
+    // Navigate to the "Find Pets" page with the search parameters
+    navigate(`/find-a-pet?${queryString}`);
 
     onSearch && onSearch(searchValues);
   };

@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import PetCard from "@/components/Card/PetCard";
 import hero from "../../assets/img/dog-hero.jpg";
 import SearchBar from "@/components/Search/SearchBar";
@@ -6,7 +8,6 @@ import service from "@/appwrite/config";
 import { petsSchemaInterface } from "@/types/FormSchema/modelSchema/petsSchema";
 import { useQuery } from "@tanstack/react-query";
 import Loader from "@/components/Loader/Loader";
-import { useState } from "react";
 
 type petType = {
   id: string;
@@ -34,6 +35,14 @@ const fetchPets = async () => {
 };
 
 const FindPet = () => {
+  const [searchParams] = useSearchParams();
+  const [searchValues, setSearchValues] = useState({
+    location: searchParams.get("location") || "",
+    breed: searchParams.get("breed") || "",
+    age: searchParams.get("age") || "",
+    sex: searchParams.get("sex") || "",
+  });
+
   const {
     data: pets,
     isLoading: isPetsLoading,
@@ -43,13 +52,6 @@ const FindPet = () => {
     queryFn: fetchPets,
     refetchOnMount: true,
     refetchOnWindowFocus: true,
-  });
-
-  const [searchValues, setSearchValues] = useState({
-    location: "",
-    breed: "",
-    age: "",
-    sex: "",
   });
 
   const {
@@ -67,8 +69,29 @@ const FindPet = () => {
     ),
   });
 
-  const handleSearch = (values: any) => {
-    setSearchValues(values);
+  useEffect(() => {
+    const urlSearchValues = {
+      location: searchParams.get("location") || "",
+      breed: searchParams.get("breed") || "",
+      age: searchParams.get("age") || "",
+      sex: searchParams.get("sex") || "",
+    };
+    setSearchValues(urlSearchValues);
+  }, [searchParams]);
+
+  const handleSearch = (searchValues: {
+    location?: string;
+    breed?: string;
+    age?: string;
+    sex?: string;
+  }) => {
+    const sanitizedSearchValues = {
+      location: searchValues.location || "",
+      breed: searchValues.breed || "",
+      age: searchValues.age || "",
+      sex: searchValues.sex || "",
+    };
+    setSearchValues(sanitizedSearchValues);
   };
 
   const petsToDisplay =
@@ -90,6 +113,7 @@ const FindPet = () => {
         <div className="absolute inset-0 bg-pink opacity-50 rounded-3xl"></div>
         <SearchBar
           onSearch={handleSearch}
+          values={searchValues}
           className="absolute top-1/2 left-1/2 transform -translate-x-1/2 translate-y-[10rem] z-10"
         />
       </div>
