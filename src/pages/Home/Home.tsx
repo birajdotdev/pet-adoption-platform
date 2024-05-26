@@ -5,40 +5,26 @@ import hug2 from "../../assets/img/doggy2.jpg";
 import hug3 from "../../assets/img/doggy.jpg";
 import client from "../../assets/img/dog-women.png";
 import PetCard from "@/components/Card/PetCard";
-import dog1 from "../../assets/img/pet1.jpg";
-import dog2 from "../../assets/img/pet3.jpg";
-import dog3 from "../../assets/img/pet2.jpg";
 import SearchBar from "@/components/Search/SearchBar";
 import CustomButton from "@/components/Buttons/CustomButton";
 import CustomLink from "@/components/Link/CustomLink";
 import ImageComponent from "@/components/Image/ImageComponent";
 import { Link } from "react-router-dom";
-
-const pets = [
-  {
-    id: "01",
-    img: dog1,
-    name: "Doggy",
-    age: "2",
-    views: "200",
-  },
-  {
-    id: "02",
-    img: dog2,
-    name: "Buddy",
-    age: "3",
-    views: "150",
-  },
-  {
-    id: "03",
-    img: dog3,
-    name: "Max",
-    age: "4",
-    views: "180",
-  },
-];
+import { useQuery } from "@tanstack/react-query";
+import service from "@/appwrite/config";
+import Loader from "@/components/Loader/Loader";
+import { Query } from "appwrite";
 
 const Home = () => {
+  const { data: pets, isLoading } = useQuery({
+    queryKey: ["randomPets"],
+    queryFn: () => service.getPets([Query.limit(3)]),
+  });
+
+  if (isLoading) {
+    return <Loader />;
+  }
+
   return (
     <div className="flex flex-col gap-14">
       <div className="rounded-3xl overflow-hidden relative">
@@ -77,14 +63,14 @@ const Home = () => {
             </div>
           </div>
           <div className="flex justify-between">
-            {pets.map((pet) => (
+            {pets.documents.map((pet: any) => (
               <PetCard
-                key={pet.id}
-                id={pet.id}
-                img={pet.img}
+                key={pet.$id}
+                id={pet.$id}
+                img={service.getFilePreview(pet.image1)}
                 name={pet.name}
                 age={pet.age}
-                views={pet.views}
+                views="100"
               />
             ))}
           </div>
