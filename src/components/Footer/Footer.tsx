@@ -14,7 +14,7 @@ const createSubscriber = async (email: string) => {
 
 const Footer = () => {
   const [email, setEmail] = useState("");
-   
+
   const user = useAppSelector((state) => state.auth.user);
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -134,7 +134,3 @@ const Footer = () => {
 };
 
 export default Footer;
-function UserAppSelector(arg0: (state: any) => any) {
-  throw new Error("Function not implemented.");
-}
-
