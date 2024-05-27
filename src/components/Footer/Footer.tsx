@@ -1,16 +1,14 @@
 import service from "@/appwrite/config";
+import { useAppSelector } from "@/features/store";
+import sendWelcomeEmails from "@/hooks/emailService";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import logo from "../../assets/img/footerLogo.png";
 import CustomButton from "../Buttons/CustomButton";
-import { useMutation } from "@tanstack/react-query";
-
-const createSubscriber = async (email: string) => {
-  await service.createSubscriber({ email });
-};
 
 const Footer = () => {
+  const user = useAppSelector((state) => state.auth.user);
   const [email, setEmail] = useState("");
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -36,7 +34,34 @@ const Footer = () => {
       toast.error("Invalid email address");
       return;
     }
-    subscribeMn(email);
+    try {
+      await service.createSubscriber({ email });
+      setEmail("");
+      toast.success("Subscribed successfully");
+    } catch (error) {
+      toast.error("Failed to subscribe");
+      console.log(error);
+    }
+  };
+  const handleClick = async () => {
+    try {
+      if (user !== null) {
+        await sendWelcomeEmails({
+          email,
+          firstName: user.name,
+          product: "Pet Adoption Platform",
+        });
+      } else {
+        await sendWelcomeEmails({
+          email,
+          firstName: "User",
+          product: "Pet Adoption Platform",
+        });
+      }
+    } catch (error) {
+      console.error("Error sending emails:", error);
+      alert("Failed to send emails. Please check the console for details.");
+    }
   };
 
   return (
@@ -78,9 +103,11 @@ const Footer = () => {
             />
             <CustomButton
               text="Subscribe"
-              className="bg-white hover:bg-[#EEA8FF] w-full max-w-24 text-black px-4 py-2 rounded-full"
-              onClick={handleSubscribe}
-              isLoading={isPending}
+              className="bg-white hover:bg-[#EEA8FF] text-black px-4 py-2 rounded-full"
+              onClick={() => {
+                handleSubscribe();
+                handleClick();
+              }}
             />
           </div>
         </div>
