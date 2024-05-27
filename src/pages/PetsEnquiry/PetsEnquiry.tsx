@@ -39,7 +39,7 @@ const PetsEnquiry = () => {
   }
 
   return (
-    <>
+    <div className="px-20 py-16">
       <Outlet />
       <DataTable
         title="Pets Enquiry List"
@@ -47,7 +47,7 @@ const PetsEnquiry = () => {
         data={petsEnquiries!}
         deleteFn={deleteEnquiryMn}
       />
-    </>
+    </div>
   );
 };
 

@@ -5,7 +5,6 @@ import { columns } from "./columns";
 import service from "@/appwrite/config";
 import { petsSchemaInterface } from "@/types/FormSchema/modelSchema/petsSchema";
 import Loader from "@/components/Loader/Loader";
-import { Dialog } from "@/components/ui/dialog";
 import { toast } from "react-toastify";
 
 const Pets = () => {
@@ -41,7 +40,7 @@ const Pets = () => {
   }
 
   return (
-    <Dialog>
+    <div className="px-20 py-16">
       <Outlet />
       <DataTable
         title="Pets List"
@@ -50,7 +49,7 @@ const Pets = () => {
         addButton="Add Pet"
         deleteFn={deletePet}
       />
-    </Dialog>
+    </div>
   );
 };
 

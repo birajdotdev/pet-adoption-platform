@@ -46,7 +46,7 @@ const Subscribers = () => {
     return <h1>Error</h1>;
   }
   return (
-    <div>
+    <div className="px-20 py-16">
       <DataTable
         columns={columns}
         data={subscribers}
