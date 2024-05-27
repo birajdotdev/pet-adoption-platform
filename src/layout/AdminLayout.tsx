@@ -19,10 +19,10 @@ const AdminLayout = () => {
       <div className="w-full h-screen flex overflow-hidden">
         <Sidebar />
         <div className="flex flex-col flex-1">
-          <header className="bg-white border-b flex justify-end px-20 py-2">
+          <header className="bg-white flex border-b justify-end px-20 py-2">
             <Profile name={user?.name} role={user?.role} />
           </header>
-          <main className="bg-[#F6F5F5] px-20 py-16 h-full overflow-hidden">
+          <main className="bg-[#F6F5F5] h-full overflow-hidden">
             <Outlet />
           </main>
         </div>

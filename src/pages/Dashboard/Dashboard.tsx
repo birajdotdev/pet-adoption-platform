@@ -1,4 +1,5 @@
 import service from "@/appwrite/config";
+import TotalCountChart from "@/components/Charts/TotalCountChart";
 import Loader from "@/components/Loader/Loader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useQuery } from "@tanstack/react-query";
@@ -25,6 +26,16 @@ const Dashboard = () => {
     queryFn: async () => await service.getAllCounts(),
     refetchOnMount: true,
   });
+
+  const countData = [
+    { title: "Total Pets", value: count?.pets || 0 },
+    { title: "Total Users", value: count?.users || 0 },
+    { title: "Total Enquiries", value: count?.petEnquiries || 0 },
+    { title: "Total Visits", value: count?.visitors || 0 },
+    { title: "Total Subscribers", value: count?.subscribers || 0 },
+    { title: "Total Donated Pets", value: count?.donatedPets || 0 },
+    { title: "Total Messages", value: count?.contacts || 0 },
+  ];
 
   const cards: CardType[] = [
     {
@@ -69,7 +80,7 @@ const Dashboard = () => {
   }
 
   return (
-    <div>
+    <div className="w-full h-full px-20 py-16 overflow-y-auto">
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {cards.map((item, index) => (
           <Card key={index}>
@@ -84,6 +95,9 @@ const Dashboard = () => {
             </CardContent>
           </Card>
         ))}
+      </div>
+      <div className="mt-6 bg-white rounded-lg shadow-md border p-4">
+        <TotalCountChart countData={countData} />
       </div>
     </div>
   );
