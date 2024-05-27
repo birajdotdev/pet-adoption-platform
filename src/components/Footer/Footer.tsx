@@ -1,10 +1,12 @@
 import service from "@/appwrite/config";
+import { useAppSelector } from "@/features/store";
+import sendWelcomeEmails from "@/hooks/emailService";
+import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import logo from "../../assets/img/footerLogo.png";
 import CustomButton from "../Buttons/CustomButton";
-import { useMutation } from "@tanstack/react-query";
 
 const createSubscriber = async (email: string) => {
   await service.createSubscriber({ email });
@@ -13,6 +15,7 @@ const createSubscriber = async (email: string) => {
 const Footer = () => {
   const [email, setEmail] = useState("");
 
+  const user = useAppSelector((state) => state.auth.user);
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   const handleEmailChange = (e: any) => {
@@ -37,6 +40,26 @@ const Footer = () => {
       return;
     }
     subscribeMn(email);
+  };
+  const handleClick = async () => {
+    try {
+      if (user !== null) {
+        await sendWelcomeEmails({
+          email,
+          firstName: user.name,
+          product: "Pet Adoption Platform",
+        });
+      } else {
+        await sendWelcomeEmails({
+          email,
+          firstName: "User",
+          product: "Pet Adoption Platform",
+        });
+      }
+    } catch (error) {
+      console.error("Error sending emails:", error);
+      alert("Failed to send emails. Please check the console for details.");
+    }
   };
 
   return (
@@ -79,7 +102,10 @@ const Footer = () => {
             <CustomButton
               text="Subscribe"
               className="bg-white hover:bg-[#EEA8FF] w-full max-w-24 text-black px-4 py-2 rounded-full"
-              onClick={handleSubscribe}
+              onClick={() => {
+                handleSubscribe();
+                handleClick();
+              }}
               isLoading={isPending}
             />
           </div>
