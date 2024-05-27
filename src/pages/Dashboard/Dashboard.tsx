@@ -1,10 +1,15 @@
+import service from "@/appwrite/config";
+import Loader from "@/components/Loader/Loader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useQuery } from "@tanstack/react-query";
 import {
   BookTextIcon,
   CircleHelp,
   CircleUserRound,
+  Dog,
   LucideIcon,
   Mail,
+  MessageSquareText,
   PawPrint,
 } from "lucide-react";
 
@@ -14,35 +19,55 @@ interface CardType {
   value: string;
 }
 
-const cards: CardType[] = [
-  {
-    title: "Total Pets",
-    icon: PawPrint,
-    value: "5",
-  },
-  {
-    title: "Total Users",
-    icon: CircleUserRound,
-    value: "10",
-  },
-  {
-    title: "Total Enquiries",
-    icon: CircleHelp,
-    value: "15",
-  },
-  {
-    title: "Total Visits",
-    icon: BookTextIcon,
-    value: "20",
-  },
-  {
-    title: "Total Subscribers",
-    icon: Mail,
-    value: "25",
-  },
-];
-
 const Dashboard = () => {
+  const { data: count, isLoading } = useQuery({
+    queryKey: ["count"],
+    queryFn: async () => await service.getAllCounts(),
+    refetchOnMount: true,
+  });
+
+  const cards: CardType[] = [
+    {
+      title: "Total Pets",
+      icon: PawPrint,
+      value: count?.pets,
+    },
+    {
+      title: "Total Users",
+      icon: CircleUserRound,
+      value: count?.users,
+    },
+    {
+      title: "Total Enquiries",
+      icon: CircleHelp,
+      value: count?.petEnquiries,
+    },
+    {
+      title: "Total Visits",
+      icon: BookTextIcon,
+      value: count?.visitors,
+    },
+    {
+      title: "Total Subscribers",
+      icon: Mail,
+      value: count?.subscribers,
+    },
+    {
+      title: "Total Donated Pets",
+      icon: Dog,
+      value: count?.donatedPets,
+    },
+    {
+      title: "Total Messages",
+      icon: MessageSquareText,
+      value: count?.contacts,
+    },
+  ];
+
+  if (isLoading) {
+    return <Loader />;
+  }
+
   return (
     <div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">

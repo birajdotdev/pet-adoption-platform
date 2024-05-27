@@ -1,32 +1,42 @@
 import service from "@/appwrite/config";
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
-import logo from '../../assets/img/footerLogo.png';
-import CustomButton from '../Buttons/CustomButton';
+import logo from "../../assets/img/footerLogo.png";
+import CustomButton from "../Buttons/CustomButton";
+import { useMutation } from "@tanstack/react-query";
+
+const createSubscriber = async (email: string) => {
+  await service.createSubscriber({ email });
+};
 
 const Footer = () => {
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState("");
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  const handleEmailChange = (e:any) => {
+  const handleEmailChange = (e: any) => {
     setEmail(e.target.value);
   };
+
+  const { mutate: subscribeMn, isPending } = useMutation({
+    mutationFn: createSubscriber,
+    onSuccess: () => {
+      setEmail("");
+      toast.success("Subscribed successfully");
+    },
+    onError: (error) => {
+      toast.error("Failed to subscribe");
+      console.log(error);
+    },
+  });
 
   const handleSubscribe = async () => {
     if (!emailRegex.test(email)) {
       toast.error("Invalid email address");
       return;
     }
-    try {
-      await service.createSubscriber({ email });
-      setEmail('');
-      toast.success("Subscribed successfully");
-    } catch (error) {
-      toast.error("Failed to subscribe");
-      console.log(error);
-    }
+    subscribeMn(email);
   };
 
   return (
@@ -56,7 +66,8 @@ const Footer = () => {
         </div>
         <div className="flex flex-col mb-4">
           <h3 className="text-sm font-normal mb-2">
-            Subscribe to stay tuned for news and latest updates <br /> Let's do it!
+            Subscribe to stay tuned for news and latest updates <br /> Let's do
+            it!
           </h3>
           <div className="flex gap-5">
             <input
@@ -67,8 +78,9 @@ const Footer = () => {
             />
             <CustomButton
               text="Subscribe"
-              className="bg-white hover:bg-[#EEA8FF] text-black px-4 py-2 rounded-full"
+              className="bg-white hover:bg-[#EEA8FF] w-full max-w-24 text-black px-4 py-2 rounded-full"
               onClick={handleSubscribe}
+              isLoading={isPending}
             />
           </div>
         </div>

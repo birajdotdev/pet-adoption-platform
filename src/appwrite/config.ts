@@ -26,6 +26,35 @@ export class Service {
     this.bucket = new Storage(this.client);
   }
 
+  // total counts
+  async getAllCounts() {
+    const [
+      petsRes,
+      contactsRes,
+      donatedPetsRes,
+      visitorsRes,
+      petEnquiriesRes,
+      subscribersRes,
+    ] = await Promise.all([
+      this.getPets(),
+      this.getContacts(),
+      this.getDonatedPets(),
+      this.getVisitors(),
+      this.getPetEnquiries(),
+      this.getSubscribersEmail(),
+    ]);
+
+    return {
+      pets: petsRes.total,
+      users: 10,
+      contacts: contactsRes.total,
+      donatedPets: donatedPetsRes.total,
+      visitors: visitorsRes.total,
+      petEnquiries: petEnquiriesRes.total,
+      subscribers: subscribersRes.total,
+    };
+  }
+
   // Contact service
   async createContact({
     name,
@@ -477,7 +506,6 @@ export class Service {
   async getPetImage(petId: string) {
     try {
       const res = await service.getPet(petId);
-      console.log(res);
       return service.getFilePreview(res.image1 as string);
     } catch (error) {
       console.log("Appwrite service :: getPetImage :: error", error);
