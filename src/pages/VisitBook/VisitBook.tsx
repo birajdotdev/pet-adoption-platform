@@ -39,7 +39,7 @@ const VisitBook = () => {
   }
 
   return (
-    <>
+    <div className="px-20 py-16">
       <Outlet />
       <DataTable
         title="Visit Book List"
@@ -47,7 +47,7 @@ const VisitBook = () => {
         data={visitors!}
         deleteFn={deleteVisitorMn}
       />
-    </>
+    </div>
   );
 };
 

@@ -1,7 +1,6 @@
 import { Outlet } from "react-router-dom";
 import { DataTable } from "../../components/Table/DataTable";
 import { UserType, columns } from "./columns";
-import { Dialog } from "@/components/ui/dialog";
 
 const UserData: UserType[] = [
   {
@@ -38,10 +37,10 @@ const UserData: UserType[] = [
 
 const Users = () => {
   return (
-    <Dialog>
+    <div className="px-20 py-16">
       <Outlet />
       <DataTable title="Users List" columns={columns} data={UserData} />
-    </Dialog>
+    </div>
   );
 };
 

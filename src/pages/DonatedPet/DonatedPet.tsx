@@ -4,7 +4,6 @@ import { DataTable } from "../../components/Table/DataTable";
 import { columns } from "./columns";
 import service from "@/appwrite/config";
 import Loader from "@/components/Loader/Loader";
-import { Dialog } from "@/components/ui/dialog";
 import { toast } from "react-toastify";
 
 const DonatedPet = () => {
@@ -19,16 +18,16 @@ const DonatedPet = () => {
   });
   const queryClient = useQueryClient();
 
-      const { mutate: deleteDonatedPetMn } = useMutation({
-        mutationFn: (id: string) => service.deleteDonatedPet(id),
-        onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ["donatedPets"] });
-          toast.success(" Donated Pet deleted successfully");
-        },
-        onError: () => {
-          toast.error("Failed to delete donated pet");
-        },
-      });
+  const { mutate: deleteDonatedPetMn } = useMutation({
+    mutationFn: (id: string) => service.deleteDonatedPet(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["donatedPets"] });
+      toast.success(" Donated Pet deleted successfully");
+    },
+    onError: () => {
+      toast.error("Failed to delete donated pet");
+    },
+  });
 
   if (isLoading) {
     return <Loader className="!h-full" />;
@@ -39,16 +38,15 @@ const DonatedPet = () => {
   }
 
   return (
-    <Dialog>
+    <div className="px-20 py-16">
       <Outlet />
       <DataTable
         title=" Donated Pets List"
         columns={columns}
         data={donatedPets!}
         deleteFn={deleteDonatedPetMn}
-          
       />
-    </Dialog>
+    </div>
   );
 };
 
@@ -62,7 +60,7 @@ const fetchDonatedPets = async () => {
         breed: item.breed,
         sex: item.sex,
         location: item.location,
-        status: item.status
+        status: item.status,
       };
     });
 
@@ -73,4 +71,3 @@ const fetchDonatedPets = async () => {
 };
 
 export default DonatedPet;
-
