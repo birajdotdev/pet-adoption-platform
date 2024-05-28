@@ -3,7 +3,7 @@ import logo from "../../assets/img/header_logo.png";
 import {
   BookText,
   CircleHelp,
-  CircleUserRound,
+  // CircleUserRound,
   Dog,
   LayoutDashboard,
   Mail,
@@ -23,7 +23,7 @@ const Sidebar = () => {
       <div className="flex-1 flex flex-col gap-2 ">
         <SideButton icon={LayoutDashboard} text="Dashboard" to="/admin" />
         <SideButton icon={PawPrint} text="Pets" to="/admin/pets" />
-        <SideButton icon={CircleUserRound} text="Users" to="/admin/users" />
+        {/* <SideButton icon={CircleUserRound} text="Users" to="/admin/users" /> */}
         <SideButton
           icon={CircleHelp}
           text="Pets Enquiry"

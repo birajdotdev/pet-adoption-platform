@@ -8,8 +8,11 @@ import {
   SelectTrigger,
   SelectContent,
 } from "@/components/ui/select";
-import { useMutation,useQueryClient } from "@tanstack/react-query";
+import useEmail from "@/hooks/useEmail";
+import visitBookStatusTemplate from "@/templates/visitBookStatusTemplate";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ColumnDef } from "@tanstack/react-table";
+import { useState } from "react";
 import { toast } from "react-toastify";
 
 export type VisitBookType = {
@@ -45,11 +48,6 @@ export const columns: ColumnDef<VisitBookType>[] = [
     ),
   },
   {
-    accessorKey: "id",
-    header: () => <div>ID</div>,
-    cell: ({ row }) => <div>{row.getValue("id")}</div>,
-  },
-  {
     accessorKey: "name",
     header: () => <div>Name</div>,
     cell: ({ row }) => <div>{row.getValue("name")}</div>,
@@ -72,13 +70,28 @@ export const columns: ColumnDef<VisitBookType>[] = [
   {
     accessorKey: "visitTime",
     header: () => <div>Time</div>,
-    cell: ({ row }) => <div className="capitalize">{row.getValue("visitTime")}</div>,
+    cell: ({ row }) => (
+      <div className="capitalize">{row.getValue("visitTime")}</div>
+    ),
   },
   {
     accessorKey: "status",
     header: () => <div>Status</div>,
     cell: ({ row }) => {
       const queryClient = useQueryClient();
+
+      const [status, setStatus] = useState<string>(row.getValue("status"));
+
+      const { sendEmail } = useEmail({
+        email: row.getValue("email"),
+        subject: status === "approved" ? "Visit Approved" : "Visit Rejected",
+        body: visitBookStatusTemplate({
+          name: row.getValue("name"),
+          status: status,
+          visitTime: row.getValue("visitTime"),
+          visitDate: row.getValue("visitDate"),
+        }),
+      });
 
       const { mutate: updateStatusMn } = useMutation({
         mutationFn: ({ id, status }: { id: string; status: string }) =>
@@ -89,6 +102,9 @@ export const columns: ColumnDef<VisitBookType>[] = [
         },
         onError: () => {
           toast.error("Failed to update status");
+        },
+        onSettled: () => {
+          if (status !== "pending") sendEmail();
         },
       });
 
@@ -104,7 +120,8 @@ export const columns: ColumnDef<VisitBookType>[] = [
       return (
         <Select
           onValueChange={(value) => {
-            updateStatusMn({ id: row.getValue("id"), status: value as string });
+            updateStatusMn({ id: row.original.id, status: value as string });
+            setStatus(value);
           }}
           defaultValue={row.getValue("status")}
         >
@@ -141,7 +158,7 @@ export const columns: ColumnDef<VisitBookType>[] = [
       });
       return (
         <ThreeDotMenu
-          id={row.getValue("id")}
+          id={row.original.id}
           options={{ edit: false, view: true, delete: true }}
           onDelete={deleteVisitorMn}
         />

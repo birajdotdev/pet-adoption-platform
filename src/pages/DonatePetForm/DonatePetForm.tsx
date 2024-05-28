@@ -23,7 +23,8 @@ export interface DonatedPetType {
   age: string;
   image1: File;
   image2: File;
-  donorId: string;
+  donorName: string;
+  donorEmail: string;
 }
 
 const DonatePetForm: React.FC = () => {
@@ -56,7 +57,8 @@ const DonatePetForm: React.FC = () => {
       ...data,
       image1: data.image1 as File,
       image2: data.image2 as File,
-      donorId: user?.$id as string,
+      donorEmail: user?.email as string,
+      donorName: user?.name as string,
     });
   };
 

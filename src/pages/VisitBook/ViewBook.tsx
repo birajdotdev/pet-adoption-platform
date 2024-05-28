@@ -1,6 +1,9 @@
 import service from "@/appwrite/config";
 import ViewModel from "@/components/Model/ViewModel";
+import useEmail from "@/hooks/useEmail";
+import visitBookStatusTemplate from "@/templates/visitBookStatusTemplate";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
@@ -16,6 +19,19 @@ const ViewBook = () => {
 
   const queryClient = useQueryClient();
 
+  const [status, setStatus] = useState<string>(data?.status);
+
+  const { sendEmail } = useEmail({
+    email: data?.email,
+    subject: status === "approved" ? "Visit Approved" : "Visit Rejected",
+    body: visitBookStatusTemplate({
+      name: data?.name,
+      status: status,
+      visitTime: data?.visitTime,
+      visitDate: data?.visitDate,
+    }),
+  });
+
   const { mutate: updateVisitorStatusMn } = useMutation({
     mutationFn: (status: string) =>
       service.updateVisitorStatus(id as string, status),
@@ -26,7 +42,15 @@ const ViewBook = () => {
     onError: () => {
       toast.error("Failed to update status");
     },
+    onSettled: () => {
+      if (status !== "pending") sendEmail();
+    },
   });
+
+  const handelChange = (value: string) => {
+    updateVisitorStatusMn(value);
+    setStatus(value);
+  };
 
   return (
     <>
@@ -81,7 +105,7 @@ const ViewBook = () => {
               { label: "Rejected", value: "rejected" },
             ],
             disabled: false,
-            selectOnChange: updateVisitorStatusMn,
+            selectOnChange: handelChange,
           },
         ]}
       />

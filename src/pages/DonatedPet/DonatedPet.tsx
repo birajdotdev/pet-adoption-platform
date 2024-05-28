@@ -60,6 +60,10 @@ const fetchDonatedPets = async () => {
         breed: item.breed,
         sex: item.sex,
         location: item.location,
+        age: item.age,
+        donorName: item.donorName,
+        donorEmail: item.donorEmail,
+        donatedDate: new Date(item.$createdAt).toISOString().split("T")[0],
         status: item.status,
       };
     });

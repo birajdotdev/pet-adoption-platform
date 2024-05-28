@@ -40,21 +40,7 @@ export const columns: ColumnDef<PetType>[] = [
       />
     ),
   },
-  {
-    accessorKey: "id",
-    header: () => <div>ID</div>,
-    cell: ({ row }) => <div>{row.getValue("id")}</div>,
-  },
-  {
-    accessorKey: "img",
-    header: () => <div>Image</div>,
-    cell: ({ row }) => (
-      <Avatar>
-        <AvatarImage loading="lazy" src={row.getValue("img")} />
-        <AvatarFallback>CN</AvatarFallback>
-      </Avatar>
-    ),
-  },
+
   {
     accessorKey: "name",
     header: ({ column }) => {
@@ -71,10 +57,21 @@ export const columns: ColumnDef<PetType>[] = [
     },
     cell: ({ row }) => <div>{row.getValue("name")}</div>,
   },
+
   {
     accessorKey: "breed",
     header: () => <div>Breed</div>,
     cell: ({ row }) => <div>{row.getValue("breed")}</div>,
+  },
+  {
+    accessorKey: "img",
+    header: () => <div>Image</div>,
+    cell: ({ row }) => (
+      <Avatar>
+        <AvatarImage loading="lazy" src={row.getValue("img")} />
+        <AvatarFallback>CN</AvatarFallback>
+      </Avatar>
+    ),
   },
   {
     accessorKey: "sex",
@@ -117,7 +114,7 @@ export const columns: ColumnDef<PetType>[] = [
         <ThreeDotMenu
           onDelete={deletePet}
           isPending={isPending}
-          id={row.getValue("id")}
+          id={row.original.id}
         />
       );
     },

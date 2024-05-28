@@ -10,16 +10,25 @@ import {
 } from "@/components/ui/select";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ColumnDef } from "@tanstack/react-table";
-import { ArrowUpDown} from "lucide-react";
+import { ArrowUpDown } from "lucide-react";
 import { toast } from "react-toastify";
 import { Badge } from "@/components/ui/badge";
+import { useState } from "react";
+import useEmail from "@/hooks/useEmail";
+import donatedPetStatusTemplate from "@/templates/donatedPetStatusTemplate";
 
 export type PetType = {
   id: string;
   name: string;
   breed: string;
   sex: string;
-  location: string; 
+  location: string;
+  health: string;
+  age: string;
+  donorName: string;
+  donorEmail: string;
+  status: string;
+  donatedDate: string;
 };
 
 export const columns: ColumnDef<PetType>[] = [
@@ -43,12 +52,6 @@ export const columns: ColumnDef<PetType>[] = [
       />
     ),
   },
-  {
-    accessorKey: "id",
-    header: () => <div>ID</div>,
-    cell: ({ row }) => <div>{row.getValue("id")}</div>,
-  },
-  
   {
     accessorKey: "name",
     header: ({ column }) => {
@@ -81,10 +84,36 @@ export const columns: ColumnDef<PetType>[] = [
     cell: ({ row }) => <div>{row.getValue("location")}</div>,
   },
   {
+    accessorKey: "age",
+    header: () => <div>Age</div>,
+    cell: ({ row }) => <div>{row.getValue("age")}</div>,
+  },
+  {
+    accessorKey: "donorName",
+    header: () => <div>Donor</div>,
+    cell: ({ row }) => <div>{row.getValue("donorName")}</div>,
+  },
+  {
     accessorKey: "status",
     header: () => <div>Status</div>,
     cell: ({ row }) => {
       const queryClient = useQueryClient();
+
+      const [status, setStatus] = useState<string>(row.getValue("status"));
+
+      const { sendEmail } = useEmail({
+        email: row.original.donorEmail,
+        subject:
+          status === "approved"
+            ? `Donation of ${row.original.name} Approved`
+            : `Donation of ${row.original.name} Rejected`,
+        body: donatedPetStatusTemplate({
+          status: status,
+          petName: row.original.name,
+          donorName: row.original.donorName,
+          donationDate: row.original.donatedDate,
+        }),
+      });
 
       const { mutate: updateStatusMn } = useMutation({
         mutationFn: ({ id, status }: { id: string; status: string }) =>
@@ -95,6 +124,9 @@ export const columns: ColumnDef<PetType>[] = [
         },
         onError: () => {
           toast.error("Failed to update status");
+        },
+        onSettled: () => {
+          if (status !== "pending") sendEmail();
         },
       });
 
@@ -110,7 +142,8 @@ export const columns: ColumnDef<PetType>[] = [
       return (
         <Select
           onValueChange={(value) => {
-            updateStatusMn({ id: row.getValue("id"), status: value as string });
+            updateStatusMn({ id: row.original.id, status: value as string });
+            setStatus(value);
           }}
           defaultValue={row.getValue("status")}
         >
@@ -149,7 +182,7 @@ export const columns: ColumnDef<PetType>[] = [
         <ThreeDotMenu
           onDelete={deleteDonatedPetMn}
           isPending={isPending}
-          id={row.getValue("id")}
+          id={row.original.id}
         />
       );
     },
