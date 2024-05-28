@@ -9,8 +9,11 @@ import {
   SelectTrigger,
   SelectContent,
 } from "@/components/ui/select";
+import useEmail from "@/hooks/useEmail";
+import petEnquiryStatusTemplate from "@/templates/petEnquiryStatusTemplate";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ColumnDef } from "@tanstack/react-table";
+import { useState } from "react";
 import { toast } from "react-toastify";
 
 export type PetEnquiryType = {
@@ -43,30 +46,7 @@ export const columns: ColumnDef<PetEnquiryType>[] = [
       />
     ),
   },
-  {
-    accessorKey: "id",
-    header: () => <div>ID</div>,
-    cell: ({ row }) => <div>{row.getValue("id")}</div>,
-  },
-  {
-    accessorKey: "petOfInterest",
-    header: () => <div>Pet of Interest</div>,
-    cell: ({ row }) => {
-      const id = row.getValue("petOfInterest");
-      const { data } = useQuery({
-        queryKey: ["petOfInterest", id],
-        queryFn: async () =>
-          await service.getPetImage(row?.getValue("petOfInterest")),
-        refetchOnMount: true,
-      });
-      return (
-        <Avatar>
-          <AvatarImage loading="lazy" src={data} />
-          <AvatarFallback>CN</AvatarFallback>
-        </Avatar>
-      );
-    },
-  },
+
   {
     accessorKey: "name",
     header: () => <div>Enquirer Name</div>,
@@ -76,6 +56,27 @@ export const columns: ColumnDef<PetEnquiryType>[] = [
     accessorKey: "email",
     header: () => <div>Email</div>,
     cell: ({ row }) => <div>{row.getValue("email")}</div>,
+  },
+  {
+    accessorKey: "petOfInterest",
+    header: () => <div className="text-center">Pet of Interest</div>,
+    cell: ({ row }) => {
+      const id = row.getValue("petOfInterest");
+      const { data } = useQuery({
+        queryKey: ["petOfInterest", id],
+        queryFn: async () =>
+          await service.getPetImage(row?.getValue("petOfInterest")),
+        refetchOnMount: true,
+      });
+      return (
+        <div className="w-full flex justify-center">
+          <Avatar>
+            <AvatarImage loading="lazy" src={data} />
+            <AvatarFallback>CN</AvatarFallback>
+          </Avatar>
+        </div>
+      );
+    },
   },
   {
     accessorKey: "submittedAt",
@@ -88,6 +89,27 @@ export const columns: ColumnDef<PetEnquiryType>[] = [
     cell: ({ row }) => {
       const queryClient = useQueryClient();
 
+      const [status, setStatus] = useState<string>(row.getValue("status"));
+
+      const { data: petName } = useQuery({
+        queryKey: ["petName", row.getValue("petOfInterest")],
+        queryFn: async () => service.getPetName(row.getValue("petOfInterest")),
+        refetchOnMount: true,
+      });
+
+      const { sendEmail } = useEmail({
+        email: row.getValue("email"),
+        subject:
+          status === "approved"
+            ? "Pet Enquiry Approved"
+            : "Pet Enquiry Rejected",
+        body: petEnquiryStatusTemplate({
+          name: row.getValue("name"),
+          status: status,
+          petName: petName,
+        }),
+      });
+
       const { mutate: updateStatusMn } = useMutation({
         mutationFn: ({ id, status }: { id: string; status: string }) =>
           updateStatus(id, status),
@@ -97,6 +119,9 @@ export const columns: ColumnDef<PetEnquiryType>[] = [
         },
         onError: () => {
           toast.error("Failed to update status");
+        },
+        onSettled: () => {
+          if (status !== "pending") sendEmail();
         },
       });
 
@@ -112,7 +137,8 @@ export const columns: ColumnDef<PetEnquiryType>[] = [
       return (
         <Select
           onValueChange={(value) => {
-            updateStatusMn({ id: row.getValue("id"), status: value as string });
+            updateStatusMn({ id: row.original.id, status: value as string });
+            setStatus(value);
           }}
           defaultValue={row.getValue("status")}
         >
@@ -149,7 +175,7 @@ export const columns: ColumnDef<PetEnquiryType>[] = [
       });
       return (
         <ThreeDotMenu
-          id={row.getValue("id")}
+          id={row.original.id}
           options={{ edit: false, view: true, delete: true }}
           onDelete={deleteEnquiryMn}
         />

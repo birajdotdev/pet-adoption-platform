@@ -56,6 +56,7 @@ const Pets = () => {
 const fetchPets = async () => {
   try {
     let res = await service.getPets();
+    console.log(res);
     const data = res.documents.map((item: petsSchemaInterface) => {
       return {
         id: item.$id,

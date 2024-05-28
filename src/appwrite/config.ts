@@ -128,7 +128,8 @@ export class Service {
     age,
     image1,
     image2,
-    donorId,
+    donorEmail,
+    donorName,
   }: DonatedPetType) {
     try {
       const image1Res = await this.uploadFile(image1);
@@ -148,7 +149,8 @@ export class Service {
           image1: image1Res.$id,
           image2: image2Res.$id,
           status: "pending",
-          donorId,
+          donorEmail,
+          donorName,
         }
       );
     } catch (error) {
@@ -500,6 +502,15 @@ export class Service {
       );
     } catch (error) {
       console.log("Appwrite service :: getPet :: error", error);
+    }
+  }
+
+  async getPetName(petId: string) {
+    try {
+      const res = await service.getPet(petId);
+      return res.name;
+    } catch (error) {
+      console.log("Appwrite service :: getPetName :: error", error);
     }
   }
 
