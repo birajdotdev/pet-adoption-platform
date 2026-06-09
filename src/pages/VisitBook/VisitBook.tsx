@@ -1,41 +1,26 @@
 import { DataTable } from "@/components/Table/DataTable";
 import { columns } from "./colums";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import service from "@/appwrite/config";
 import Loader from "@/components/Loader/Loader";
 import { toast } from "react-toastify";
 import { Outlet } from "react-router-dom";
+import { useMutation, useQuery } from "convex/react";
+import { api } from "@/convex/_generated/api";
 
 const VisitBook = () => {
-  const {
-    data: visitors,
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ["visitors"],
-    queryFn: fetchVisitBook,
-    refetchOnMount: true,
-  });
+  const visitors = useQuery(api.visitBookings.list);
+  const deleteVisitor = useMutation(api.visitBookings.remove);
 
-  const queryClient = useQueryClient();
-
-  const { mutate: deleteVisitorMn } = useMutation({
-    mutationFn: (id: string) => service.deleteVisitor(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["visitors"] });
+  const deleteVisitorMn = async (id: string) => {
+    try {
+      await deleteVisitor({ id: id as any });
       toast.success("Visitor deleted successfully");
-    },
-    onError: () => {
+    } catch {
       toast.error("Failed to delete Visitor");
-    },
-  });
+    }
+  };
 
-  if (isLoading) {
+  if (visitors === undefined) {
     return <Loader className="!h-full" />;
-  }
-
-  if (error) {
-    return <h1>Error</h1>;
   }
 
   return (
@@ -44,32 +29,20 @@ const VisitBook = () => {
       <DataTable
         title="Visit Book List"
         columns={columns}
-        data={visitors!}
+        data={visitors.map((visitor: any) => ({
+          id: visitor.id,
+          name: visitor.name,
+          email: visitor.email,
+          phone: visitor.phone,
+          visitDate: visitor.visitDate,
+          visitTime: visitor.visitTime,
+          visitPurpose: visitor.visitPurpose,
+          status: visitor.status,
+        }))}
         deleteFn={deleteVisitorMn}
       />
     </div>
   );
-};
-
-const fetchVisitBook = async () => {
-  try {
-    const res = await service.getVisitors();
-    const data = res.documents.map((item: any) => {
-      return {
-        id: item.$id,
-        name: item.name,
-        email: item.email,
-        phone: item.phone,
-        visitDate: item.visitDate,
-        visitTime: item.visitTime,
-        visitPurpose: item.visitPurpose,
-        status: item.status,
-      };
-    });
-    return data;
-  } catch (err) {
-    console.log(err);
-  }
 };
 
 export default VisitBook;

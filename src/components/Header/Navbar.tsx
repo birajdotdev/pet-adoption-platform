@@ -1,8 +1,8 @@
 import CustomButton from "../Buttons/CustomButton";
 import { Link, NavLink } from "react-router-dom";
-import { useAppSelector } from "@/features/store";
 import logo from "../../assets/img/header_logo.png";
-import ProfileDropDown from "./ProfileDropDown";
+import { SignInButton, SignUpButton, UserButton, useUser } from "@clerk/react";
+import { isAdminEmail, isAdminRole } from "@/lib/adminAccess";
 
 const className = ({
   isActive,
@@ -18,7 +18,10 @@ const className = ({
     : "hover:text-purple-hover";
 
 const Navbar = ({ isScrolling }: { isScrolling: boolean }) => {
-  const user = useAppSelector((state) => state.auth.user);
+  const { isSignedIn, user } = useUser();
+  const isAdmin =
+    isAdminRole(user?.publicMetadata.role) ||
+    isAdminEmail(user?.primaryEmailAddress?.emailAddress);
 
   return (
     <div
@@ -26,13 +29,13 @@ const Navbar = ({ isScrolling }: { isScrolling: boolean }) => {
         isScrolling && "shadow"
       } h-20 sticky top-0 left-0 z-20 flex justify-center`}
     >
-      <div className="flex justify-between items-center px-10 w-full max-w-screen-xl h-full">
-        <div>
+      <div className="grid grid-cols-[14rem_1fr_14rem] items-center px-10 w-full max-w-screen-xl h-full">
+        <div className="justify-self-start">
           <Link to="/">
             <img src={logo} alt="logo" className="h-12" />
           </Link>
         </div>
-        <div className="flex gap-8 text-lg font-semibold text-purple">
+        <div className="flex justify-center gap-8 text-lg font-semibold text-purple">
           <NavLink to="/" className={className}>
             <div>Home</div>
           </NavLink>
@@ -51,26 +54,39 @@ const Navbar = ({ isScrolling }: { isScrolling: boolean }) => {
           <NavLink to="/contact" className={className}>
             <div>Contact</div>
           </NavLink>
+          {isAdmin && (
+            <NavLink to="/admin" className={className}>
+              <div>Admin</div>
+            </NavLink>
+          )}
         </div>
-        {!user ? (
-          <div className="flex gap-4">
-            <Link to="/login">
-              <CustomButton
-                text="Log in"
-                className="rounded-full text-violet text-md font-semibold"
-                variant="ghost"
-              />
-            </Link>
-            <Link to="/signup">
-              <CustomButton
-                text="Signup"
-                className="rounded-full w-28 bg-violet hover:bg-violet-hover text-md font-semibold"
-              />
-            </Link>
-          </div>
-        ) : (
-          <ProfileDropDown name={user?.name} />
-        )}
+        <div className="flex w-56 justify-end justify-self-end">
+          {!isSignedIn ? (
+            <div className="flex gap-4">
+              <SignInButton mode="modal">
+                <CustomButton
+                  text="Log in"
+                  className="rounded-full text-violet text-md font-semibold"
+                  variant="ghost"
+                />
+              </SignInButton>
+              <SignUpButton mode="modal">
+                <CustomButton
+                  text="Signup"
+                  className="rounded-full w-28 bg-violet hover:bg-violet-hover text-md font-semibold"
+                />
+              </SignUpButton>
+            </div>
+          ) : (
+            <UserButton
+              appearance={{
+                elements: {
+                  avatarBox: "h-10 w-10",
+                },
+              }}
+            />
+          )}
+        </div>
       </div>
     </div>
   );

@@ -8,11 +8,11 @@ import DonatePetFormSchema, {
   DonatePetFormSchemaType,
 } from "@/types/DonatePetFormSchema";
 import Banner from "@/components/ui/banner";
-import { useMutation } from "@tanstack/react-query";
-import service from "@/appwrite/config";
+import { useMutation } from "convex/react";
 import { toast } from "react-toastify";
 import { useAppSelector } from "@/features/store";
 import CustomButton from "@/components/Buttons/CustomButton";
+import { api } from "@/convex/_generated/api";
 
 export interface DonatedPetType {
   name: string;
@@ -29,6 +29,9 @@ export interface DonatedPetType {
 
 const DonatePetForm: React.FC = () => {
   const user = useAppSelector((state) => state.auth.user);
+  const generateUploadUrl = useMutation(api.donatedPets.generateUploadUrl);
+  const createDonatedPet = useMutation(api.donatedPets.create);
+  const [isPending, setIsPending] = React.useState(false);
 
   const {
     register,
@@ -37,29 +40,47 @@ const DonatePetForm: React.FC = () => {
     reset,
     control,
   } = useForm<DonatePetFormSchemaType>({
-    resolver: yupResolver(DonatePetFormSchema),
+    resolver: yupResolver(DonatePetFormSchema) as any,
   });
 
-  const { mutate: addDonatePetMn, isPending } = useMutation({
-    mutationFn: (data: DonatedPetType) => service.addDonatePet(data),
-    onSuccess: () => {
+  const uploadImage = async (file: File) => {
+    const postUrl = await generateUploadUrl();
+    const result = await fetch(postUrl, {
+      method: "POST",
+      headers: { "Content-Type": file.type },
+      body: file,
+    });
+    const { storageId } = await result.json();
+    return storageId;
+  };
+
+  const onSubmit = async (data: DonatePetFormSchemaType) => {
+    setIsPending(true);
+    try {
+      const [image1, image2] = await Promise.all([
+        uploadImage(data.image1 as File),
+        uploadImage(data.image2 as File),
+      ]);
+
+      await createDonatedPet({
+        name: data.name,
+        breed: data.breed,
+        sex: data.sex,
+        location: data.location,
+        health: data.health,
+        age: data.age,
+        image1,
+        image2,
+        donorEmail: user?.email ?? "",
+        donorName: user?.name ?? "Anonymous",
+      });
       toast.success("Pet donated successfully");
       reset();
-    },
-    onError: () => {
+    } catch (error) {
       toast.error("Failed to donate pet");
-    },
-  });
-
-  const onSubmit = (data: DonatePetFormSchemaType) => {
-    console.log(data);
-    addDonatePetMn({
-      ...data,
-      image1: data.image1 as File,
-      image2: data.image2 as File,
-      donorEmail: user?.email as string,
-      donorName: user?.name as string,
-    });
+    } finally {
+      setIsPending(false);
+    }
   };
 
   return (

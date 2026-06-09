@@ -19,8 +19,6 @@ const VisitForm = lazy(() => import("@/pages/VisitForm/VisitForm"));
 const PetsEnquiry = lazy(() => import("@/pages/PetsEnquiry/PetsEnquiry"));
 const VisitBook = lazy(() => import("@/pages/VisitBook/VisitBook"));
 const Dashboard = lazy(() => import("@/pages/Dashboard/Dashboard"));
-const Login = lazy(() => import("@/pages/Login/Login"));
-const Signup = lazy(() => import("@/pages/Signup/Signup"));
 const AboutUs = lazy(() => import("@/pages/AboutUs/AboutUs"));
 const AdoptionProcess = lazy(
   () => import("@/pages/AdoptionProcess/AdoptionProcess")
@@ -32,7 +30,6 @@ const PetDetails = lazy(() => import("@/pages/PetDetails/PetDetails"));
 const Pets = lazy(() => import("@/pages/Pets/Pets"));
 const AddPets = lazy(() => import("@/pages/Pets/pages/AddPets"));
 const EditPets = lazy(() => import("@/pages/Pets/pages/EditPets"));
-const EditUsers = lazy(() => import("@/pages/Users/pages/EditUsers"));
 const Users = lazy(() => import("@/pages/Users/Users"));
 const AdminRoutes = lazy(() => import("./AdminRoutes"));
 const Subscribers = lazy(() => import("@/pages/Subscribers/subscribers"));
@@ -104,10 +101,6 @@ const CustomRoutes = () => {
               {
                 path: "users/",
                 element: <Users />,
-                children: [
-                  { path: "edit/:id", element: <EditUsers /> },
-                  { path: "view/:id", element: <h1>View User</h1> },
-                ],
               },
               {
                 path: "pets-enquiry",
@@ -159,8 +152,6 @@ const CustomRoutes = () => {
       </Route>
       {/* Other Routes */}
       {[
-        { path: "/login", element: <Login /> },
-        { path: "/signup", element: <Signup /> },
         { path: "/*", element: <h1>404 Not Found</h1> },
       ].map((route, index) => (
         <Route

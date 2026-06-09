@@ -1,4 +1,3 @@
-import service from "@/appwrite/config";
 import ThreeDotMenu from "@/components/DropDown/ThreeDotMenu";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -8,16 +7,14 @@ import {
   SelectTrigger,
   SelectContent,
 } from "@/components/ui/select";
-import useEmail from "@/hooks/useEmail";
-import visitBookStatusTemplate from "@/templates/visitBookStatusTemplate";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "convex/react";
 import { ColumnDef } from "@tanstack/react-table";
 import { useState } from "react";
 import { toast } from "react-toastify";
+import { api } from "@/convex/_generated/api";
 
 export type VisitBookType = {
   id: string;
-  petOfInterest: string;
   name: string;
   email: string;
   phone: string;
@@ -33,7 +30,7 @@ export const columns: ColumnDef<VisitBookType>[] = [
       <Checkbox
         checked={
           table.getIsAllPageRowsSelected() ||
-          (table.getIsSomePageRowsSelected() && "indeterminate")
+          (table.getIsSomePageRowsSelected() ? "indeterminate" : false)
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
         aria-label="Select all"
@@ -78,49 +75,31 @@ export const columns: ColumnDef<VisitBookType>[] = [
     accessorKey: "status",
     header: () => <div>Status</div>,
     cell: ({ row }) => {
-      const queryClient = useQueryClient();
-
       const [status, setStatus] = useState<string>(row.getValue("status"));
+      const updateStatus = useMutation(api.visitBookings.updateStatus);
 
-      const { sendEmail } = useEmail({
-        email: row.getValue("email"),
-        subject: status === "approved" ? "Visit Approved" : "Visit Rejected",
-        body: visitBookStatusTemplate({
-          name: row.getValue("name"),
-          status: status,
-          visitTime: row.getValue("visitTime"),
-          visitDate: row.getValue("visitDate"),
-        }),
-      });
-
-      const { mutate: updateStatusMn } = useMutation({
-        mutationFn: ({ id, status }: { id: string; status: string }) =>
-          updateStatus(id, status),
-        onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ["visitors"] });
-          toast.success("Status updated successfully");
-        },
-        onError: () => {
-          toast.error("Failed to update status");
-        },
-        onSettled: () => {
-          if (status !== "pending") sendEmail();
-        },
-      });
-
-      const updateStatus = async (id: string, status: string) => {
+      const updateStatusMn = async ({
+        id,
+        status,
+      }: {
+        id: string;
+        status: string;
+      }) => {
         try {
-          await service.updateVisitorStatus(id, status);
-          return;
-        } catch (err) {
-          console.log(err);
+          await updateStatus({
+            id: id as any,
+            status: status as "pending" | "approved" | "rejected",
+          });
+          toast.success("Status updated successfully");
+        } catch {
+          toast.error("Failed to update status");
         }
       };
 
       return (
         <Select
           onValueChange={(value) => {
-            updateStatusMn({ id: row.original.id, status: value as string });
+            updateStatusMn({ id: row.original.id, status: value });
             setStatus(value);
           }}
           defaultValue={row.getValue("status")}
@@ -144,18 +123,17 @@ export const columns: ColumnDef<VisitBookType>[] = [
     header: () => <div>Actions</div>,
     id: "actions",
     cell: ({ row }) => {
-      const queryClient = useQueryClient();
+      const deleteVisitor = useMutation(api.visitBookings.remove);
 
-      const { mutate: deleteVisitorMn } = useMutation({
-        mutationFn: (id: string) => service.deleteVisitor(id),
-        onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ["visitors"] });
+      const deleteVisitorMn = async (id: string) => {
+        try {
+          await deleteVisitor({ id: id as any });
           toast.success("Visitor deleted successfully");
-        },
-        onError: () => {
+        } catch {
           toast.error("Failed to delete visitor");
-        },
-      });
+        }
+      };
+
       return (
         <ThreeDotMenu
           id={row.original.id}

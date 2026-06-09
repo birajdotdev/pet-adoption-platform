@@ -1,21 +1,16 @@
-import service from "@/appwrite/config";
 import AddEditModel from "@/components/Model/AddEditModel";
 import {
   petsSchema,
   petsSchemaInterface,
 } from "@/types/FormSchema/modelSchema/petsSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery } from "convex/react";
 import { useEffect, useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
+import { api } from "@/convex/_generated/api";
 import { PetsProps } from "./AddPets";
-
-type prevImgType = {
-  image1: string;
-  image2: string;
-};
 
 const elements = [
   {
@@ -65,55 +60,9 @@ const elements = [
 ];
 
 const EditPets = () => {
-  const [prevImg, setPrevImg] = useState<prevImgType | null>(null);
-
-  const queryClient = useQueryClient();
-
-  const { mutate: editPetsMn, isPending } = useMutation({
-    mutationFn: (data: PetsProps) => editPets(data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["pets"] });
-      toast.success("Pet added successfully");
-    },
-    onError: () => {
-      toast.error("Failed to add pet");
-    },
-  });
-
-  const getImage = async (id: string) => {
-    try {
-      const metaData = await service.getImage(id);
-      const imageUrl = await service.getFileUrl(id);
-      const imageResponse = await fetch(imageUrl);
-      const imageBlob = await imageResponse.blob();
-      return new File([imageBlob], metaData.name, {
-        type: metaData.mimeType,
-      });
-    } catch (error) {
-      console.error("Error fetching image metadata:", error);
-      throw error;
-    }
-  };
-
-  const fetchPetData = async (id: string) => {
-    const response = await service.getPet(id);
-    setPrevImg({
-      image1: response.image1 as string,
-      image2: response.image2 as string,
-    });
-
-    return {
-      name: response.name,
-      breed: response.breed,
-      sex: response.sex,
-      location: response.location,
-      health: response.health,
-      age: response.age,
-      image1: await getImage(response.image1 as string),
-      image2: await getImage(response.image2 as string),
-    };
-  };
-
+  const [isPending, setIsPending] = useState(false);
+  const generateUploadUrl = useMutation(api.pets.generateUploadUrl);
+  const updatePet = useMutation(api.pets.update);
   const navigate = useNavigate();
   const { id } = useParams();
 
@@ -124,46 +73,80 @@ const EditPets = () => {
     formState: { errors },
     control,
   } = useForm<petsSchemaInterface>({
-    resolver: yupResolver(petsSchema),
+    resolver: yupResolver(petsSchema) as any,
   });
 
-  const {
-    data: pet,
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ["pet", id],
-    queryFn: () => fetchPetData(id as string),
-    refetchOnMount: true,
-  });
+  const pet = useQuery(api.pets.get, id ? { id: id as any } : "skip");
+
+  const getImage = async (url: string) => {
+    const response = await fetch(url);
+    const blob = await response.blob();
+    return new File([blob], "pet-image", { type: blob.type });
+  };
 
   useEffect(() => {
-    if (pet) {
-      reset(pet);
-    }
+    if (!pet) return;
+
+    Promise.all([getImage(pet.image1Url), getImage(pet.image2Url)]).then(
+      ([image1, image2]) => {
+        reset({
+          name: pet.name,
+          breed: pet.breed,
+          sex: pet.sex,
+          location: pet.location,
+          health: pet.health,
+          age: pet.age,
+          image1,
+          image2,
+        });
+      }
+    );
   }, [pet, reset]);
 
-  const editPets = async (data: PetsProps) => {
-    const img1 = await service.uploadFile(data.image1 as File);
-    const img2 = await service.uploadFile(data.image2 as File);
-    if (img1 && img2) {
-      service.deleteFile(prevImg?.image1 as string);
-      service.deleteFile(prevImg?.image2 as string);
+  const uploadImage = async (file: File) => {
+    const uploadUrl = await generateUploadUrl();
+    const result = await fetch(uploadUrl, {
+      method: "POST",
+      headers: { "Content-Type": file.type },
+      body: file,
+    });
+    const { storageId } = await result.json();
+    return storageId;
+  };
 
-      const response = await service.updatePet(id as string, {
-        ...data,
-        image1: img1.$id,
-        image2: img2.$id,
+  const editPets = async (data: PetsProps) => {
+    setIsPending(true);
+    try {
+      const [image1, image2] = await Promise.all([
+        uploadImage(data.image1),
+        uploadImage(data.image2),
+      ]);
+
+      await updatePet({
+        id: id as any,
+        name: data.name,
+        breed: data.breed,
+        sex: data.sex,
+        location: data.location,
+        health: data.health,
+        age: data.age,
+        image1,
+        image2,
       });
-      if (response) {
-        navigate("/admin/pets");
-        reset();
-      }
+
+      toast.success("Pet updated successfully");
+      navigate("/admin/pets");
+      reset();
+    } catch (error) {
+      toast.error("Failed to update pet");
+      console.error(error);
+    } finally {
+      setIsPending(false);
     }
   };
 
   const submitHandler: SubmitHandler<petsSchemaInterface> = (data) => {
-    editPetsMn({
+    editPets({
       name: data.name,
       breed: data.breed,
       sex: data.sex,
@@ -176,20 +159,18 @@ const EditPets = () => {
   };
 
   return (
-    <>
-      <AddEditModel
-        title="Edit Pet"
-        closeAction={() => navigate(-1)}
-        elements={elements}
-        register={register}
-        onSubmit={handleSubmit(submitHandler)}
-        errors={errors}
-        isLoading={isLoading}
-        error={error}
-        control={control}
-        isPending={isPending}
-      />
-    </>
+    <AddEditModel
+      title="Edit Pet"
+      closeAction={() => navigate(-1)}
+      elements={elements}
+      register={register}
+      onSubmit={handleSubmit(submitHandler)}
+      errors={errors}
+      isLoading={pet === undefined}
+      error={null}
+      control={control}
+      isPending={isPending}
+    />
   );
 };
 

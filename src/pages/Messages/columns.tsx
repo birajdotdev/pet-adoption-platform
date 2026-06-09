@@ -1,9 +1,9 @@
-import service from "@/appwrite/config";
 import ThreeDotMenu from "@/components/DropDown/ThreeDotMenu";
 import { Checkbox } from "@/components/ui/checkbox";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "convex/react";
 import { ColumnDef } from "@tanstack/react-table";
 import { toast } from "react-toastify";
+import { api } from "@/convex/_generated/api";
 
 export type MessageType = {
   id: string;
@@ -19,7 +19,7 @@ export const columns: ColumnDef<MessageType>[] = [
       <Checkbox
         checked={
           table.getIsAllPageRowsSelected() ||
-          (table.getIsSomePageRowsSelected() && "indeterminate")
+          (table.getIsSomePageRowsSelected() ? "indeterminate" : false)
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
         aria-label="Select all"
@@ -62,18 +62,16 @@ export const columns: ColumnDef<MessageType>[] = [
     header: () => <div>Actions</div>,
     id: "actions",
     cell: ({ row }) => {
-      const queryClient = useQueryClient();
-
-      const { mutate: deleteMessageMn } = useMutation({
-        mutationFn: (id: string) => service.deleteDonatedPet(id),
-        onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ["messages"] });
+      const deleteMessage = useMutation(api.contacts.remove);
+      const deleteMessageMn = async (id: string) => {
+        try {
+          await deleteMessage({ id: id as any });
           toast.success("Message deleted successfully");
-        },
-        onError: () => {
+        } catch {
           toast.error("Failed to delete message");
-        },
-      });
+        }
+      };
+
       return (
         <ThreeDotMenu
           id={row.getValue("id")}

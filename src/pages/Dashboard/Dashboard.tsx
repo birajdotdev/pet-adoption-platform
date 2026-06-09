@@ -1,8 +1,7 @@
-import service from "@/appwrite/config";
 import TotalCountChart from "@/components/Charts/TotalCountChart";
-import Loader from "@/components/Loader/Loader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery } from "convex/react";
+import { api } from "@/convex/_generated/api";
 import {
   BookTextIcon,
   CircleHelp,
@@ -17,15 +16,11 @@ import {
 interface CardType {
   title: string;
   icon: LucideIcon;
-  value: string;
+  value: number;
 }
 
 const Dashboard = () => {
-  const { data: count, isLoading } = useQuery({
-    queryKey: ["count"],
-    queryFn: async () => await service.getAllCounts(),
-    refetchOnMount: true,
-  });
+  const count = useQuery(api.stats.allCounts);
 
   const countData = [
     { title: "Total Pets", value: count?.pets || 0 },
@@ -74,10 +69,6 @@ const Dashboard = () => {
       value: count?.contacts,
     },
   ];
-
-  if (isLoading) {
-    return <Loader />;
-  }
 
   return (
     <div className="w-full h-full px-20 py-16 overflow-y-auto">

@@ -1,11 +1,11 @@
-import service from "@/appwrite/config";
 import ThreeDotMenu from "@/components/DropDown/ThreeDotMenu";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "convex/react";
 import { ColumnDef } from "@tanstack/react-table";
 import { ArrowUpDown } from "lucide-react";
 import { toast } from "react-toastify";
+import { api } from "@/convex/_generated/api";
 
 export type SubscribersType = {
   id: string;
@@ -19,7 +19,7 @@ export const columns: ColumnDef<SubscribersType>[] = [
       <Checkbox
         checked={
           table.getIsAllPageRowsSelected() ||
-          (table.getIsSomePageRowsSelected() && "indeterminate")
+          (table.getIsSomePageRowsSelected() ? "indeterminate" : false)
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
         aria-label="Select all"
@@ -59,24 +59,21 @@ export const columns: ColumnDef<SubscribersType>[] = [
     header: () => <div>Actions</div>,
     id: "actions",
     cell: ({ row }) => {
-      const queryClient = useQueryClient();
-
-      const { mutate: deleteSubscriber, isPending } = useMutation({
-        mutationFn: (id: string) => service.deleteSubscriber(id),
-        onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ["subscribers"] });
+      const removeSubscriber = useMutation(api.subscribers.remove);
+      const deleteSubscriber = async (id: string) => {
+        try {
+          await removeSubscriber({ id: id as any });
           toast.success("Subscriber deleted successfully");
-        },
-        onError: () => {
+        } catch {
           toast.error("Failed to delete Subscriber");
-        },
-      });
+        }
+      };
+
       return (
         <ThreeDotMenu
           id={row.getValue("id")}
           options={{ delete: true, edit: false, view: false }}
           onDelete={deleteSubscriber}
-          isPending={isPending}
         />
       );
     },

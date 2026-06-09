@@ -1,67 +1,39 @@
-import service from "@/appwrite/config";
-import { useAppSelector } from "@/features/store";
-import sendWelcomeEmails from "@/hooks/emailService";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation } from "convex/react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import logo from "../../assets/img/footerLogo.png";
 import CustomButton from "../Buttons/CustomButton";
-
-const createSubscriber = async (email: string) => {
-  await service.createSubscriber({ email });
-};
+import { api } from "@/convex/_generated/api";
 
 const Footer = () => {
   const [email, setEmail] = useState("");
+  const [isPending, setIsPending] = useState(false);
+  const createSubscriber = useMutation(api.subscribers.create);
 
-  const user = useAppSelector((state) => state.auth.user);
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   const handleEmailChange = (e: any) => {
     setEmail(e.target.value);
   };
 
-  const { mutate: subscribeMn, isPending } = useMutation({
-    mutationFn: createSubscriber,
-    onSuccess: () => {
-      setEmail("");
-      toast.success("Subscribed successfully");
-    },
-    onError: (error) => {
-      toast.error("Failed to subscribe");
-      console.log(error);
-    },
-  });
-
   const handleSubscribe = async () => {
     if (!emailRegex.test(email)) {
       toast.error("Invalid email address");
       return;
     }
-    subscribeMn(email);
-  };
-  const handleClick = async () => {
+    setIsPending(true);
     try {
-      if (user !== null) {
-        await sendWelcomeEmails({
-          email,
-          firstName: user.name,
-          product: "Pet Adoption Platform",
-        });
-      } else {
-        await sendWelcomeEmails({
-          email,
-          firstName: "User",
-          product: "Pet Adoption Platform",
-        });
-      }
+      await createSubscriber({ email });
+      setEmail("");
+      toast.success("Subscribed successfully");
     } catch (error) {
-      console.error("Error sending emails:", error);
-      alert("Failed to send emails. Please check the console for details.");
+      toast.error("Failed to subscribe");
+      console.log(error);
+    } finally {
+      setIsPending(false);
     }
   };
-
   return (
     <footer className="bg-violet text-white py-8 p-[40px] my-14 rounded-3xl">
       <div className="container mx-auto flex flex-wrap justify-between">
@@ -102,10 +74,7 @@ const Footer = () => {
             <CustomButton
               text="Subscribe"
               className="bg-white hover:bg-[#EEA8FF] w-full max-w-24 text-black px-4 py-2 rounded-full"
-              onClick={() => {
-                handleSubscribe();
-                handleClick();
-              }}
+              onClick={handleSubscribe}
               isLoading={isPending}
             />
           </div>

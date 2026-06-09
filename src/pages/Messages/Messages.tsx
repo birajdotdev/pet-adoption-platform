@@ -1,41 +1,26 @@
 import { DataTable } from "@/components/Table/DataTable";
 import { columns } from "./columns";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import service from "@/appwrite/config";
 import Loader from "@/components/Loader/Loader";
 import { toast } from "react-toastify";
 import { Outlet } from "react-router-dom";
+import { useMutation, useQuery } from "convex/react";
+import { api } from "@/convex/_generated/api";
 
 const Message = () => {
-  const {
-    data: messages,
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ["messages"],
-    queryFn: fetchMessages,
-    refetchOnMount: true,
-  });
+  const messages = useQuery(api.contacts.list);
+  const deleteMessage = useMutation(api.contacts.remove);
 
-  const queryClient = useQueryClient();
-
-  const { mutate: deleteMessageMn } = useMutation({
-    mutationFn: (id: string) => service.deleteContact(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["messages"] });
+  const deleteMessageMn = async (id: string) => {
+    try {
+      await deleteMessage({ id: id as any });
       toast.success("Message deleted successfully");
-    },
-    onError: () => {
+    } catch {
       toast.error("Failed to delete message!");
-    },
-  });
+    }
+  };
 
-  if (isLoading) {
+  if (messages === undefined) {
     return <Loader className="!h-full" />;
-  }
-
-  if (error) {
-    return <h1>Error</h1>;
   }
 
   return (
@@ -44,28 +29,16 @@ const Message = () => {
       <DataTable
         title="Message List"
         columns={columns}
-        data={messages!}
+        data={messages.map((message: any) => ({
+          id: message.id,
+          name: message.name,
+          email: message.email,
+          message: message.message,
+        }))}
         deleteFn={deleteMessageMn}
       />
     </div>
   );
-};
-
-const fetchMessages = async () => {
-  try {
-    const res = await service.getContacts();
-    const data = res.documents.map((item: any) => {
-      return {
-        id: item.$id,
-        name: item.name,
-        email: item.email,
-        message: item.message,
-      };
-    });
-    return data;
-  } catch (err) {
-    console.log(err);
-  }
 };
 
 export default Message;

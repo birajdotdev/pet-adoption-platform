@@ -1,41 +1,26 @@
 import { DataTable } from "@/components/Table/DataTable";
 import { columns } from "./columns";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import service from "@/appwrite/config";
 import Loader from "@/components/Loader/Loader";
 import { toast } from "react-toastify";
 import { Outlet } from "react-router-dom";
+import { useMutation, useQuery } from "convex/react";
+import { api } from "@/convex/_generated/api";
 
 const PetsEnquiry = () => {
-  const {
-    data: petsEnquiries,
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ["petsEnquiry"],
-    queryFn: fetchPetsEnquiry,
-    refetchOnMount: true,
-  });
+  const petsEnquiries = useQuery(api.petEnquiries.list);
+  const deleteEnquiry = useMutation(api.petEnquiries.remove);
 
-  const queryClient = useQueryClient();
-
-  const { mutate: deleteEnquiryMn } = useMutation({
-    mutationFn: (id: string) => service.deletePetEnquiry(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["petsEnquiry"] });
+  const deleteEnquiryMn = async (id: string) => {
+    try {
+      await deleteEnquiry({ id: id as any });
       toast.success("Pet Enquiry deleted successfully");
-    },
-    onError: () => {
+    } catch {
       toast.error("Failed to delete pet enquiry");
-    },
-  });
+    }
+  };
 
-  if (isLoading) {
+  if (petsEnquiries === undefined) {
     return <Loader className="!h-full" />;
-  }
-
-  if (error) {
-    return <h1>Error</h1>;
   }
 
   return (
@@ -44,31 +29,19 @@ const PetsEnquiry = () => {
       <DataTable
         title="Pets Enquiry List"
         columns={columns}
-        data={petsEnquiries!}
+        data={petsEnquiries.map((enquiry: any) => ({
+          id: enquiry.id,
+          petOfInterest: enquiry.petOfInterest,
+          name: enquiry.name,
+          email: enquiry.email,
+          submittedAt: enquiry.submittedAt,
+          status: enquiry.status,
+          message: enquiry.message,
+        }))}
         deleteFn={deleteEnquiryMn}
       />
     </div>
   );
-};
-
-const fetchPetsEnquiry = async () => {
-  try {
-    const res = await service.getPetEnquiries();
-    const data = res.documents.map((item: any) => {
-      return {
-        id: item.$id,
-        petOfInterest: item.petOfInterest,
-        name: item.name,
-        email: item.email,
-        submittedAt: item.submittedAt,
-        status: item.status,
-        message: item.message,
-      };
-    });
-    return data;
-  } catch (err) {
-    console.log(err);
-  }
 };
 
 export default PetsEnquiry;

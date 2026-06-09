@@ -9,9 +9,10 @@ import { toast } from "react-toastify";
 import ImageComponent from "@/components/Image/ImageComponent";
 import img from "@/assets/Illustrations/visit-form.svg";
 import { useAppSelector } from "@/features/store";
-import { useMutation } from "@tanstack/react-query";
-import service from "@/appwrite/config";
 import CustomButton from "@/components/Buttons/CustomButton";
+import { useMutation } from "convex/react";
+import { api } from "@/convex/_generated/api";
+import { useState } from "react";
 
 const VisitForm: React.FC = () => {
   const user = useAppSelector((state) => state.auth.user);
@@ -23,37 +24,46 @@ const VisitForm: React.FC = () => {
     reset,
     formState: { errors },
   } = useForm<VisitFormType>({
-    resolver: yupResolver(VisitFormSchema),
+    resolver: yupResolver(VisitFormSchema) as any,
     defaultValues: {
       name: user?.name,
       email: user?.email,
     },
   });
 
-  const { mutate: createVisitorMn, isPending } = useMutation({
-    mutationFn: (data: {
-      name: string;
-      email: string;
-      phone: string;
-      visitDate: string;
-      visitTime: string;
-      visitPurpose: string;
-    }) => service.createVisitor(data),
-    onSuccess: () => {
+  const createVisitBooking = useMutation(api.visitBookings.create);
+  const [isPending, setIsPending] = useState(false);
+
+  const submitVisitBooking = async (data: {
+    name: string;
+    email: string;
+    phone: string;
+    visitDate: string;
+    visitTime: string;
+    visitPurpose: string;
+  }) => {
+    setIsPending(true);
+    try {
+      await createVisitBooking(data);
       reset();
       toast.success("Form submitted successfully");
-    },
-    onError: () => {
+    } catch {
       toast.error("Failed to submit form");
-    },
-  });
+    } finally {
+      setIsPending(false);
+    }
+  };
 
   const onSubmit = (data: VisitFormType) => {
     const submittedData = {
-      ...data,
-      visitDate: data.visitDate.toISOString().split("T")[0],
+      name: data.name ?? "",
+      email: data.email ?? "",
+      phone: data.phone ?? "",
+      visitDate: data.visitDate?.toISOString().split("T")[0] ?? "",
+      visitTime: data.visitTime ?? "",
+      visitPurpose: data.visitPurpose ?? "",
     };
-    createVisitorMn(submittedData);
+    submitVisitBooking(submittedData);
   };
 
   return (
