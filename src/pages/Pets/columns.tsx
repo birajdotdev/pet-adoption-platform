@@ -1,12 +1,12 @@
-import service from "@/appwrite/config";
 import ThreeDotMenu from "@/components/DropDown/ThreeDotMenu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "convex/react";
 import { ColumnDef } from "@tanstack/react-table";
 import { ArrowUpDown } from "lucide-react";
 import { toast } from "react-toastify";
+import { api } from "@/convex/_generated/api";
 
 export type PetType = {
   id: string;
@@ -26,7 +26,7 @@ export const columns: ColumnDef<PetType>[] = [
       <Checkbox
         checked={
           table.getIsAllPageRowsSelected() ||
-          (table.getIsSomePageRowsSelected() && "indeterminate")
+          (table.getIsSomePageRowsSelected() ? "indeterminate" : false)
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
         aria-label="Select all"
@@ -98,22 +98,20 @@ export const columns: ColumnDef<PetType>[] = [
     header: () => <div>Actions</div>,
     id: "actions",
     cell: ({ row }) => {
-      const queryClient = useQueryClient();
+      const removePet = useMutation(api.pets.remove);
 
-      const { mutate: deletePet, isPending } = useMutation({
-        mutationFn: (id: string) => service.deletePet(id),
-        onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ["pets"] });
+      const deletePet = async (id: string) => {
+        try {
+          await removePet({ id: id as any });
           toast.success("Pet deleted successfully");
-        },
-        onError: () => {
+        } catch {
           toast.error("Failed to delete pet");
-        },
-      });
+        }
+      };
+
       return (
         <ThreeDotMenu
           onDelete={deletePet}
-          isPending={isPending}
           id={row.original.id}
         />
       );

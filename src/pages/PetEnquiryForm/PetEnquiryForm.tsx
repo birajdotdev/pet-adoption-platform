@@ -10,13 +10,14 @@ import ImageComponent from "@/components/Image/ImageComponent";
 import CustomTextArea from "@/components/Input/CustomTextArea";
 import { useAppSelector } from "@/features/store";
 import { useParams } from "react-router-dom";
-import service from "@/appwrite/config";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "convex/react";
 import Loader from "@/components/Loader/Loader";
 import Banner from "@/components/ui/banner";
 import img from "@/assets/Illustrations/enquiry-form.svg";
 import { toast } from "react-toastify";
 import CustomButton from "@/components/Buttons/CustomButton";
+import { api } from "@/convex/_generated/api";
+import { useState } from "react";
 
 interface EnquiryData {
   id: string;
@@ -28,23 +29,28 @@ interface EnquiryData {
 const PetEnquiryForm: React.FC = () => {
   const user = useAppSelector((state) => state.auth.user);
   const { id } = useParams();
+  const [isPending, setIsPending] = useState(false);
+  const createPetEnquiry = useMutation(api.petEnquiries.create);
 
-  const { data, isLoading, error } = useQuery({
-    queryKey: ["petsDetails", id],
-    queryFn: () => service.getPet(id as string),
-    refetchOnMount: true,
-  });
+  const data = useQuery(api.pets.get, id ? { id: id as any } : "skip");
 
-  const { mutate: createEnquiryMn, isPending } = useMutation({
-    mutationFn: (data: EnquiryData) => service.createPetEnquiry(data),
-    onSuccess: () => {
+  const createEnquiryMn = async (data: EnquiryData) => {
+    setIsPending(true);
+    try {
+      await createPetEnquiry({
+        petOfInterest: data.id,
+        name: data.name,
+        email: data.email,
+        message: data.message,
+      });
       reset();
       toast.success("Enquiry submitted successfully");
-    },
-    onError: () => {
+    } catch {
       toast.error("Failed to submit enquiry");
-    },
-  });
+    } finally {
+      setIsPending(false);
+    }
+  };
 
   const {
     register,
@@ -52,7 +58,7 @@ const PetEnquiryForm: React.FC = () => {
     reset,
     formState: { errors },
   } = useForm<PetEnquiryFormSchemaType>({
-    resolver: yupResolver(PetEnquiryFormSchema),
+    resolver: yupResolver(PetEnquiryFormSchema) as any,
     defaultValues: {
       id: id,
       name: user?.name,
@@ -61,15 +67,20 @@ const PetEnquiryForm: React.FC = () => {
   });
 
   const onSubmit = (data: PetEnquiryFormSchemaType) => {
-    createEnquiryMn(data);
+    createEnquiryMn({
+      id: data.id ?? id ?? "",
+      name: data.name ?? "",
+      email: data.email ?? "",
+      message: data.message ?? "",
+    });
   };
 
-  if (isLoading) {
+  if (data === undefined) {
     return <Loader />;
   }
 
-  if (error) {
-    return <div>Error: {error.message}</div>;
+  if (data === null) {
+    return <div>Pet not found</div>;
   }
 
   return (
@@ -82,7 +93,7 @@ const PetEnquiryForm: React.FC = () => {
       <div className="bg-[#F6F5F5] border rounded-3xl p-8 flex gap-10 items-center">
         <div className="flex-1">
           <ImageComponent
-            src={service.getFilePreview(data?.image1)}
+            src={data.image1Url}
             alt="illustration"
             className="h-full w-full object-cover rounded-3xl"
           />

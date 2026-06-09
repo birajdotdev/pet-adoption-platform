@@ -8,9 +8,10 @@ import ContactUsFormSchema, {
   ContactUsFormSchemaInterface,
 } from "@/types/ContactUsFormSchema";
 import CustomTextArea from "@/components/Input/CustomTextArea";
-import { useMutation } from "@tanstack/react-query";
-import service from "@/appwrite/config";
 import { toast } from "react-toastify";
+import { useMutation } from "convex/react";
+import { api } from "@/convex/_generated/api";
+import { useState } from "react";
 
 const Contact = () => {
   const {
@@ -19,24 +20,28 @@ const Contact = () => {
     formState: { errors },
     reset,
   } = useForm<ContactUsFormSchemaInterface>({
-    resolver: yupResolver(ContactUsFormSchema),
+    resolver: yupResolver(ContactUsFormSchema) as any,
   });
 
-  const { mutate: createContactMn, isPending } = useMutation({
-    mutationFn: (data: ContactUsFormSchemaInterface) =>
-      service.createContact(data),
-    onSuccess: () => {
+  const createContact = useMutation(api.contacts.create);
+  const [isPending, setIsPending] = useState(false);
+
+  const submitHandler = async (data: ContactUsFormSchemaInterface) => {
+    setIsPending(true);
+    try {
+      await createContact({
+        name: data.name,
+        email: data.email,
+        message: data.message,
+      });
       toast.success("Message sent successfully");
       reset();
-    },
-    onError: (error) => {
+    } catch (error) {
       toast.error("Failed to send message");
       console.error(error);
-    },
-  });
-
-  const submitHandler = (data: ContactUsFormSchemaInterface) => {
-    createContactMn(data);
+    } finally {
+      setIsPending(false);
+    }
   };
 
   return (

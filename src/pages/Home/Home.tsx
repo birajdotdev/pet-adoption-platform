@@ -10,18 +10,14 @@ import CustomButton from "@/components/Buttons/CustomButton";
 import CustomLink from "@/components/Link/CustomLink";
 import ImageComponent from "@/components/Image/ImageComponent";
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
-import service from "@/appwrite/config";
 import Loader from "@/components/Loader/Loader";
-import { Query } from "appwrite";
+import { useQuery } from "convex/react";
+import { api } from "@/convex/_generated/api";
 
 const Home = () => {
-  const { data: pets, isLoading } = useQuery({
-    queryKey: ["randomPets"],
-    queryFn: () => service.getPets([Query.limit(3)]),
-  });
+  const pets = useQuery(api.pets.featured, { limit: 3 });
 
-  if (isLoading) {
+  if (pets === undefined) {
     return <Loader />;
   }
 
@@ -46,8 +42,8 @@ const Home = () => {
             />
           </div>
         </div>
-        <SearchBar className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-[10.5rem] z-10" />
-        <div className="bg-[#F6F5F5] flex flex-col gap-10 w-[50] px-[100px] pt-[100px] pb-[50px]">
+        <div className="bg-[#F6F5F5] relative flex flex-col gap-10 w-[50] px-[100px] pt-[100px] pb-[50px]">
+          <SearchBar className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10" />
           <div className="flex">
             <div className="w-2/3">
               <h1 className=" text-3xl font-bold text-slate-700">
@@ -62,12 +58,12 @@ const Home = () => {
               <CustomLink text="See More >" to="/find-a-pet" />
             </div>
           </div>
-          <div className="flex justify-between">
-            {pets.documents.map((pet: any) => (
+          <div className="grid grid-cols-3 gap-8 justify-items-center">
+            {pets.map((pet: any) => (
               <PetCard
-                key={pet.$id}
-                id={pet.$id}
-                img={service.getFilePreview(pet.image1)}
+                key={pet.id}
+                id={pet.id}
+                img={pet.image1Url}
                 name={pet.name}
                 age={pet.age}
                 views="100"

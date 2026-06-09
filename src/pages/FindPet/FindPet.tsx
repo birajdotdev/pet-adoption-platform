@@ -4,10 +4,9 @@ import PetCard from "@/components/Card/PetCard";
 import hero from "../../assets/img/dog-hero.jpg";
 import SearchBar from "@/components/Search/SearchBar";
 import ImageComponent from "@/components/Image/ImageComponent";
-import service from "@/appwrite/config";
-import { petsSchemaInterface } from "@/types/FormSchema/modelSchema/petsSchema";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery } from "convex/react";
 import Loader from "@/components/Loader/Loader";
+import { api } from "@/convex/_generated/api";
 
 type petType = {
   id: string;
@@ -20,20 +19,6 @@ type petType = {
   sex: string;
 };
 
-const fetchPets = async () => {
-  const response = await service.getPets();
-  return response.documents.map((item: petsSchemaInterface) => ({
-    id: item.$id,
-    img: service.getFilePreview(item.image1 as string),
-    name: item.name,
-    age: item.age,
-    location: item.location,
-    breed: item.breed,
-    sex: item.sex,
-    views: "100",
-  }));
-};
-
 const FindPet = () => {
   const [searchParams] = useSearchParams();
   const [searchValues, setSearchValues] = useState({
@@ -43,31 +28,17 @@ const FindPet = () => {
     sex: searchParams.get("sex") || "",
   });
 
-  const {
-    data: pets,
-    isLoading: isPetsLoading,
-    error: petsError,
-  } = useQuery({
-    queryKey: ["pets"],
-    queryFn: fetchPets,
-    refetchOnMount: true,
-    refetchOnWindowFocus: true,
-  });
-
-  const {
-    data: filteredPets,
-    isLoading: isFilteredPetsLoading,
-    error: filteredPetsError,
-  } = useQuery({
-    queryKey: ["filteredPets", searchValues],
-    queryFn: () => service.getFilteredPets(searchValues),
-    enabled: Boolean(
-      searchValues.location ||
-        searchValues.breed ||
-        searchValues.age ||
-        searchValues.sex
-    ),
-  });
+  const isFiltering = Boolean(
+    searchValues.location ||
+      searchValues.breed ||
+      searchValues.age ||
+      searchValues.sex
+  );
+  const pets = useQuery(api.pets.list);
+  const filteredPets = useQuery(
+    api.pets.search,
+    isFiltering ? searchValues : "skip"
+  );
 
   useEffect(() => {
     const urlSearchValues = {
@@ -94,13 +65,18 @@ const FindPet = () => {
     setSearchValues(sanitizedSearchValues);
   };
 
-  const petsToDisplay =
-    searchValues.location ||
-    searchValues.breed ||
-    searchValues.age ||
-    searchValues.sex
-      ? filteredPets
-      : pets;
+  const petsToDisplay = isFiltering ? filteredPets : pets;
+  const isLoading = petsToDisplay === undefined;
+  const mappedPets = petsToDisplay?.map((pet: any) => ({
+    id: pet.id,
+    img: pet.image1Url,
+    name: pet.name,
+    age: pet.age,
+    location: pet.location,
+    breed: pet.breed,
+    sex: pet.sex,
+    views: "100",
+  }));
 
   return (
     <div className="flex flex-col gap-24">
@@ -117,23 +93,19 @@ const FindPet = () => {
           className="absolute top-1/2 left-1/2 transform -translate-x-1/2 translate-y-[10rem] z-10"
         />
       </div>
-      {isPetsLoading || isFilteredPetsLoading ? (
+      {isLoading ? (
         <Loader className="!w-full !h-96" />
-      ) : petsError || filteredPetsError ? (
-        <h1 className="text-violet text-2xl font-semibold text-center mx-10">
-          Error fetching pets
-        </h1>
-      ) : petsToDisplay?.length === 0 ? (
+      ) : mappedPets?.length === 0 ? (
         <h1 className="text-violet text-2xl font-semibold text-center mx-10">
           No pets found
         </h1>
       ) : (
         <div className="flex flex-col gap-10">
           <h1 className="text-violet text-right text-2xl font-semibold px-12">
-            {petsToDisplay?.length} pets available
+            {mappedPets?.length} pets available
           </h1>
           <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-y-20 justify-items-center">
-            {petsToDisplay?.map((pet: petType) => (
+            {mappedPets?.map((pet: petType) => (
               <PetCard
                 key={pet.id}
                 id={pet.id}

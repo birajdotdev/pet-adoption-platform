@@ -1,4 +1,3 @@
-import service from "@/appwrite/config";
 import ThreeDotMenu from "@/components/DropDown/ThreeDotMenu";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -8,14 +7,12 @@ import {
   SelectContent,
   SelectItem,
 } from "@/components/ui/select";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "convex/react";
 import { ColumnDef } from "@tanstack/react-table";
 import { ArrowUpDown } from "lucide-react";
 import { toast } from "react-toastify";
 import { Badge } from "@/components/ui/badge";
-import { useState } from "react";
-import useEmail from "@/hooks/useEmail";
-import donatedPetStatusTemplate from "@/templates/donatedPetStatusTemplate";
+import { api } from "@/convex/_generated/api";
 
 export type PetType = {
   id: string;
@@ -23,7 +20,7 @@ export type PetType = {
   breed: string;
   sex: string;
   location: string;
-  health: string;
+  health?: string;
   age: string;
   donorName: string;
   donorEmail: string;
@@ -38,7 +35,7 @@ export const columns: ColumnDef<PetType>[] = [
       <Checkbox
         checked={
           table.getIsAllPageRowsSelected() ||
-          (table.getIsSomePageRowsSelected() && "indeterminate")
+          (table.getIsSomePageRowsSelected() ? "indeterminate" : false)
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
         aria-label="Select all"
@@ -97,53 +94,24 @@ export const columns: ColumnDef<PetType>[] = [
     accessorKey: "status",
     header: () => <div>Status</div>,
     cell: ({ row }) => {
-      const queryClient = useQueryClient();
-
-      const [status, setStatus] = useState<string>(row.getValue("status"));
-
-      const { sendEmail } = useEmail({
-        email: row.original.donorEmail,
-        subject:
-          status === "approved"
-            ? `Donation of ${row.original.name} Approved`
-            : `Donation of ${row.original.name} Rejected`,
-        body: donatedPetStatusTemplate({
-          status: status,
-          petName: row.original.name,
-          donorName: row.original.donorName,
-          donationDate: row.original.donatedDate,
-        }),
-      });
-
-      const { mutate: updateStatusMn } = useMutation({
-        mutationFn: ({ id, status }: { id: string; status: string }) =>
-          updateStatus(id, status),
-        onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ["donatedPets"] });
-          toast.success("Status updated successfully");
-        },
-        onError: () => {
-          toast.error("Failed to update status");
-        },
-        onSettled: () => {
-          if (status !== "pending") sendEmail();
-        },
-      });
+      const updateDonatedPetStatus = useMutation(api.donatedPets.updateStatus);
 
       const updateStatus = async (id: string, status: string) => {
         try {
-          await service.updateDonatedPetStatus(id, status);
-          return;
-        } catch (err) {
-          console.log(err);
+          await updateDonatedPetStatus({
+            id: id as any,
+            status: status as "pending" | "approved" | "rejected",
+          });
+          toast.success("Status updated successfully");
+        } catch {
+          toast.error("Failed to update status");
         }
       };
 
       return (
         <Select
           onValueChange={(value) => {
-            updateStatusMn({ id: row.original.id, status: value as string });
-            setStatus(value);
+            updateStatus(row.original.id, value);
           }}
           defaultValue={row.getValue("status")}
         >
@@ -166,28 +134,22 @@ export const columns: ColumnDef<PetType>[] = [
     header: () => <div>Actions</div>,
     id: "actions",
     cell: ({ row }) => {
-      const queryClient = useQueryClient();
+      const removeDonatedPet = useMutation(api.donatedPets.remove);
 
-      const { mutate: deleteDonatedPetMn, isPending } = useMutation({
-        mutationFn: (id: string) => service.deleteDonatedPet(id),
-        onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ["donatedPets"] });
+      const deleteDonatedPet = async (id: string) => {
+        try {
+          await removeDonatedPet({ id: id as any });
           toast.success(" Donated Pet deleted successfully");
-        },
-        onError: () => {
+        } catch {
           toast.error("Failed to delete donated pet");
-        },
-      });
-      return (
-        <ThreeDotMenu
-          onDelete={deleteDonatedPetMn}
-          isPending={isPending}
-          id={row.original.id}
-        />
-      );
+        }
+      };
+
+      return <ThreeDotMenu onDelete={deleteDonatedPet} id={row.original.id} />;
     },
   },
 ];
+
 const getStatusVariant = (status: string) => {
   switch (status) {
     case "pending":

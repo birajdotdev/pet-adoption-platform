@@ -1,57 +1,30 @@
-import service from "@/appwrite/config";
 import ViewModel from "@/components/Model/ViewModel";
-import useEmail from "@/hooks/useEmail";
-import petEnquiryStatusTemplate from "@/templates/petEnquiryStatusTemplate";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery } from "convex/react";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
+import { api } from "@/convex/_generated/api";
 
 const ViewEnquiry = () => {
   const navigate = useNavigate();
   const { id } = useParams();
 
-  const { data, isLoading, error } = useQuery({
-    queryKey: ["enquiryDetails", id],
-    queryFn: () => service.getPetEnquiry(id as string),
-    refetchOnMount: true,
-  });
+  const data = useQuery(api.petEnquiries.get, id ? { id: id as any } : "skip");
+  const updatePetEnquiryStatus = useMutation(api.petEnquiries.updateStatus);
 
-  const queryClient = useQueryClient();
+  const [status, setStatus] = useState<string | undefined>(undefined);
 
-  const [status, setStatus] = useState<string>(data?.status);
-
-  const { data: petName } = useQuery({
-    queryKey: ["petName", data?.petOfInterest],
-    queryFn: async () => service.getPetName(data?.petOfInterest as string),
-    refetchOnMount: true,
-  });
-
-  const { sendEmail } = useEmail({
-    email: data?.email,
-    subject:
-      status === "approved" ? "Pet Enquiry Approved" : "Pet Enquiry Rejected",
-    body: petEnquiryStatusTemplate({
-      name: data?.name,
-      status: status,
-      petName: petName,
-    }),
-  });
-
-  const { mutate: updateStatusMn } = useMutation({
-    mutationFn: (status: string) =>
-      service.updatePetEnquiryStatus(id as string, status),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["petsEnquiry"] });
+  const updateStatusMn = async (status: string) => {
+    try {
+      await updatePetEnquiryStatus({
+        id: id as any,
+        status: status as "pending" | "approved" | "rejected",
+      });
       toast.success("Status updated successfully");
-    },
-    onError: () => {
+    } catch {
       toast.error("Failed to update status");
-    },
-    onSettled: () => {
-      if (status !== "pending") sendEmail();
-    },
-  });
+    }
+  };
 
   const handelChange = (value: string) => {
     updateStatusMn(value);
@@ -63,12 +36,12 @@ const ViewEnquiry = () => {
       <ViewModel
         title="View Pet Enquiry"
         closeAction={() => navigate("/admin/pets-enquiry")}
-        isLoading={isLoading}
-        error={error}
+        isLoading={data === undefined}
+        error={null}
         elements={[
           {
             label: "Enquiry ID",
-            value: data?.$id,
+            value: data?.id,
             disabled: true,
           },
           {

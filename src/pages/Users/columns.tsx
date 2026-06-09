@@ -1,4 +1,3 @@
-import ThreeDotMenu from "@/components/DropDown/ThreeDotMenu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -10,6 +9,7 @@ export type UserType = {
   img: string;
   name: string;
   email: string;
+  lastSeenAt: number;
 };
 
 export const columns: ColumnDef<UserType>[] = [
@@ -19,7 +19,7 @@ export const columns: ColumnDef<UserType>[] = [
       <Checkbox
         checked={
           table.getIsAllPageRowsSelected() ||
-          (table.getIsSomePageRowsSelected() && "indeterminate")
+          (table.getIsSomePageRowsSelected() ? "indeterminate" : false)
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
         aria-label="Select all"
@@ -32,11 +32,6 @@ export const columns: ColumnDef<UserType>[] = [
         aria-label="Select row"
       />
     ),
-  },
-  {
-    accessorKey: "id",
-    header: () => <div>ID</div>,
-    cell: ({ row }) => <div>{row.getValue("id")}</div>,
   },
   {
     accessorKey: "img",
@@ -69,19 +64,12 @@ export const columns: ColumnDef<UserType>[] = [
     header: () => <div>Email</div>,
     cell: ({ row }) => <div>{row.getValue("email")}</div>,
   },
-
   {
-    accessorKey: "actions",
-    header: () => <div>Actions</div>,
-    id: "actions",
+    accessorKey: "lastSeenAt",
+    header: () => <div>Last Seen</div>,
     cell: ({ row }) => (
-      <ThreeDotMenu
-        id={row.getValue("id")}
-        onDelete={function (id: string): void {
-          console.log(id);
-          throw new Error("Function not implemented.");
-        }}
-      />
+      <div>{new Date(row.getValue("lastSeenAt")).toLocaleDateString()}</div>
     ),
   },
+
 ];

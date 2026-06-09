@@ -10,22 +10,16 @@ import PawIcon from "@/assets/Icons/PawIcon";
 import BirthdayIcon from "@/assets/Icons/BirthdayIcon";
 import CustomLink from "@/components/Link/CustomLink";
 import ImageComponent from "@/components/Image/ImageComponent";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery } from "convex/react";
 import Loader from "@/components/Loader/Loader";
-import service from "@/appwrite/config";
+import { api } from "@/convex/_generated/api";
+import { SignInButton, useAuth } from "@clerk/react";
 
 const PetDetails = () => {
   const { id } = useParams();
+  const { isSignedIn } = useAuth();
 
-  const {
-    data: pet,
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ["petsDetails", id],
-    queryFn: () => fetchPetData(id as string),
-    refetchOnMount: true,
-  });
+  const pet = useQuery(api.pets.get, id ? { id: id as any } : "skip");
 
   const petDetails = [
     {
@@ -60,8 +54,11 @@ const PetDetails = () => {
     },
   ];
 
-  if (isLoading) return <Loader />;
-  if (error) return <h1>Error</h1>;
+  if (pet === undefined) return <Loader />;
+  if (pet === null) return <h1>Pet not found</h1>;
+
+  const visitPath = "/visit-form";
+  const enquiryPath = `/enquiry-form/${id}`;
 
   return (
     <div>
@@ -84,14 +81,14 @@ const PetDetails = () => {
         <div className="flex justify-center px-10 h-[360px] w-full gap-10 absolute top-[43rem]">
           <div className="flex-1">
             <ImageComponent
-              src={pet?.image1}
+              src={pet?.image1Url}
               alt={pet?.name}
               className="rounded-3xl w-full h-full object-cover"
             />
           </div>
           <div className="flex-1">
             <ImageComponent
-              src={pet?.image2}
+              src={pet?.image2Url}
               alt={pet?.name}
               className="rounded-3xl w-full h-full object-cover"
             />
@@ -113,19 +110,50 @@ const PetDetails = () => {
               here to help.
             </p>
             <div className="flex flex-col gap-5 w-1/2">
-              <Link to="/visit-form">
-                <CustomButton
-                  text="Book a visit"
-                  className="bg-lightBlue hover:bg-lightBlue-hover py-8 w-full text-lg text-black rounded-full"
-                />
-              </Link>
-              <Link to={`/enquiry-form/${id}`}>
-                <CustomButton
-                  text={`Enquire about ${pet?.name}`}
-                  className="py-8 w-full text-lg text-black  rounded-full border-black border"
-                  variant="outline"
-                />
-              </Link>
+              {isSignedIn ? (
+                <Link to={visitPath}>
+                  <CustomButton
+                    text="Book a visit"
+                    className="bg-lightBlue hover:bg-lightBlue-hover py-8 w-full text-lg text-black rounded-full"
+                  />
+                </Link>
+              ) : (
+                <SignInButton
+                  mode="modal"
+                  fallbackRedirectUrl={visitPath}
+                  signUpFallbackRedirectUrl={visitPath}
+                  forceRedirectUrl={visitPath}
+                  signUpForceRedirectUrl={visitPath}
+                >
+                  <CustomButton
+                    text="Book a visit"
+                    className="bg-lightBlue hover:bg-lightBlue-hover py-8 w-full text-lg text-black rounded-full"
+                  />
+                </SignInButton>
+              )}
+              {isSignedIn ? (
+                <Link to={enquiryPath}>
+                  <CustomButton
+                    text={`Enquire about ${pet?.name}`}
+                    className="py-8 w-full text-lg text-black rounded-full border-black border"
+                    variant="outline"
+                  />
+                </Link>
+              ) : (
+                <SignInButton
+                  mode="modal"
+                  fallbackRedirectUrl={enquiryPath}
+                  signUpFallbackRedirectUrl={enquiryPath}
+                  forceRedirectUrl={enquiryPath}
+                  signUpForceRedirectUrl={enquiryPath}
+                >
+                  <CustomButton
+                    text={`Enquire about ${pet?.name}`}
+                    className="py-8 w-full text-lg text-black rounded-full border-black border"
+                    variant="outline"
+                  />
+                </SignInButton>
+              )}
               <CustomButton
                 text="Add to favourties"
                 className="bg-violet hover:bg-violet-hover justify-start py-8 text-lg !gap-[100px] text-white rounded-full"
@@ -163,19 +191,5 @@ const PetDetailCard = ({
     </div>
   </div>
 );
-
-const fetchPetData = async (id: string) => {
-  const response = await service.getPet(id);
-  return {
-    name: response.name,
-    breed: response.breed,
-    sex: response.sex,
-    location: response.location,
-    health: response.health,
-    age: response.age,
-    image1: service.getFilePreview(response.image1 as string),
-    image2: service.getFilePreview(response.image2 as string),
-  };
-};
 
 export default PetDetails;

@@ -1,114 +1,31 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Link, useNavigate } from "react-router-dom";
-import CustomInput from "@/components/Input/CustomInput";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { SubmitHandler, useForm } from "react-hook-form";
-import {
-  loginSchema,
-  loginSchemaInterface,
-} from "@/types/FormSchema/authSchema/loginSchema";
-import authService from "@/appwrite/auth";
-import CustomButton from "@/components/Buttons/CustomButton";
-import { useState } from "react";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import ThirdPartyAuth from "@/components/Auth/ThirdPartyAuth";
+import { SignIn, useAuth } from "@clerk/react";
+import { Navigate, useSearchParams } from "react-router-dom";
 
 const Login = () => {
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<loginSchemaInterface>({
-    resolver: yupResolver(loginSchema),
-  });
+  const { isLoaded, isSignedIn } = useAuth();
+  const [searchParams] = useSearchParams();
 
-  const navigate = useNavigate();
+  const redirectUrl = searchParams.get("redirect_url") || "/";
 
-  const [isLoading, setIsLoading] = useState(false);
+  if (!isLoaded) {
+    return null;
+  }
 
-  const onSubmit: SubmitHandler<loginSchemaInterface> = async (data) => {
-    setIsLoading(true);
-    try {
-      const response = await authService.login(data);
-      if (response) {
-        toast.success("Login successfully");
-        reset();
-        setTimeout(() => navigate("/"), 2000);
-      }
-    } catch (error: any) {
-      if (error.code === 401) {
-        toast.error("Invalid email or password");
-      } else {
-        toast.error("Something went wrong");
-      }
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  if (isSignedIn) {
+    return <Navigate to={redirectUrl} replace />;
+  }
 
   return (
-    <>
-      <ToastContainer
-        closeOnClick={true}
-        pauseOnHover={true}
-        autoClose={2000}
+    <div className="flex min-h-[calc(100vh-10rem)] items-center justify-center py-12">
+      <SignIn
+        routing="path"
+        path="/login"
+        fallbackRedirectUrl={redirectUrl}
+        signUpFallbackRedirectUrl={redirectUrl}
+        forceRedirectUrl={redirectUrl}
+        signUpForceRedirectUrl={redirectUrl}
       />
-      <div className="bg-slate-900 w-full h-screen flex justify-center items-center">
-        <Card className="w-full max-w-md">
-          <CardHeader>
-            <CardTitle>Login</CardTitle>
-            <CardDescription>
-              Enter your credentials to access the dashboard
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-5">
-            <form
-              className="flex flex-col gap-5"
-              onSubmit={handleSubmit(onSubmit)}
-            >
-              <CustomInput
-                label="Email"
-                placeholder="Enter your email"
-                name="email"
-                register={register}
-                required
-                errors={errors}
-              />
-              <CustomInput
-                label="Password"
-                placeholder="Enter your password"
-                type="password"
-                register={register}
-                required
-                errors={errors}
-                name={"password"}
-              />
-              <CustomButton type="submit" text="Login" isLoading={isLoading} />
-            </form>
-            <ThirdPartyAuth />
-          </CardContent>
-          <CardFooter>
-            <p>
-              Don't have an account?{" "}
-              <Link to="/signup" className="text-primary">
-                <strong className="hover:underline ease-in duration-1000">
-                  Sign up
-                </strong>
-              </Link>
-            </p>
-          </CardFooter>
-        </Card>
-      </div>
-    </>
+    </div>
   );
 };
 

@@ -1,42 +1,26 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Outlet } from "react-router-dom";
 import { DataTable } from "../../components/Table/DataTable";
 import { columns } from "./columns";
-import service from "@/appwrite/config";
-import { petsSchemaInterface } from "@/types/FormSchema/modelSchema/petsSchema";
 import Loader from "@/components/Loader/Loader";
 import { toast } from "react-toastify";
+import { useMutation, useQuery } from "convex/react";
+import { api } from "@/convex/_generated/api";
 
 const Pets = () => {
-  const {
-    data: pets,
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ["pets"],
-    queryFn: fetchPets,
-    refetchOnMount: true,
-  });
+  const pets = useQuery(api.pets.list);
+  const removePet = useMutation(api.pets.remove);
 
-  const queryClient = useQueryClient();
-
-  const { mutate: deletePet } = useMutation({
-    mutationFn: (id: string) => service.deletePet(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["pets"] });
+  const deletePet = async (id: string) => {
+    try {
+      await removePet({ id: id as any });
       toast.success("Pet deleted successfully");
-    },
-    onError: () => {
+    } catch {
       toast.error("Failed to delete pet");
-    },
-  });
+    }
+  };
 
-  if (isLoading) {
+  if (pets === undefined) {
     return <Loader className="!h-full" />;
-  }
-
-  if (error) {
-    return <h1>Error</h1>;
   }
 
   return (
@@ -45,35 +29,21 @@ const Pets = () => {
       <DataTable
         title="Pets List"
         columns={columns}
-        data={pets!}
+        data={pets.map((pet: any) => ({
+          id: pet.id,
+          img: pet.image1Url,
+          name: pet.name,
+          breed: pet.breed,
+          sex: pet.sex,
+          location: pet.location,
+          health: pet.health,
+          age: pet.age,
+        }))}
         addButton="Add Pet"
         deleteFn={deletePet}
       />
     </div>
   );
-};
-
-const fetchPets = async () => {
-  try {
-    let res = await service.getPets();
-    console.log(res);
-    const data = res.documents.map((item: petsSchemaInterface) => {
-      return {
-        id: item.$id,
-        img: service.getFilePreview(item.image1 as string),
-        name: item.name,
-        breed: item.breed,
-        sex: item.sex,
-        location: item.location,
-        health: item.health,
-        age: item.age,
-      };
-    });
-
-    return data;
-  } catch (err) {
-    console.log(err);
-  }
 };
 
 export default Pets;

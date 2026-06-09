@@ -1,6 +1,4 @@
-import service from "@/appwrite/config";
 import ThreeDotMenu from "@/components/DropDown/ThreeDotMenu";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -9,12 +7,11 @@ import {
   SelectTrigger,
   SelectContent,
 } from "@/components/ui/select";
-import useEmail from "@/hooks/useEmail";
-import petEnquiryStatusTemplate from "@/templates/petEnquiryStatusTemplate";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "convex/react";
 import { ColumnDef } from "@tanstack/react-table";
 import { useState } from "react";
 import { toast } from "react-toastify";
+import { api } from "@/convex/_generated/api";
 
 export type PetEnquiryType = {
   id: string;
@@ -32,7 +29,7 @@ export const columns: ColumnDef<PetEnquiryType>[] = [
       <Checkbox
         checked={
           table.getIsAllPageRowsSelected() ||
-          (table.getIsSomePageRowsSelected() && "indeterminate")
+          (table.getIsSomePageRowsSelected() ? "indeterminate" : false)
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
         aria-label="Select all"
@@ -62,18 +59,9 @@ export const columns: ColumnDef<PetEnquiryType>[] = [
     header: () => <div className="text-center">Pet of Interest</div>,
     cell: ({ row }) => {
       const id = row.getValue("petOfInterest");
-      const { data } = useQuery({
-        queryKey: ["petOfInterest", id],
-        queryFn: async () =>
-          await service.getPetImage(row?.getValue("petOfInterest")),
-        refetchOnMount: true,
-      });
       return (
-        <div className="w-full flex justify-center">
-          <Avatar>
-            <AvatarImage loading="lazy" src={data} />
-            <AvatarFallback>CN</AvatarFallback>
-          </Avatar>
+        <div className="w-40 overflow-hidden text-ellipsis whitespace-nowrap text-center">
+          {id as string}
         </div>
       );
     },
@@ -87,57 +75,31 @@ export const columns: ColumnDef<PetEnquiryType>[] = [
     accessorKey: "status",
     header: () => <div>Status</div>,
     cell: ({ row }) => {
-      const queryClient = useQueryClient();
-
       const [status, setStatus] = useState<string>(row.getValue("status"));
+      const updateStatus = useMutation(api.petEnquiries.updateStatus);
 
-      const { data: petName } = useQuery({
-        queryKey: ["petName", row.getValue("petOfInterest")],
-        queryFn: async () => service.getPetName(row.getValue("petOfInterest")),
-        refetchOnMount: true,
-      });
-
-      const { sendEmail } = useEmail({
-        email: row.getValue("email"),
-        subject:
-          status === "approved"
-            ? "Pet Enquiry Approved"
-            : "Pet Enquiry Rejected",
-        body: petEnquiryStatusTemplate({
-          name: row.getValue("name"),
-          status: status,
-          petName: petName,
-        }),
-      });
-
-      const { mutate: updateStatusMn } = useMutation({
-        mutationFn: ({ id, status }: { id: string; status: string }) =>
-          updateStatus(id, status),
-        onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ["petsEnquiry"] });
-          toast.success("Status updated successfully");
-        },
-        onError: () => {
-          toast.error("Failed to update status");
-        },
-        onSettled: () => {
-          if (status !== "pending") sendEmail();
-        },
-      });
-
-      const updateStatus = async (id: string, status: string) => {
+      const updateStatusMn = async ({
+        id,
+        status,
+      }: {
+        id: string;
+        status: string;
+      }) => {
         try {
-          await service.updatePetEnquiryStatus(id, status);
-          return;
-        } catch (err) {
-          console.log(err);
+          await updateStatus({
+            id: id as any,
+            status: status as "pending" | "approved" | "rejected",
+          });
+          toast.success("Status updated successfully");
+        } catch {
+          toast.error("Failed to update status");
         }
       };
 
       return (
         <Select
           onValueChange={(value) => {
-            updateStatusMn({ id: row.original.id, status: value as string });
+            updateStatusMn({ id: row.original.id, status: value });
             setStatus(value);
           }}
           defaultValue={row.getValue("status")}
@@ -161,18 +123,17 @@ export const columns: ColumnDef<PetEnquiryType>[] = [
     header: () => <div>Actions</div>,
     id: "actions",
     cell: ({ row }) => {
-      const queryClient = useQueryClient();
+      const deleteEnquiry = useMutation(api.petEnquiries.remove);
 
-      const { mutate: deleteEnquiryMn } = useMutation({
-        mutationFn: (id: string) => service.deletePetEnquiry(id),
-        onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ["petsEnquiry"] });
+      const deleteEnquiryMn = async (id: string) => {
+        try {
+          await deleteEnquiry({ id: id as any });
           toast.success("Pet Enquiry deleted successfully");
-        },
-        onError: () => {
+        } catch {
           toast.error("Failed to delete pet enquiry");
-        },
-      });
+        }
+      };
+
       return (
         <ThreeDotMenu
           id={row.original.id}

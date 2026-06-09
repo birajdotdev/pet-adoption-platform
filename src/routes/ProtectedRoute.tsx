@@ -1,16 +1,36 @@
-import { useAppSelector } from "@/features/store";
-import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { useAuth, useClerk } from "@clerk/react";
+import { useEffect, useRef } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 
 const ProtectedRoute = () => {
-  const user = useAppSelector((state) => state.auth.user);
-
+  const { isLoaded, isSignedIn } = useAuth();
+  const { openSignIn } = useClerk();
   const location = useLocation();
+  const hasOpenedSignIn = useRef(false);
+  const redirectUrl = `${location.pathname}${location.search}${location.hash}`;
 
-  return user ? (
-    <Outlet />
-  ) : (
-    <Navigate to="/login" state={{ from: location }} replace />
-  );
+  useEffect(() => {
+    if (!isLoaded || isSignedIn) return;
+    if (hasOpenedSignIn.current) return;
+
+    hasOpenedSignIn.current = true;
+    openSignIn({
+      fallbackRedirectUrl: redirectUrl,
+      signUpFallbackRedirectUrl: redirectUrl,
+      forceRedirectUrl: redirectUrl,
+      signUpForceRedirectUrl: redirectUrl,
+    });
+  }, [isLoaded, isSignedIn, openSignIn, redirectUrl]);
+
+  if (!isLoaded) {
+    return null;
+  }
+
+  if (isSignedIn) {
+    return <Outlet />;
+  }
+
+  return null;
 };
 
 export default ProtectedRoute;
