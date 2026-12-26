@@ -1,6 +1,6 @@
 import React from "react";
 import { Button } from "../ui/button";
-import { Oval } from "react-loader-spinner";
+import { LoaderCircle } from "lucide-react";
 
 type ButtonVariant =
   | "default"
@@ -50,12 +50,10 @@ const CustomButton = ({
       variant={variant}
     >
       {isLoading ? (
-        <Oval
-          height={25}
-          width={25}
-          color="#ffffff"
-          secondaryColor="grey"
-          strokeWidth={5}
+        <LoaderCircle
+          className="h-[25px] w-[25px] animate-spin"
+          role="status"
+          aria-label="Loading"
         />
       ) : (
         text

@@ -1,15 +1,17 @@
 import { cn } from "@/lib/utils";
-import { TailSpin } from "react-loader-spinner";
+import { LoaderCircle } from "lucide-react";
 
 const Loader = ({ className }: { className?: string }) => {
   return (
     <div
+      role="status"
+      aria-label="Loading"
       className={cn(
         "flex w-full h-screen items-center justify-center",
         className
       )}
     >
-      <TailSpin color="#31135E" />
+      <LoaderCircle className="animate-spin text-violet" />
     </div>
   );
 };

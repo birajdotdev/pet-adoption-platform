@@ -1,6 +1,6 @@
 import { Label } from "@radix-ui/react-label";
 import { Input } from "../ui/input";
-import { InputHTMLAttributes } from "react";
+import type { InputHTMLAttributes } from "react";
 import { FieldErrors, UseFormRegister } from "react-hook-form";
 import ImageUploadField from "./ImageUploadField";
 
@@ -18,10 +18,7 @@ interface CustomInputProps extends InputHTMLAttributes<HTMLInputElement> {
   control?: any;
 }
 
-const CustomInput: React.ForwardRefRenderFunction<
-  HTMLInputElement,
-  CustomInputProps
-> = ({
+const CustomInput = ({
   className,
   label,
   id,

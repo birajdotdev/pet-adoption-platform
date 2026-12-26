@@ -1,4 +1,4 @@
-import React, { SelectHTMLAttributes } from "react";
+import type { SelectHTMLAttributes } from "react";
 import { Control, Controller, FieldErrors } from "react-hook-form";
 import {
   Select,
@@ -21,10 +21,15 @@ interface CustomSelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   control: Control<any>;
 }
 
-const CustomSelect: React.ForwardRefRenderFunction<
-  HTMLSelectElement,
-  CustomSelectProps
-> = ({ label, placeholder, name, errors, options, className, control }) => {
+const CustomSelect = ({
+  label,
+  placeholder,
+  name,
+  errors,
+  options,
+  className,
+  control,
+}: CustomSelectProps) => {
   return (
     <div className="flex flex-col gap-1">
       <Label className="text-violet font-semibold">{label}</Label>

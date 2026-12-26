@@ -1,10 +1,11 @@
 import { Label } from "@radix-ui/react-label";
-import { SelectHTMLAttributes } from "react";
+import type { TextareaHTMLAttributes } from "react";
 import { FieldErrors, UseFormRegister } from "react-hook-form";
 import { Textarea } from "../ui/textarea";
 import { cn } from "@/lib/utils";
 
-interface CustomTextAreaProps extends SelectHTMLAttributes<HTMLSelectElement> {
+interface CustomTextAreaProps
+  extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
   placeholder?: string;
   name: string;
@@ -12,10 +13,14 @@ interface CustomTextAreaProps extends SelectHTMLAttributes<HTMLSelectElement> {
   errors: FieldErrors;
   className?: string;
 }
-const CustomTextArea: React.ForwardRefRenderFunction<
-  HTMLSelectElement,
-  CustomTextAreaProps
-> = ({ label, placeholder, name, register, errors, className }) => {
+const CustomTextArea = ({
+  label,
+  placeholder,
+  name,
+  register,
+  errors,
+  className,
+}: CustomTextAreaProps) => {
   return (
     <div className="flex flex-col gap-1">
       {label && <Label className="text-violet font-semibold">{label}</Label>}
