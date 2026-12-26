@@ -81,7 +81,7 @@ const Footer = () => {
         </div>
       </div>
 
-      <hr className="border-white border-t-10 my-8 text-white" />
+      <hr className="my-8 h-px w-full border-0 bg-white" />
 
       <div className="container mx-auto flex flex-wrap justify-between">
         <div>
