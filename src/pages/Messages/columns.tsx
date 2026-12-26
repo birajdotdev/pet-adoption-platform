@@ -52,7 +52,7 @@ export const columns: ColumnDef<MessageType>[] = [
     accessorKey: "message",
     header: () => <div>Message</div>,
     cell: ({ row }) => (
-      <div className="overflow-ellipsis overflow-hidden max-w-52 whitespace-nowrap">
+      <div className="text-ellipsis overflow-hidden max-w-52 whitespace-nowrap">
         {row.getValue("message")}
       </div>
     ),

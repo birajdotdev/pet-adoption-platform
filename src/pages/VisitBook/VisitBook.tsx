@@ -20,7 +20,7 @@ const VisitBook = () => {
   };
 
   if (visitors === undefined) {
-    return <Loader className="!h-full" />;
+    return <Loader className="h-full!" />;
   }
 
   return (

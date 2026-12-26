@@ -20,7 +20,7 @@ const Message = () => {
   };
 
   if (messages === undefined) {
-    return <Loader className="!h-full" />;
+    return <Loader className="h-full!" />;
   }
 
   return (

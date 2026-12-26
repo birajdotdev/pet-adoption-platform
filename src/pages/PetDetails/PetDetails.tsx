@@ -78,7 +78,7 @@ const PetDetails = () => {
             ))}
           </div>
         </div>
-        <div className="flex justify-center px-10 h-[360px] w-full gap-10 absolute top-[43rem]">
+        <div className="flex justify-center px-10 h-[360px] w-full gap-10 absolute top-172">
           <div className="flex-1">
             <ImageComponent
               src={pet?.image1Url}
@@ -96,7 +96,7 @@ const PetDetails = () => {
         </div>
         <div className="bg-[#F6F5F5] pt-72 px-10 pb-10">
           <div className="flex flex-col gap-5 px-16">
-            <hr className="border-pink border-[2px] w-20" />
+            <hr className="border-pink border-2 w-20" />
             <h2 className="text-4xl leading-snug mb-8 text-[#000000ce] font-bold">
               Could you be {pet?.name}’s
               <br />
@@ -156,7 +156,7 @@ const PetDetails = () => {
               )}
               <CustomButton
                 text="Add to favourties"
-                className="bg-violet hover:bg-violet-hover justify-start py-8 text-lg !gap-[100px] text-white rounded-full"
+                className="bg-violet hover:bg-violet-hover justify-start py-8 text-lg gap-[100px]! text-white rounded-full"
                 icon={<LoveIcon height="50" width="50" />}
               />
             </div>

@@ -65,7 +65,7 @@ const Contact = () => {
           <CustomInput
             type="text"
             placeholder="Name"
-            className="h-16 bg-white overflow-hidden rounded-3xl px-3 !text-xl border outline-none "
+            className="h-16 bg-white overflow-hidden rounded-3xl px-3 text-xl! border outline-hidden "
             name="name"
             register={register}
             errors={errors}
@@ -73,14 +73,14 @@ const Contact = () => {
           <CustomInput
             type="email"
             placeholder="Email"
-            className="h-16 bg-white overflow-hidden rounded-3xl px-3 !text-xl border outline-none "
+            className="h-16 bg-white overflow-hidden rounded-3xl px-3 text-xl! border outline-hidden "
             name="email"
             register={register}
             errors={errors}
           />
           <CustomTextArea
             placeholder="Message"
-            className="h-40  rounded-3xl pl-6 pt-4 !text-xl resize-none border outline-none"
+            className="h-40  rounded-3xl pl-6 pt-4 text-xl! resize-none border outline-hidden"
             name="message"
             register={register}
             errors={errors}

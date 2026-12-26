@@ -63,7 +63,7 @@ export function DataTable<TData extends { id: string }, TValue>({
   const currentPath = location.pathname;
 
   return (
-    <div className="flex flex-col bg-white px-4 rounded-xl shadow flex-1">
+    <div className="flex flex-col bg-white px-4 rounded-xl shadow-sm flex-1">
       <div className="flex justify-between items-center py-4">
         <h1 className="text-2xl font-semibold">{title}</h1>
         <div className="flex items-center gap-4">
@@ -73,7 +73,7 @@ export function DataTable<TData extends { id: string }, TValue>({
               placeholder="Search..."
               value={globalFilters || ""}
               onChange={(event) => setGlobalFilters(event.target.value)}
-              className="max-w-xs outline-none text-sm h-full"
+              className="max-w-xs outline-hidden text-sm h-full"
             />
           </div>
           {addButton && (
@@ -93,7 +93,7 @@ export function DataTable<TData extends { id: string }, TValue>({
         className="rounded-md border overflow-y-auto relative"
       >
         <Table className="relative border-separate border-spacing-0">
-          <TableHeader className="sticky top-0 left-0 z-[5]">
+          <TableHeader className="sticky top-0 left-0 z-5">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => {
@@ -157,7 +157,7 @@ export function DataTable<TData extends { id: string }, TValue>({
           {table.getFilteredSelectedRowModel().rows.length > 0 && (
             <CustomButton
               variant="ghost"
-              className="!h-8 !w-8 p-0"
+              className="h-8! w-8! p-0"
               onClick={() => {
                 table.getFilteredSelectedRowModel().rows.map((row) => {
                   deleteFn && deleteFn(row.original.id);

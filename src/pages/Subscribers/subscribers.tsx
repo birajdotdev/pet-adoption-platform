@@ -19,7 +19,7 @@ const Subscribers = () => {
   };
 
   if (subscribers === undefined) {
-    return <Loader className="!h-full" />;
+    return <Loader className="h-full!" />;
   }
 
   return (

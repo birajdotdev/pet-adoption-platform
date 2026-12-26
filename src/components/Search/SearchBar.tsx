@@ -18,9 +18,9 @@ interface SearchBarProps {
 const SearchBar = ({ className, onSearch, values }: SearchBarProps) => {
   const navigate = useNavigate();
 
-  const commonStyle = "border-r-violet border-r-[2px] px-5 py-6 flex w-[150px]";
+  const commonStyle = "border-r-violet border-r-2 px-5 py-6 flex w-[150px]";
   const commonInputStyle =
-    "border-none outline-none text-center text-xl w-full";
+    "border-none outline-hidden text-center text-xl w-full";
 
   const [location, setLocation] = useState("");
   const [breed, setBreed] = useState("");
@@ -62,12 +62,12 @@ const SearchBar = ({ className, onSearch, values }: SearchBarProps) => {
     <div
       className={`${className} flex bg-white rounded-full overflow-hidden w-fit shadow-md`}
     >
-      <div className={`${commonStyle} gap-5 items-center !w-[200px]`}>
+      <div className={`${commonStyle} gap-5 items-center w-[200px]!`}>
         <SearchIcon color="#31135E" height="35" width="35" />
         <input
           type="text"
           placeholder="Location"
-          className={`${commonInputStyle} !text-left`}
+          className={`${commonInputStyle} text-left!`}
           value={location}
           onChange={(e) => setLocation(e.target.value)}
         />
@@ -90,7 +90,7 @@ const SearchBar = ({ className, onSearch, values }: SearchBarProps) => {
           onChange={(e) => setAge(e.target.value)}
         />
       </div>
-      <div className={`${commonStyle} !border-r-0`}>
+      <div className={`${commonStyle} border-r-0!`}>
         <input
           type="text"
           placeholder="Sex"

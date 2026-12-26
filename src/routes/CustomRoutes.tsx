@@ -128,7 +128,7 @@ const CustomRoutes = () => {
                 key={index}
                 path={route.path}
                 element={
-                  <Suspense fallback={<Loader className="!h-full" />}>
+                  <Suspense fallback={<Loader className="h-full!" />}>
                     {route.element}
                   </Suspense>
                 }

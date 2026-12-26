@@ -90,11 +90,11 @@ const FindPet = () => {
         <SearchBar
           onSearch={handleSearch}
           values={searchValues}
-          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 translate-y-[10rem] z-10"
+          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 translate-y-40 z-10"
         />
       </div>
       {isLoading ? (
-        <Loader className="!w-full !h-96" />
+        <Loader className="w-full! h-96!" />
       ) : mappedPets?.length === 0 ? (
         <h1 className="text-violet text-2xl font-semibold text-center mx-10">
           No pets found

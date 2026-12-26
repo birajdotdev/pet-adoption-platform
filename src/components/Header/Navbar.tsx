@@ -26,10 +26,10 @@ const Navbar = ({ isScrolling }: { isScrolling: boolean }) => {
   return (
     <div
       className={`bg-white ${
-        isScrolling && "shadow"
+        isScrolling && "shadow-sm"
       } h-20 sticky top-0 left-0 z-20 flex justify-center`}
     >
-      <div className="grid grid-cols-[14rem_1fr_14rem] items-center px-10 w-full max-w-screen-xl h-full">
+      <div className="grid grid-cols-[14rem_1fr_14rem] items-center px-10 w-full max-w-(--breakpoint-xl) h-full">
         <div className="justify-self-start">
           <Link to="/">
             <img src={logo} alt="logo" className="h-12" />

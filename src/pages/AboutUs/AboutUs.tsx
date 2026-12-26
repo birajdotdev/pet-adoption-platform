@@ -62,10 +62,10 @@ const AboutCard = ({
     <ImageComponent
       src={img}
       alt=""
-      className=" w-[20rem] h-[20rem] rounded-full object-cover mb-8 "
+      className=" w-[20rem] h-80 rounded-full object-cover mb-8 "
     />
     <div className="flex flex-col -mt-20">
-      <hr className="border-pink border-[2px] w-20 mb-4" />
+      <hr className="border-pink border-2 w-20 mb-4" />
       <h1 className="font-semibold text-5xl mb-4">{title}</h1>
       <p className="text-justify text-xl leading-snug  font-medium">
         {description}

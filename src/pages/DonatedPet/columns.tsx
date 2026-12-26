@@ -115,7 +115,7 @@ export const columns: ColumnDef<PetType>[] = [
           }}
           defaultValue={row.getValue("status")}
         >
-          <SelectTrigger className="border-none outline-none bg-transparent p-0 focus-visible:ring-transparent ring-offset-transparent focus:ring-transparent focus:ring-offset-transparent">
+          <SelectTrigger className="border-none outline-hidden bg-transparent p-0 focus-visible:ring-transparent ring-offset-transparent focus:ring-transparent focus:ring-offset-transparent">
             <Badge variant={getStatusVariant(row.getValue("status") as string)}>
               {row.getValue("status") as string}
             </Badge>

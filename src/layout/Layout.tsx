@@ -78,7 +78,7 @@ const Layout = () => {
         className="mt-14"
       />
       <Navbar isScrolling={isScrolling} />
-      <main className="relative w-full h-fit px-10 max-w-screen-xl mx-auto">
+      <main className="relative w-full h-fit px-10 max-w-(--breakpoint-xl) mx-auto">
         <Outlet />
         <Footer />
       </main>

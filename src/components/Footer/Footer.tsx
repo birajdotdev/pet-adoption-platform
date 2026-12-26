@@ -69,11 +69,11 @@ const Footer = () => {
               type="email"
               value={email}
               onChange={handleEmailChange}
-              className="px-5 bg-gray-200 w-full text-black rounded-full focus:outline-none"
+              className="px-5 bg-gray-200 w-full text-black rounded-full focus:outline-hidden"
             />
             <CustomButton
               text="Subscribe"
-              className="bg-white hover:bg-[#EEA8FF] w-full max-w-24 text-black px-4 py-2 rounded-full"
+              className="bg-white hover:bg-pink w-full max-w-24 text-black px-4 py-2 rounded-full"
               onClick={handleSubscribe}
               isLoading={isPending}
             />

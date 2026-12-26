@@ -67,7 +67,7 @@ function AdoptionProcess() {
       </div>
       <div className="px-16">
         <div className="flex flex-col gap-5">
-          <hr className="border-pink border-[2px] w-20" />
+          <hr className="border-pink border-2 w-20" />
           <h2 className="text-4xl mb-16 text-[#000000ce] font-bold">
             Adoption Process
           </h2>
@@ -112,7 +112,7 @@ const ProcessCard = ({
   >
     <ImageComponent
       src={img}
-      className="w-[20rem] h-[20rem] rounded-full object-cover"
+      className="w-[20rem] h-80 rounded-full object-cover"
       alt="Puppy"
     />
     <div>

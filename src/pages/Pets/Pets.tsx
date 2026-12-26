@@ -20,7 +20,7 @@ const Pets = () => {
   };
 
   if (pets === undefined) {
-    return <Loader className="!h-full" />;
+    return <Loader className="h-full!" />;
   }
 
   return (

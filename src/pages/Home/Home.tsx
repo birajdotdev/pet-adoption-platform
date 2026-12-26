@@ -24,7 +24,7 @@ const Home = () => {
   return (
     <div className="flex flex-col gap-14">
       <div className="rounded-3xl overflow-hidden relative">
-        <div className="flex justify-between items-center bg-[#EEA8FF] px-[100px] pt-10 pb-20">
+        <div className="flex justify-between items-center bg-pink px-[100px] pt-10 pb-20">
           <div className="text-white flex flex-col gap-20 w-[51%]">
             <h1 className="text-[44px] leading-[50px] font-medium uppercase">
               Find The Perfect Furry Friend For You!
@@ -34,7 +34,7 @@ const Home = () => {
               adoption.
             </p>
           </div>
-          <div className="w-[400px] h-[400px] bg-gradient-to-bl from-[#BC85EF] via-[#F379A8] to-[#EEBEA2] rounded-full overflow-hidden flex justify-center">
+          <div className="w-[400px] h-[400px] bg-linear-to-bl from-[#BC85EF] via-[#F379A8] to-[#EEBEA2] rounded-full overflow-hidden flex justify-center">
             <ImageComponent
               className="h-full w-auto object-cover"
               src={img}
@@ -49,7 +49,7 @@ const Home = () => {
               <h1 className=" text-3xl font-bold text-slate-700">
                 Find Your Favorite Pet
               </h1>
-              <hr className="border-pink border-[2px] w-20 mt-2 mb-5" />
+              <hr className="border-pink border-2 w-20 mt-2 mb-5" />
               <p className="text-[2.8rem] leading-tight font-bold">
                 2k+ Pets Available For Adoption Near You
               </p>
@@ -72,7 +72,7 @@ const Home = () => {
           </div>
         </div>
       </div>
-      <div className="flex justify-between items-center bg-[#EEA8FF] gap-20 pr-[80px] pl-[20px] py-[10px] h-fit rounded-3xl ">
+      <div className="flex justify-between items-center bg-pink gap-20 pr-[80px] pl-[20px] py-[10px] h-fit rounded-3xl ">
         <div>
           <ImageComponent
             className="h-[300px] w-[900px] object-contain"
@@ -116,7 +116,7 @@ const Home = () => {
         </div>
         <div className="w-[40%] flex flex-col justify-between">
           <div>
-            <hr className="border-pink border-[2px] w-28 mb-3" />
+            <hr className="border-pink border-2 w-28 mb-3" />
             <h1 className="text-[2.5rem] w-[300px] leading-snug font-bold">
               Planning to adopt a pet?
             </h1>
@@ -132,7 +132,7 @@ const Home = () => {
       <div className="flex justify-between bg-[#F6F5F5] px-[80px] py-[50px] rounded-3xl">
         <div className="w-[430px] flex flex-col justify-between">
           <div>
-            <hr className="border-pink border-[2px] w-28 mb-3" />
+            <hr className="border-pink border-2 w-28 mb-3" />
             <h1 className="text-[2.5rem] leading-snug font-bold">
               What our clients say
             </h1>
