@@ -8,10 +8,7 @@ const ViewDonatedPet = () => {
   const navigate = useNavigate();
   const { id } = useParams();
 
-  const data = useQuery(
-    api.donatedPets.get,
-    id ? { id: id as any } : "skip"
-  );
+  const data = useQuery(api.donatedPets.get, id ? { id: id as any } : "skip");
   const updateDonatedPetStatus = useMutation(api.donatedPets.updateStatus);
 
   const handelChange = async (value: string) => {

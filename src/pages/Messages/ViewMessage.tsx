@@ -9,7 +9,7 @@ const ViewMessage = () => {
 
   const data = useQuery(
     api.contacts.get,
-    id ? { id: id as any } : "skip"
+    id ? { id: id as any } : "skip",
   ) as any;
 
   return (

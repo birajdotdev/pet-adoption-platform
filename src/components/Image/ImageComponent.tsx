@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 
-interface ImageComponentProps
-  extends React.ImgHTMLAttributes<HTMLImageElement> {
+interface ImageComponentProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src: string;
   alt: string;
   className?: string;
@@ -32,7 +31,7 @@ const ImageComponent = React.memo(
               }
             });
           },
-          { rootMargin: "200px" }
+          { rootMargin: "200px" },
         );
         observerRef.current = observer;
         observer.observe(img);
@@ -58,7 +57,7 @@ const ImageComponent = React.memo(
         {...props}
       />
     );
-  }
+  },
 );
 
 export default ImageComponent;

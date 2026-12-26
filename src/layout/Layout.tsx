@@ -16,10 +16,7 @@ const Layout = () => {
   const navigate = useNavigate();
   const { isLoaded, isSignedIn, user } = useUser();
   const syncCurrentUser = useMutation(api.users.syncCurrentUser);
-  const access = useQuery(
-    api.auth.currentUserAccess,
-    isSignedIn ? {} : "skip"
-  );
+  const access = useQuery(api.auth.currentUserAccess, isSignedIn ? {} : "skip");
 
   useEffect(() => {
     if (isSignedIn && user) {
@@ -48,7 +45,15 @@ const Layout = () => {
       dispatch(logOut());
       localStorage.removeItem("user");
     }
-  }, [access?.isAdmin, dispatch, isLoaded, isSignedIn, navigate, syncCurrentUser, user]);
+  }, [
+    access?.isAdmin,
+    dispatch,
+    isLoaded,
+    isSignedIn,
+    navigate,
+    syncCurrentUser,
+    user,
+  ]);
 
   const [isScrolling, setIsScrolling] = useState(false);
 

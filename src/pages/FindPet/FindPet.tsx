@@ -30,14 +30,14 @@ const FindPet = () => {
 
   const isFiltering = Boolean(
     searchValues.location ||
-      searchValues.breed ||
-      searchValues.age ||
-      searchValues.sex
+    searchValues.breed ||
+    searchValues.age ||
+    searchValues.sex,
   );
   const pets = useQuery(api.pets.list);
   const filteredPets = useQuery(
     api.pets.search,
-    isFiltering ? searchValues : "skip"
+    isFiltering ? searchValues : "skip",
   );
 
   useEffect(() => {

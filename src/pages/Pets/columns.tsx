@@ -109,12 +109,7 @@ export const columns: ColumnDef<PetType>[] = [
         }
       };
 
-      return (
-        <ThreeDotMenu
-          onDelete={deletePet}
-          id={row.original.id}
-        />
-      );
+      return <ThreeDotMenu onDelete={deletePet} id={row.original.id} />;
     },
   },
 ];

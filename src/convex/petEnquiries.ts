@@ -6,7 +6,7 @@ import { sendEmail } from "./emails";
 const statusValidator = v.union(
   v.literal("pending"),
   v.literal("approved"),
-  v.literal("rejected")
+  v.literal("rejected"),
 );
 
 const enquiryView = (enquiry: {
@@ -45,7 +45,10 @@ export const list = query({
   args: {},
   handler: async (ctx) => {
     await requireAdmin(ctx);
-    const enquiries = await ctx.db.query("petEnquiries").order("desc").collect();
+    const enquiries = await ctx.db
+      .query("petEnquiries")
+      .order("desc")
+      .collect();
     return enquiries.map(enquiryView);
   },
 });

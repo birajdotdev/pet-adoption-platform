@@ -6,7 +6,7 @@ import { sendEmail } from "./emails";
 const statusValidator = v.union(
   v.literal("pending"),
   v.literal("approved"),
-  v.literal("rejected")
+  v.literal("rejected"),
 );
 
 const visitView = (visit: {

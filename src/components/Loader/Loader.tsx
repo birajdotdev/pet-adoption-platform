@@ -8,7 +8,7 @@ const Loader = ({ className }: { className?: string }) => {
       aria-label="Loading"
       className={cn(
         "flex w-full h-screen items-center justify-center",
-        className
+        className,
       )}
     >
       <LoaderCircle className="animate-spin text-violet" />

@@ -35,7 +35,7 @@ const isAdminSyncedUser = async (ctx: any, identity: any) => {
   const user = await ctx.db
     .query("users")
     .withIndex("by_token", (q: any) =>
-      q.eq("tokenIdentifier", identity.tokenIdentifier)
+      q.eq("tokenIdentifier", identity.tokenIdentifier),
     )
     .unique();
 

@@ -18,7 +18,9 @@ const SideButton = ({
       className={({ isActive }) =>
         cn(
           "flex items-center px-1.5 py-2 gap-3 rounded-md font-medium h-fit w-full",
-          isActive ? "bg-white text-violet" : "hover:bg-purple-hover text-white"
+          isActive
+            ? "bg-white text-violet"
+            : "hover:bg-purple-hover text-white",
         )
       }
     >

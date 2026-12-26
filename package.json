@@ -3,14 +3,17 @@
   "private": true,
   "version": "0.0.0",
   "packageManager": "pnpm@11.5.2",
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
   "type": "module",
   "scripts": {
-    "dev": "convex dev --start \"vite --open\"",
+    "dev": "convex dev --start \"vp dev --open\"",
     "seed:pets": "node scripts/seedPets.mjs",
-    "build": "vite build",
+    "build": "vp build",
     "typecheck": "tsc -b",
-    "lint": "tsc && eslint .  --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "lint": "tsc && vp lint",
+    "preview": "vp preview"
   },
   "dependencies": {
     "@clerk/react": "^6.22.4",
@@ -42,21 +45,16 @@
     "yup": "^1.7.1"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^20.19.43",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
-    "eslint": "^10.17.0",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.1",
-    "prettier": "3.6.2",
     "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.5.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.77.0",
-    "vite": "^8.4.6"
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
   }
 }

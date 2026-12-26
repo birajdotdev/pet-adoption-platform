@@ -4,8 +4,7 @@ import { FieldErrors, UseFormRegister } from "react-hook-form";
 import { Textarea } from "../ui/textarea";
 import { cn } from "@/lib/utils";
 
-interface CustomTextAreaProps
-  extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+interface CustomTextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
   placeholder?: string;
   name: string;
@@ -29,7 +28,7 @@ const CustomTextArea = ({
         className={cn(
           className,
           errors[name] && "border-red-500 focus:ring-red-500 focus:ring-0",
-          "text-base placeholder:text-[#A8AEB8]"
+          "text-base placeholder:text-[#A8AEB8]",
         )}
         {...register(name)}
       />

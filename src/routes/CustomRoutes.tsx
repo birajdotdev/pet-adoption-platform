@@ -13,7 +13,7 @@ import ViewPets from "@/pages/Pets/pages/ViewPets";
 const DonatedPet = lazy(() => import("@/pages/DonatedPet/DonatedPet"));
 const DonatePetForm = lazy(() => import("@/pages/DonatePetForm/DonatePetForm"));
 const PetAdoptionForm = lazy(
-  () => import("@/pages/PetEnquiryForm/PetEnquiryForm")
+  () => import("@/pages/PetEnquiryForm/PetEnquiryForm"),
 );
 const VisitForm = lazy(() => import("@/pages/VisitForm/VisitForm"));
 const PetsEnquiry = lazy(() => import("@/pages/PetsEnquiry/PetsEnquiry"));
@@ -21,7 +21,7 @@ const VisitBook = lazy(() => import("@/pages/VisitBook/VisitBook"));
 const Dashboard = lazy(() => import("@/pages/Dashboard/Dashboard"));
 const AboutUs = lazy(() => import("@/pages/AboutUs/AboutUs"));
 const AdoptionProcess = lazy(
-  () => import("@/pages/AdoptionProcess/AdoptionProcess")
+  () => import("@/pages/AdoptionProcess/AdoptionProcess"),
 );
 const Contact = lazy(() => import("@/pages/Contact/Contact"));
 const FindPet = lazy(() => import("@/pages/FindPet/FindPet"));
@@ -151,9 +151,7 @@ const CustomRoutes = () => {
         </Route>
       </Route>
       {/* Other Routes */}
-      {[
-        { path: "/*", element: <h1>404 Not Found</h1> },
-      ].map((route, index) => (
+      {[{ path: "/*", element: <h1>404 Not Found</h1> }].map((route, index) => (
         <Route
           key={index}
           path={route.path}

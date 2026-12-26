@@ -31,7 +31,7 @@ export const sendEmail = async (
     subject: string;
     html?: string;
     text?: string;
-  }
+  },
 ) => {
   if (!process.env.RESEND_API_KEY) return null;
 

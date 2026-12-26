@@ -26,7 +26,7 @@ const petView = async (
     age: string;
     image1: string;
     image2: string;
-  }
+  },
 ) => ({
   ...pet,
   id: pet._id,

@@ -56,8 +56,13 @@ export const list = query({
   args: {},
   handler: async (ctx) => {
     await requireAdmin(ctx);
-    const donatedPets = await ctx.db.query("donatedPets").order("desc").collect();
-    return await Promise.all(donatedPets.map((donation) => donationView(ctx, donation)));
+    const donatedPets = await ctx.db
+      .query("donatedPets")
+      .order("desc")
+      .collect();
+    return await Promise.all(
+      donatedPets.map((donation) => donationView(ctx, donation)),
+    );
   },
 });
 
@@ -77,7 +82,7 @@ export const updateStatus = mutation({
     status: v.union(
       v.literal("pending"),
       v.literal("approved"),
-      v.literal("rejected")
+      v.literal("rejected"),
     ),
   },
   handler: async (ctx, args) => {

@@ -46,7 +46,7 @@ const SearchBar = ({ className, onSearch, values }: SearchBarProps) => {
 
     // Create a new object with only the keys that have non-empty values
     const nonEmptySearchValues = Object.fromEntries(
-      Object.entries(searchValues).filter(([_, value]) => value !== "")
+      Object.entries(searchValues).filter(([_, value]) => value !== ""),
     );
 
     // Construct the query string

@@ -71,5 +71,4 @@ export const columns: ColumnDef<UserType>[] = [
       <div>{new Date(row.getValue("lastSeenAt")).toLocaleDateString()}</div>
     ),
   },
-
 ];

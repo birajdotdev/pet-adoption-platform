@@ -99,7 +99,7 @@ const EditPets = () => {
           image1,
           image2,
         });
-      }
+      },
     );
   }, [pet, reset]);
 

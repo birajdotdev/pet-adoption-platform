@@ -14,8 +14,8 @@ const className = ({
   isActive
     ? "border-b-[3px] border-purple font-bold"
     : isPending
-    ? "opacity-50"
-    : "hover:text-purple-hover";
+      ? "opacity-50"
+      : "hover:text-purple-hover";
 
 const Navbar = ({ isScrolling }: { isScrolling: boolean }) => {
   const { isSignedIn, user } = useUser();

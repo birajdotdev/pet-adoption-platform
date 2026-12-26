@@ -43,7 +43,7 @@ const CustomSelect = ({
                 className,
                 errors[name] &&
                   "border-red-500 focus:ring-red-500 focus:ring-0",
-                "text-base"
+                "text-base",
               )}
             >
               <SelectValue placeholder={placeholder} />

@@ -18,5 +18,5 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         <App />
       </Provider>
     </ConvexProviderWithClerk>
-  </ClerkProvider>
+  </ClerkProvider>,
 );

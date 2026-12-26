@@ -7,4 +7,5 @@ export const isAdminRole = (role: unknown) =>
   typeof role === "string" && role.trim().toLowerCase() === "admin";
 
 export const isAdminEmail = (email: unknown) =>
-  typeof email === "string" && envAdminEmails.includes(email.trim().toLowerCase());
+  typeof email === "string" &&
+  envAdminEmails.includes(email.trim().toLowerCase());

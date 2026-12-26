@@ -30,7 +30,7 @@ export default defineSchema({
     status: v.union(
       v.literal("pending"),
       v.literal("approved"),
-      v.literal("rejected")
+      v.literal("rejected"),
     ),
   }).index("by_status", ["status"]),
   petEnquiries: defineTable({
@@ -42,7 +42,7 @@ export default defineSchema({
     status: v.union(
       v.literal("pending"),
       v.literal("approved"),
-      v.literal("rejected")
+      v.literal("rejected"),
     ),
   })
     .index("by_pet", ["petOfInterest"])
@@ -75,7 +75,7 @@ export default defineSchema({
     status: v.union(
       v.literal("pending"),
       v.literal("approved"),
-      v.literal("rejected")
+      v.literal("rejected"),
     ),
   })
     .index("by_donor_email", ["donorEmail"])
